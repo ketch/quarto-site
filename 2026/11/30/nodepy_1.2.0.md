@@ -41,7 +41,7 @@ Then I asked Claude to do the same for the 5-stage, 4th-order case.  The main di
 was that in this second case there is just one isolated solution; that's because after
 the sparsity of the canonical Shu-Osher form is accounted for, there are
 eight free parameters and eight order conditions to satisfy.  Surprisingly,
-Claude found, using the Grobner basis solver `msolve` together with high-precision numerics,
+Claude found, using the Gröbner basis solver `msolve` together with high-precision numerics,
 that the SSP coefficient is the root of an irreducible polynomial of degree 167,
 with integer coefficients of up to about 95 digits!
 This was quite a shock, given the simplicity of the conditions that determine it.
