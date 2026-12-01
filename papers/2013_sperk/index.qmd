@@ -6,3 +6,68 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2013_sperk in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Numer. Anal. 51(5):2887–2910) and
+for [arXiv v2](https://arxiv.org/abs/1301.4006v2). Section, equation, theorem, figure,
+and table numbers are the same in both. Each error is in both versions unless noted.
+
+1. Abstract, p. 2887 (arXiv p. 1): "weighted nonoscillatory" should read "weighted
+   essentially nonoscillatory" (WENO). arXiv v2 has the same slip in Section 6 (p. 22).
+
+1. Section 2.2, p. 2892 (arXiv p. 5), Eq. (2.6a): $Y^{(j)}$ inside the sum over $k$
+   should be $Y^{(k)}$.
+
+1. Section 2.3, arXiv p. 10, Theorem 2.4: "has order of accuracy equal to
+   $\min(p,\hat{p})-1$" should read "has order of accuracy at least
+   $\min(p,\hat{p})-1$". The proof gives only this lower bound, and Table 5.2 shows order
+   $\min(p,\hat{p})$. arXiv v2 only.
+
+1. Section 2.4, p. 2898 (arXiv p. 12), Theorem 2.6: the theorem is false as stated. In
+   the proof, (2.22) is not equal to the Shu–Osher expression displayed after it, because
+   the stage values $y_i^{(j)}$ also contain the fluxes $f_{i-\frac12}$, and the four
+   terms in (2.21) need not be nonnegative. Counterexample: upwind advection with
+   $f_{i+\frac12}=u_i$ (so $\Delta t_*=\Delta x$) and the pair formed by SSPRK(4,3)
+   ($a_{21}=a_{31}=a_{32}=1/2$, $a_{41}=a_{42}=a_{43}=1/6$, $b=(1/6,1/6,1/6,1/2)$,
+   $\mathcal{C}=2$) and its embedded second-order method $\hat{b}=(1/4,1/4,1/4,1/4)$
+   ($\hat{\mathcal{C}}=2$). Take $\chi_{i-\frac12}=1$, $\chi=0$ at all other edges,
+   $u^n_{i-2}=1$ and $u^n_k=0$ for $k\ne i-2$. Then
+   $u_i^{n+1}=\lambda^2(9\lambda^2-44\lambda+48)/96$, which is negative for
+   $1.643<\lambda\le 2$ (it equals $-1/6$ at $\lambda=2$), although (2.23) allows
+   $\lambda\le 2$. The claims based on Theorem 2.6 ((2.24), and flux-based positivity in
+   Sections 3.1 and 6) are therefore not established. Theorem 2.7 (equation-based
+   partitioning) is correct. Each method pair proposed in the paper contains a method
+   with SSP coefficient 0, so Theorem 2.6 does not apply to them, and the numerical
+   results do not depend on it.
+
+1. Section 2.4, p. 2898 (arXiv p. 12), proof of Theorem 2.6, Eqs. (2.21) and (2.22):
+   $b_i$ and $\hat{b}_i$ should be $b_j$ and $\hat{b}_j$.
+
+1. Section 3.2, p. 2900 (arXiv p. 14), Remark 3.1, sentence: "If the component methods
+   had different coefficient matrices A, their average would in general be only
+   first-order accurate, even if they share common abscissas c." If the component
+   methods share common abscissas $c$ and are at least second order, their average is
+   also at least second order, since the condition $b^\top c=1/2$ is linear in $b$. The
+   average is in general only first-order accurate when the abscissas differ.
+
+1. Section 4.1, p. 2902 (arXiv p. 16), sentence: "Sufficient degrees of freedom remain
+   to obtain a scheme with the same linear stability as the optimal four-stage,
+   second-order scheme RKC(4,2)." RKC(4,2) is not optimal: its stability polynomial
+   ($\alpha_3=2/25$, $\alpha_4=1/250$) includes the real interval $[-10,0]$, whereas
+   $\alpha_3=0.0785$, $\alpha_4=0.00366$ gives a four-stage second-order polynomial that
+   includes $[-11.89,0]$. The pair (4.3) is unaffected.
+
+1. Section 5.1, p. 2904 (arXiv p. 19), caption of Fig. 5.1: for the RK(7,5) method whose
+   coefficients are given in Table 5.1, the largest imaginary-axis interval of absolute
+   stability has $\rho_2\approx 1.55$, not $\rho_2\approx 1.2$.
+
+1. Section 5.3, p. 2906 (arXiv p. 20), Table 5.2: for $\chi\equiv 1$ and $\chi\equiv 0$
+   the equation-based and flux-based schemes are the same method (RK(7,5) and
+   SSPRK(5,3), respectively), so their errors should agree, but they do not (for example,
+   $1.29\times10^{-7}$ and $2.01\times10^{-8}$ for $\chi\equiv 1$, $\Delta x=1/320$). The
+   flux-based errors agree with the $L_2$ errors in Table 5.3. The estimated orders are
+   unaffected.
+
+1. References, p. 2909, Ref. [7]: "J. O. Baeder" should read "J. D. Baeder". Journal
+   version only.
