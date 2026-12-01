@@ -31,9 +31,9 @@ figure numbers are the same in both. Each error is in both versions.
 - Section 1, p. 455 (arXiv p. 2), proof of Theorem 1: "The conditions
   $\tau_2^{(2)} = \tau_2^{(3)} = 0$ then imply $a_{21} = a_{22} = c_2 = 0$, which
   would render the scheme reducible." These conditions imply only
-  $c_2 = a_{21} + a_{22} = 0$; for example, $a_{21} = -1$, $a_{22} = 1$ satisfies
-  them. Applying the same argument to each later row shows that every $c_i = 0$,
-  which contradicts the quadrature condition $b^T c = 1/2$. The theorem still holds.
+  $c_2 = a_{21} + a_{22} = 0$. Applying the same argument to each later row shows
+  that every $c_i = 0$, which contradicts the quadrature condition $b^T c = 1/2$. The
+  theorem still holds.
 - Section 2, p. 456 (arXiv p. 4), Theorem 3: "DIRK schemes with invertible $A$ have
   $\tilde{q}_e \le 3$." This should read "Consistent DIRK schemes ($b^T e = 1$) with
   invertible $A$ have $\tilde{q}_e \le 3$."
