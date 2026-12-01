@@ -6,3 +6,66 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2011_tsrk in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Numer. Anal. 49(6):2618–2639) and
+for [arXiv v1](https://arxiv.org/abs/1106.3626v1). Sections 1, 3, 5, and 6, the tables,
+and the references are numbered the same in both. Equation numbers in Sections 2 and 3,
+theorem numbers, and subsection numbers in Section 4 differ; arXiv Theorems 3 and 4 are
+journal Theorems 2 and 3. Each error is in both versions unless noted.
+
+1. Section 2.3, arXiv p. 8, sentence: "Combining Lemma 1 and Lemma 2, we find that all SSP
+   TSRK methods can be represented as Type I and Type II methods, introduced in Section
+   1." Type I and Type II methods are introduced in Section 2, in (2.2) and (2.3). arXiv v1
+   only.
+
+1. Section 2.3, arXiv p. 8, proof of Theorem 1, definition of form (2.12):
+   $J=\{s,s+1,s+2,\dots,2s+2\}$ should read $J=\{s+1,s+2,\dots,2s+1\}$. arXiv v1 only.
+
+1. Section 3.1, p. 2627 (arXiv p. 12), display before (3.8) (arXiv: before (3.7)): the
+   left side should read $\mathbf{g}_j(t_n\mathbf{e}+\mathbf{c}\Delta t)$.
+
+1. Section 3.1, p. 2627 (arXiv p. 12), sentence: "Typically, the abscissae $\mathbf{c}$
+   are chosen as $\mathbf{c}=\mathbf{A}\mathbf{e}$ so that $\boldsymbol{\tau}_1=0$." Since
+   $\boldsymbol{\tau}_1=\mathbf{c}+\mathbf{d}-\mathbf{A}\mathbf{e}$, this should read
+   $\mathbf{c}=\mathbf{A}\mathbf{e}-\mathbf{d}$ (arXiv: $\mathbf{c}=\bar{\mathbf{A}}\mathbf{e}-\bar{\mathbf{d}}$).
+   For example, a stage equal to $u^{n-1}$ has abscissa $-1$.
+
+1. Section 3.2, arXiv p. 13, Theorem 3: the hypothesis that the method is irreducible is
+   missing (journal Theorem 2 includes it). The first sentence of the proof, "Without loss
+   of generality, we consider only irreducible methods", does not apply to this theorem,
+   because a stage that does not affect the output can have any stage order. The same
+   hypothesis is needed in item 2 of the list after the proof of Theorem 4 (p. 14), on the
+   abscissae of SSP methods of order greater than four. arXiv v1 only.
+
+1. Section 3.2, p. 2628 (arXiv p. 13), proof of Theorem 3 (arXiv: Theorem 4), second
+   paragraph: the conditions for stage $y_j$ to have stage order four imply that $c_j$ is
+   equal to $-1$ or $0$, not "$-1$, $0$, or $1$". The values $c_j=1$, $d_j=5$ satisfy the
+   conditions for stage order three but not four. The theorem still holds, since both
+   remaining cases contradict the choice of $j$.
+
+1. Section 4.5, p. 2632 (arXiv: Section 4.4, p. 17), Table 4.2, entry $s=12$, $p=7$, and
+   Section 5.4, p. 2635 (arXiv p. 20), Table 5.1, row TSRK(12,7): $\mathcal{C}_\text{eff}$
+   should be 0.230, not 0.231. The method of Table A.4 has $\mathcal{C}=2.76594$ (2.7659 in
+   Table 5.1), and $2.76594/12=0.230495$.
+
+1. Section 5.4, p. 2634 (arXiv p. 19), sentence: "We compute the solution until
+   $t_f=\frac{1}{8}$." The panel titles of Fig. 5.4 (p. 2635, arXiv p. 20) show
+   $t=0.16625$ and $t=0.168$, so the solutions shown are at a later time than $t_f$. It is
+   not clear which final time was used for Table 5.1.
+
+1. Section 5.4, p. 2635, Table 5.1, row TSRK(12,8): $\mathcal{C}_\text{eff}$ should be
+   0.078 (as in Table 4.2), not 0.079, since $0.94155/12=0.07846$. Journal version only.
+
+1. References, p. 2638 (arXiv p. 22), [7]: "H. M. Turfo" should read "H. M. Tufo".
+
+1. References, p. 2638 (arXiv p. 23), [12]: the volume should be 74, not 249 (249 is the
+   issue number).
+
+1. References, p. 2638 (arXiv p. 23), [18]: this paper is by A. Harten and S. Osher, and
+   its title is "Uniformly high-order accurate nonoscillatory schemes. I". The author list
+   printed (in arXiv, the dash repeating the authors of [17]) is that of [17].
+
+1. References, p. 2639 (arXiv p. 23), [31]: the volume should be 59, not 52 (pages
+   373–392).
