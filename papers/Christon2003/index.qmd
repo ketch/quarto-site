@@ -6,3 +6,216 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit Christon2003 in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Sandia Report SAND2003-3238, Sandia
+National Laboratories, 2003).
+
+1. Section 1.1, p. 13, sentence: "Example applications include magneto-hydrodynamic
+   z-pinches, neutron generator power supplies, high-velocity ordinance impact,
+   aero-thermodynamic design, blast loading on structures, and ultimately applications
+   such as hybrid Eulerian-Lagrangian earth-penetrator problems." "ordinance" should
+   read "ordnance".
+
+1. Section 1.3, p. 15, sentence: "Jiang, et al. [14] later extended the NT algorithm to
+   multiple space dimensions and demonstrated that the central scheme does not require
+   a spatial splitting." This work is G.-S. Jiang and E. Tadmor, SIAM J. Sci. Comput.
+   19 (1998), pp. 1892–1917, which is not in the bibliography. Reference [14] is the
+   nonstaggered scheme of the next sentence.
+
+1. Section 1.3, p. 15, sentence: "Bianco, et al., [6] developed third and fourth-order
+   staggered schemes based on the NT algorithm, but used essentially non-oscillatory
+   (ENO) reconstruction rather than the MUSCL type employed by Nessayahu and Tadmor."
+   "Nessayahu" should read "Nessyahu".
+
+1. Section 2.1.2, p. 22, Eq. (2.10): the first case should read
+   $\delta\mathbf{u}_j = \frac{2\Delta\bar{\mathbf{u}}_j\Delta\bar{\mathbf{u}}_{j-1}}{\Delta\bar{\mathbf{u}}_j+\Delta\bar{\mathbf{u}}_{j-1}}$
+   (the factor 2 is missing). As printed, the slope is half its correct value for
+   smooth data. The second-order rates for VANLEER in Table 3.2 are consistent with the
+   correct formula.
+
+1. Section 2.3, p. 26, sentence before Eq. (2.33): "Courant-Freidrichs-Levy" should read
+   "Courant-Friedrichs-Lewy".
+
+1. Section 2.3.2, p. 27, sentence: "This integrator was used by Gottleib and Shu [12] to
+   contrast with the SSP Runge-Kutta integrators." "Gottleib" should read "Gottlieb".
+
+1. Section 2.3.2, p. 27, Eq. (2.41): $\mathcal{L}(\mathbf{u}^{(n)})$ should read
+   $\mathcal{L}(\mathbf{u}^{n})$.
+
+1. Section 2.3.3, p. 29, Eq. (2.55): $\mathcal{L}(\mathbf{u}^{1})$ should read
+   $\mathcal{L}(\mathbf{u}^{(1)})$.
+
+1. Section 2.3.3, p. 29, Eq. (2.60): this should read
+   $\mathbf{u}^{n+1} = \frac19\mathbf{u}^n + \frac49\mathbf{u}^{(1)} + \frac49\mathbf{u}^{(2)} + \frac49\Delta t\mathcal{L}(\mathbf{u}^{(2)})$.
+   As printed, the weights of the method sum to $14/9$, so it is not consistent.
+
+1. Section 2.3.3, p. 29, Eq. (2.65): this should read
+   $\mathbf{u} = \mathbf{u} + \frac{15}{16}\Delta\mathbf{u}$.
+
+1. Section 3.1.3, p. 38, sentence: "Here, they are written in terms of primitive
+   variables in a conservation law form," "primitive variables" should read "conserved
+   variables"; Eq. (3.3) is written for $(\rho, \rho u, \rho v, \rho w, E)$.
+
+1. Section 3.1.3, p. 39, Eq. (3.6): this should read $c^2 = \gamma p/\rho$.
+
+1. Section 3.2, p. 39, sentence: "There are various metrics available that may be used
+   to assess the accuracy of a solution method or, alternatively, to verify its
+   correctness (see for example Oberkampf and Tarragon [33])." "Tarragon" should read
+   "Trucano".
+
+1. Section 3.2, p. 40, Eq. (3.11): this should read
+   $\mathbf{e}_j = \left(\alpha + \beta\left(\frac{CFL}{\lambda}\right)^p\right)\Delta x^p + H.O.T.$,
+   since substituting (3.10) into $\beta\Delta t^q$ with $q = p$ gives
+   $\beta(CFL/\lambda)^p\Delta x^p$. The same exponent is missing in the reference to
+   (3.11) on p. 44 ("$\beta\, CFL/c \gg \alpha$").
+
+1. Section 3.2, p. 41, sentence: "See Wesenburg [42] for an example of this performance
+   metric applied to magnetohydrodynamics." "Wesenburg" should read "Wesenberg".
+
+1. Section 3.2.1, p. 45, sentence: "These calculations required 27000 time steps with
+   CFL = 0.475." With 64 cells on $0 < x < 1$, unit advection speed and $CFL = 0.475$,
+   the time step is $\Delta t = 0.475/64$, so the stated final time $t = 1000$ requires
+   about 135,000 steps; 27,000 steps reach only $t \approx 200$. The curves in Figure
+   3.2 extend to about $t = 2000$.
+
+1. Section 3.2.1, p. 48, Figure 3.3(b): the subcaption should read "Solutions at
+   $t \approx 100$." The panel shows solutions, not errors.
+
+1. Section 3.2.2, pp. 51 and 57: the Burgers problem is posed on $0 < x < 2\pi$
+   (Eq. (3.18)), so a grid of $N$ cells has $\Delta x = 2\pi/N$. Where the text writes
+   $1/h$ or $1/\Delta x$ ("the knee at $1/h = 160$", "$40 \le 1/\Delta x \le 20480$" and
+   "$\Delta x = 1/2560$" on p. 51, and "$\Delta x = 1/40$" in the caption of Figure 3.6
+   on p. 57), it means the number of cells $N$.
+
+1. Section 3.2.3, p. 61, Eq. (3.19): the pulse is centered at $x = 0.25$, so $x/w$
+   should read $(x-0.25)/w$ in both exponentials.
+
+1. Section 3.2.3, p. 61, sentence: "where w = 0.1 is the characteristic half-width of
+   the pulse." This does not match Figure 3.7(a) (p. 63), where the analytic pulse falls
+   to half its peak value about 0.011 from its center, which gives $w \approx 0.013$.
+   Nor does it match the statement on pp. 61–62 that 512 cells resolve the half-width
+   by about sixteen cells, which implies $w \approx 1/32$; with $w = 0.1$, 512 cells give
+   about 51 cells per half-width.
+
+1. Section 3.2.3, p. 61, sentence: "At this point in the calculation, the MINMOD limiter
+   has reduced the peak amplitude by about 30%, VANLEER by nearly 15%, and SUPERBEE by
+   about 5%." In Figure 3.7(a), which this sentence describes, the peaks are about 0.51
+   (MINMOD), 0.65 (VANLEER) and 0.87 (SUPERBEE) against an analytic peak of 1, i.e.
+   reductions of about 49%, 35% and 13%. The ranking of the limiters is unaffected.
+
+1. Section 3.2.3, p. 61, sentence: "Table 3.2.3 shows the L1 errors and approximate
+   convergence rates for a series of calculations with grid resolution ranging from 64
+   cells to 4096 cells in the x-direction." "Table 3.2.3" should read "Table 3.13".
+
+1. Section 3.2.3, p. 63, Figure 3.7(a): the subcaption should read "Solutions at
+   $t = 0.4$." (as stated on p. 61). The plotted pulse is centered at
+   $x = 0.65 = 0.25 + 0.4$.
+
+1. Section 3.3.2, p. 72, sentence: "To begin the comparison, Figure 3.13(a) shows
+   snapshots of the density solution and density error distribution for ALEGRA/ECL,
+   ALEGRA/ECL-W, ALEGRA/UNS, FLASH/KNP and FLASH/PPM." The density error distribution
+   is shown in Figure 3.14, not in Figure 3.13(a).
+
+1. Section 3.3.2, p. 73, sentence: "Table 3.3.2 shows a tabular comparison of this
+   data." "Table 3.3.2" should read "Table 3.16".
+
+1. Section 3.3.2, p. 73, sentence: "Each method yields approximately the same error
+   levels with the exception of FLASH/PPM which yields a relative error 40% smaller than
+   ALEGRA/ECL." According to Table 3.16 (relative error 0.404), the FLASH/PPM error is
+   about 60% smaller than the ALEGRA/ECL error (40% of it).
+
+1. Section 3.3.2, p. 73, sentence: "Surprisingly, the FLASH algorithms are 5 to 12 times
+   more expensive than the ALEGRA/ECL methods, while ALEGRA/UNS is 60 to 137 times more
+   expensive than the ALEGRA/ECL algorithms." According to Table 3.16, the FLASH run
+   times are 5.4 to 13.4 times those of the ALEGRA/ECL methods, so "5 to 12" should read
+   "5 to 13".
+
+1. Section 3.3.2, pp. 74–75, captions of Figures 3.13 and 3.14: "four solution
+   algorithms" should read "five solution algorithms".
+
+1. Section 3.3.4, p. 89, caption of Figure 3.23: "Density and pressure solutions" should
+   read "Errors in density and pressure"; the figure shows errors (see its subcaptions
+   and p. 85).
+
+1. Section 3.3.4, p. 90, Table 3.19, column headings "$\Delta x = 1/32$",
+   "$\Delta x = 1/64$", "$\Delta x = 1/96$": the domain is $-1 \le x, y, z \le 1$ (p. 83),
+   so the $96^3$ mesh used for these tests (p. 85) has $\Delta x = 1/48$. If the columns
+   refer to $32^3$, $64^3$ and $96^3$ meshes, the headings should read
+   $\Delta x = 1/16$, $1/32$ and $1/48$.
+
+1. Section 3.4.1, p. 91, sentence: "The deterioriation of the LT3 scheme has already
+   been discussed by Bianco, Puppo and Russo who show that if θj is not regular enough
+   accuracy will deteriorate [6]." "deterioriation" should read "deterioration".
+
+1. Section 3.4.2, p. 92, Eq. (3.37): this should read
+   $\theta_j \sim 1 + \frac{\beta-\alpha}{\gamma}h$.
+
+1. Section 3.4.2, p. 92, after Eq. (3.37): "In general θj may be O(∆x) away from 1.
+   Thus KP3 cannot be expected to be better than first-order accurate." The conclusion
+   does not follow (here $h = \Delta x$). In (2.27), $\theta_j$ multiplies
+   $\mathbf{q}_j - \mathbf{L}_j$, which is $O(h^2)$ (the $\gamma h^2$ in (3.36)), so
+   $\theta_j - 1 = O(h)$ changes the reconstructed value by $O(h^3)$. This is the same
+   size as for LT3 in Section 3.4.1, where $\theta_j - 1 = O(h^2)$ multiplies
+   $\mathbf{q}_j - \bar{\mathbf{u}}_j = O(h)$; the reasoning used there therefore gives
+   at worst second order for KP3 as well. The first-order $L^\infty$ rate observed for
+   KP3 in Table 3.9 is not explained by this argument.
+
+1. Section 4.1, p. 98, sentence: "It is also known as Huen's method or the trapezoidal
+   rule RK2 method." "Huen's" should read "Heun's".
+
+1. Section 4.1, p. 99, sentence: "This scalar problem involves the solution to Burger's
+   equation with initial data" "Burger's" should read "Burgers'".
+
+1. Section 4.1, p. 99, sentence: "Figures 4.2(a) and 4.2(b) show snapshots of the
+   solution at time t = 0.125 for various second-order RK time integrators." In Figure
+   4.2 (p. 103) the analytic shock is at $x \approx 0.525$, which corresponds to
+   $t \approx 0.1$ for the initial data (4.19) and shock speed 0.25; at $t = 0.125$ it
+   would be at $x = 0.53125$.
+
+1. Section 4.2, p. 99, sentence: "These include an optimal three stage SSP method, an
+   optimal four stage SSP method, a minimal truncation error method, a 2 stage low
+   storage SSP method and a classical non-SSP low storage method." and p. 100, sentence
+   before Eq. (4.22): "For the general two stage third-order LS scheme one obtains the
+   relations" In both, "2 stage"/"two stage" should read "three-stage": the low-storage
+   SSP method LSSSP33 has three stages (Eqs. (2.68)–(2.74)).
+
+1. Section 4.2, p. 99, sentence: "Figures 4.3(a) and 4.3 show the experimental
+   results." This should read "Figures 4.3(a) and 4.3(b) show the experimental
+   results."
+
+1. Section 4.2, p. 100, Eq. (4.25): this should read $d = (1-\alpha_3)B_2 + B_3A_3$ (the
+   final parenthesis is extra).
+
+1. Section 4.2, p. 100, sentence: "Choosing α2 and α3 to match this c2 in the second and
+   third entries of the c3 minimum equation gives a first entry 1.45986 which is larger
+   than c2." With $\alpha_2 = c_2 d$, $\alpha_3 = c_2 B_3$ and the coefficients of Table
+   2.1, the denominator $(1-\alpha_2-\alpha_3)B_1 + A_2 d$ of the first entry in (4.24)
+   vanishes to within the precision of the coefficients, so the first entry is
+   unbounded rather than 1.45986. The conclusion that the SSP coefficient is
+   $c_2 = 0.322349$ is unaffected.
+
+1. Bibliography, p. 107, reference [2]: "J. E. Shepard" should read "J. E. Shepherd".
+
+1. Bibliography, p. 107, reference [5]: "discontinuties" should read "discontinuities".
+
+1. Bibliography, p. 108, reference [16]: "Kennnedy" should read "Kennedy".
+
+1. Bibliography, p. 108, reference [20]: "semi-descrete" should read "semi-discrete",
+   and "Numerische Mathematic" should read "Numerische Mathematik".
+
+1. Bibliography, p. 109, reference [23]: the volume should be 7, not 8.
+
+1. Bibliography, p. 109, reference [25]: "Cambgridge" should read "Cambridge".
+
+1. Bibliography, p. 109, reference [28]: "conservations laws" should read "conservation
+   laws".
+
+1. Bibliography, p. 109, reference [29]: the pages should be 391–402, not 291–402.
+
+1. Bibliography, p. 110, reference [34]: "Runga-Kutta" should read "Runge-Kutta".
+
+1. Bibliography, p. 110, reference [39]: "stabilty" should read "stability".
+
+1. Bibliography, p. 110, reference [44]: "Collela" should read "Colella".
