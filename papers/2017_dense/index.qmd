@@ -22,8 +22,9 @@ are the same in both. Each error is in both versions.
   or $C(A,b) \le 2$, so the proof of Statement 1 is incomplete. Statement 1 is still
   true: the same argument with $r = \min(C(A,b), 2)$ shows that
   $C(A,\bar{b}) \ge \min(C(A,b), 2)$.
-- Appendix, p. 957 (arXiv: Appendix A, p. 18), dense output in Shu–Osher form: this
-  should read
+- Appendix, p. 957 (arXiv: Appendix A, p. 18), dense output in Shu–Osher form: the sum
+  should be multiplied by $C$, so that the formula reads
   $u_{n+\theta} = \mu u_n + C\sum_{j=1}^s \bar{\beta}_j(\theta)\left(y_j + \frac{h}{C} f(y_j)\right)$,
-  with $\mu := 1 - C\bar{b}^\top(I+CA)^{-1}e$. The three methods written out after it
+  and the definition of $\mu$ is missing the vector $e$ of ones at the end; it should
+  read $\mu := 1 - C\bar{b}^\top(I+CA)^{-1}e$. The three methods written out after it
   are correct.
