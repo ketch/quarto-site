@@ -15,7 +15,8 @@ are the same in both; equations, theorems, and lemmas are numbered differently. 
 error is in both versions unless noted.
 
 - Section 1.1, sentence after Eq. (1.6) (journal p. 2852) / Eq. (6) (arXiv p. 3):
-  the assumption should read $c_i = \sum_j a_{ij}$.
+  "We make the usual assumption that $c_j = \sum_i a_{ij}$." This should read
+  $c_i = \sum_j a_{ij}$.
 - Section 1.1, third line of the display leading to Eq. (1.7) (journal p. 2852) /
   Eq. (7) (arXiv p. 3): this line should read
   $2\Delta t \sum_j b_j \langle y_j, f_j\rangle + 2\Delta t \sum_j b_j \langle u^n - y_j, f_j\rangle + \Delta t^2 \sum_{i,j} b_i b_j \langle f_i, f_j\rangle$.
@@ -51,22 +52,31 @@ error is in both versions unless noted.
 - Section 2.2 (journal p. 2858 / arXiv p. 9): the displayed definition of $g(v)$ is
   correct; the phrase "where $g(v) = f(v_{m+1}, v_{1:m})$" that follows it is
   incorrect and should be ignored.
-- Section 3.1 (journal p. 2859 / arXiv p. 10): the statement that
-  $S(A,\gamma b)\to\mathbb{C}$ as $\gamma \to 0$ is false. Since
-  $|1+\gamma(R(z)-1)|^2 = 1 + 2\gamma\,\mathrm{Re}(R(z)-1) + \gamma^2|R(z)-1|^2$,
-  every $z$ with $\mathrm{Re}\,R(z) > 1$ (for instance small positive real $z$) lies
-  outside $S(A,\gamma b)$ for all $\gamma>0$.
-- Section 3.1 (journal p. 2859 / arXiv p. 11): the terms of $E_\gamma(y)$ alternate in
-  sign: $E_\gamma(y) = 2\gamma(1-\gamma)(1-\cos y) + O(y^{p+1})$, so for instance the
-  $y^4$ term is $-\gamma(1-\gamma)y^4/12$. The conclusion (stability on a segment of
-  the imaginary axis for $0<\gamma<1$) still follows from the $y^2$ term.
-- Section 4.1 (journal p. 2862 / arXiv pp. 13–14): $I(A,b)$ is the half-length of the
-  imaginary-axis stability interval (the imaginary stability boundary), and the
-  energy of mode $\xi$ is multiplied by $|R(i\xi\Delta t)|^2$ at each step, not
-  $|R(i\xi\Delta t)|$.
-- Section 4.4 and Figs. 8–11 (journal pp. 2866–2868 / arXiv pp. 16–21): the
-  description of the Burgers' equation experiment does not match the figures. For
-  the initial data $\exp(-30x^2)$ the shock forms at $t \approx 0.21$, so $t=0.03$ is
-  not "just before shock formation", and Fig. 9 shows step sizes larger than $0.03$.
-  Some parameter of the experiment as stated (initial data, final time, or step-size
-  units) differs from what was used to produce the figures.
+- Section 3.1, paragraph after Theorem 3.1 (journal p. 2859) / Theorem 7 (arXiv
+  p. 10): "Note also that as $\gamma \to 0$, the RRK method tends to the identity map,
+  and $S(A,\gamma b) \to \mathbb{C}$." As $\gamma \to 0$, $S(A,\gamma b)$ does not tend
+  to $\mathbb{C}$; it grows toward the set
+  $\{z : \mathrm{Re}\,R(z) < 1\} \cup \{z : R(z) = 1\}$.
+- Section 3.1, displayed expansion of $E_\gamma(y)$ and the sentence after it
+  (journal p. 2859 / arXiv p. 11): "The leading terms up to $y^p$ (which vanish for a
+  standard RK method) are positive for $0 \le \gamma < 1$, ..." The expansion should
+  read $E_\gamma(y) = 2\gamma(1-\gamma)(1-\cos y) + O(y^{p+1})$, whose terms alternate
+  in sign (the $y^4$ term is $-\gamma(1-\gamma)y^4/12$). The conclusion of that
+  sentence (that $S(A,\gamma b)$ contains a segment of the imaginary axis around 0 for
+  $\gamma \in [0,1)$) still holds, because the leading term $\gamma(1-\gamma)y^2$ is
+  positive.
+- Section 4.1 (journal p. 2862 / arXiv p. 13): "The energy associated with mode $\xi$
+  is modified by the factor $|R(i\xi\Delta t)|$ at each step." The factor is
+  $|R(i\xi\Delta t)|^2$. Likewise, in the next paragraph the factor
+  $|R_\gamma(i\xi\Delta t)|$ should be $|R_\gamma(i\xi\Delta t)|^2$.
+- Section 4.1, sentence after the formula for $\Delta t_{\max}$ (journal p. 2862 /
+  arXiv p. 14): "where $I(A,b)$ is the length of the method's imaginary axis stability
+  interval." $I(A,b)$ is the half-length of that interval (the imaginary stability
+  boundary).
+- Section 4.4.1 (journal p. 2866 / arXiv p. 18): "Convergence results at $t = 0.03$
+  (just before shock formation) are shown in Figure 9, ..." (and similarly in the
+  caption of Fig. 9). For the stated initial data $\exp(-30x^2)$ the shock forms at
+  $t \approx 0.21$, not just after $t = 0.03$, and Fig. 9 shows step sizes larger
+  than $0.03$. Some parameter of the Burgers' equation experiments as described
+  (initial data, final time, or step-size units) differs from what was used to
+  produce Figs. 8–11.
