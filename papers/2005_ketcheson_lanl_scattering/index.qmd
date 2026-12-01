@@ -6,3 +6,125 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2005_ketcheson_lanl_scattering in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Los Alamos National Laboratory Research
+Note X-5-RN(U)05-35, LA-UR-05-7048, October 20, 2005).
+
+1. Section II.A, p. 3, Eq. (5): this should read $q_n^g = 0 \quad (n>1)$.
+
+1. Section II.A.i, p. 3, Eqs. (6) and (8): $D_{n,i}$ is defined as "the length of the
+   ray's path through layer $i$", so the last factor should be
+   $(1-e^{-\Sigma_1 D_{n,1}})$. The printed factor $(1-e^{-2\Sigma_1 D_{n,1}})$ is
+   correct only if $D_{n,1}$ is half the length of the path through the source, as $d_1$
+   is in Eq. (9).
+
+1. Section II.A.i, p. 3, Eqs. (7)–(8): the factor 2 should be removed, so that these read
+   $\psi(r) = \int_0^{\arcsin(r_1/r)} \sin(\theta)\psi(r,\theta-\pi)\,d\theta = \frac{q}{2\Sigma_1}\int_0^{\arcsin(r_1/r)}\cdots$.
+   With the normalization of the angular flux in Eq. (6), which is the one that makes
+   the leakage formulas (13)–(15) correct, the printed formula gives twice the scalar
+   flux (at large $r$ it gives $2M/(4\pi r^2)$). The same factor 2 should be removed from
+   Eqs. (37)–(38) on p. 6. The leakage formulas are unaffected.
+
+1. Section II.B.ii, p. 4, Eq. (24): this should read $r_n = \sum_{i=1}^{n} T_i$.
+
+1. Section II.B.iv, p. 5, Eq. (34): the left side should be
+   $\partial M/\partial \Sigma_{t,n}$, and the integrand should have $u$ in place of $-u$:
+   $\frac{\partial M}{\partial \Sigma_{t,n}} = 2\pi r_d^2\frac{q}{\Sigma_{t,1}}\int_{-1}^{-\sqrt{1-(r_1/r_d)^2}} u(d_n-d_{n-1})e^{-\left(\sum_{m=2}^N \Sigma_{t,m}(d_m-d_{m-1})\right)}\left(1-e^{-2\Sigma_{t,1}d_1}\right)du$
+   for $n>1$. As printed, the derivative is positive, which would mean that more
+   absorption in a shield layer increases the leakage.
+
+1. Section II.B.iv, p. 5, Eq. (35): this should read
+   $\frac{\partial M}{\partial \rho_n} = \frac{\Sigma_{t,n}}{\rho_n}\frac{\partial M}{\partial \Sigma_{t,n}} + \frac{M}{\rho_n}\delta_{n1}$,
+   in agreement with Eq. (32).
+
+1. Section II.C.i, p. 6, Eq. (38): the integrand is missing the factor $\sin(\theta)$
+   from Eq. (37).
+
+1. Section II.C.iii, p. 6, Eqs. (42)–(43): with $p = r\sin(\Omega)$, the length of the
+   path through layer $m<n$ is
+   $2\sqrt{r_m^2-p^2}\,H(r_m-p) - 2\sqrt{r_{m-1}^2-p^2}\,H(r_{m-1}-p)$; the printed
+   formula gives the chord through the whole sphere of radius $r_m$. Also, the $m<n$
+   formula and the last term of the $m=n$ formula apply only to inward rays
+   ($\cos(\Omega)<0$, i.e. $u>0$), so they need the factor $H(-\cos(\Omega))$. For outward
+   rays the printed formulas give nonzero lengths in the inner layers and can give a
+   negative length in layer $n$.
+
+1. Section III, pp. 7–8, subsection headings: the subsection numbers "III..v",
+   "III..vi", "III..vii" and "III..viii" are garbled; these are the first four
+   subsections of Section III.
+
+1. Section III, p. 7, Eq. (53): the product $\psi^*(r_n)\psi(r_n)$ of the angle-integrated
+   fluxes (7) and (18) is not the angular integral of the product of the angular fluxes,
+   which the inner product in Eq. (52) requires. With the angular fluxes normalized as in
+   Eqs. (6) and (17), and $\mu$ the cosine of the angle between the direction of travel
+   and the outward radial direction, the formula should read
+   $\frac{\partial M}{\partial r_n} = 4\pi r_n^2\left(\Delta q_n\int_{-1}^{1}\psi^*(r_n,\mu)\,d\mu - 2\Delta\Sigma_n\int_{-1}^{1}\psi^*(r_n,\mu)\psi(r_n,\mu)\,d\mu\right)$.
+   Note that $\int_{-1}^{1}\psi^*\,d\mu$ is half the value given by Eq. (19). The same
+   applies to Eqs. (115), (116) and (122) on p. 25.
+
+1. Section III, p. 8, Eqs. (55)–(56): only the term for component $i$ depends on $f_i$,
+   so these should read
+   $\frac{\partial\Sigma}{\partial f_i} = \rho_s N_A\frac{\sigma_{t,i}}{A_i}$ and
+   $\frac{\partial M}{\partial f_i} = \rho_s N_A\left\langle\psi^*\left(\frac{q}{A_i} - \frac{\sigma_{t,i}}{A_i}\psi\right)\right\rangle$
+   (compare Eq. (28)).
+
+1. Sections IV–V, pp. 9–26, and the legends of Figs. 2, 4–7 and 9–17: "Roussopolos"
+   (and "Roussoplos" on p. 17) should read "Roussopoulos".
+
+1. Section IV.B, p. 11, Eq. (82): the text before it describes $\gamma$ as "the average
+   path length of a ray through the perturbed region, relative to the path length for
+   rays that pass perpendicular to the perturbed interface". For a ray at angle $\theta$
+   to the normal of the interface, this ratio is $1/\cos(\theta) \ge 1$, but Eq. (82)
+   sets $\gamma = \cos(\theta) \le 1$.
+
+1. Section IV.D, p. 11, sentence: "The integral (83) cannot be evaluated analytically."
+   It can: substituting $s = \sqrt{r_1^2 - r_d^2\sin^2(\theta)}$ gives
+   $M_d = \frac{2\pi q}{\Sigma_t}\int_0^{r_1} s\left(1-e^{-2\Sigma_t s}\right)ds = \frac{\pi q}{\Sigma_t}\left(r_1^2 + \frac{r_1 e^{-2\Sigma_t r_1}}{\Sigma_t} - \frac{1-e^{-2\Sigma_t r_1}}{2\Sigma_t^2}\right)$,
+   which is independent of $r_d$ and has the limits (91)–(92).
+
+1. Section IV, pp. 12–23, Figs. 2, 4, 5 and 9–17: the horizontal axis, labeled "r",
+   shows the size of the perturbation, $\Delta r$. (In Figs. 6–7 the same label denotes
+   the unperturbed radius.)
+
+1. Section IV.D, p. 13, Fig. 3: the axis labels "f" and "R" are not defined; the figure
+   plots $M_d/\bar q$ against $\bar\Sigma_t$.
+
+1. Section IV.E, p. 16, Eq. (100): this should read
+   $p = \frac{\ln(\Delta M_1/\Delta M_2)}{\ln(\Delta r_1/\Delta r_2)}$.
+
+1. Section IV.E, p. 16, Eqs. (101) and (103), and Section IV.F.i, p. 20, Eq. (107): the
+   exponents need a minus sign: $M' = M_0e^{-\Delta\Sigma_t\Delta r}$,
+   $M_{exp} = M_0e^{-\langle\psi^*\Delta\Sigma_t\psi\rangle/M_0}$ and
+   $M_{MP} = M_{SD}e^{-\langle\psi^*\Delta\Sigma_t\psi\rangle/M_0}$. Only with the minus
+   sign does (103) expand to (104).
+
+1. Section V.A, p. 24, Eqs. (109)–(110): the sum in (109) runs over the $G$ gamma lines,
+   so its upper limit should be $G$, not $N$. For the error function (108), whose
+   Jacobian (113) has one row per gamma line, the left side of (110) should be
+   $\nabla_x\epsilon(x^i)\,\Delta x$, without the transpose.
+
+1. Section V.B, p. 25, Eq. (119): the middle expression should be
+   $\int_{r_n}^{r_n'}\psi^*\Delta q\,dV$.
+
+1. Section V.C, p. 26, Eq. (126): the right side is missing a factor 2:
+   $(\nabla_x\chi^2)_j = 2\sum_{i=1}^G\frac{M^i-M_0^i}{(\sigma^i)^2}\cdot\frac{\partial M^i}{\partial x_j}$.
+
+1. Section V.C, p. 26, Eq. (127): this should read
+   $x^{i+1} = x^i - \left(R'(x^i)^TR'(x^i) + \lambda D(R'^TR')\right)^{-1}R'(x^i)^TR(x^i)$.
+   As printed, the diagonal of $R'^TR'$ is counted $2+\lambda$ times, so the iteration
+   does not reduce to Gauss–Newton as $\lambda\to 0$.
+
+1. Section VI.A, p. 27, sentence: "QUADPACK is freely available from NETLIB
+   (www.netlib.com)." The address should be www.netlib.org.
+
+1. Section VI.C, p. 30, sentence: "Table VI.C shows the number of iterations required to
+   converge for each test case; for comparison, the results of the Newton-Raphson methods
+   of the previous section are also included." "Table VI.C" should read "Table 3".
+
+1. Section VI.C, p. 32, Table 3, column "NR-ADJ": this is the Newton–Raphson adjoint
+   method of Section V.B (p. 26), called NR-SPV in Section VI.B. The column shows no
+   convergence for cases 1c and 4, but the text says that NR-SPV converged in a few
+   iterations for cases 1a–1c (p. 28) and, with the original SVD threshold, in 16
+   iterations for case 4 (p. 30).
