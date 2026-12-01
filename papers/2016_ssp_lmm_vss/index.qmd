@@ -6,3 +6,41 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2016_ssp_lmm_vss in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Numer. Anal. 54(5):2799–2832) and
+for [arXiv v2](https://arxiv.org/abs/1504.04107v2). Section, theorem, table, and figure
+numbers are the same in both; equations are numbered by section in the journal version
+and consecutively in arXiv. Each error is in both versions unless noted.
+
+1. Section 1, p. 2799, and Section 2.1, pp. 2801–2802: "SPP" should read "SSP" (strong
+   stability preserving) in the sentences "The principal area of application of SPP
+   methods is the integration of nonlinear systems of hyperbolic conservation laws." and
+   "Trade-offs between Runge–Kutta and LMMs have been discussed at length elsewhere, but
+   one reason for preferring LMMs over their Runge–Kutta counterparts in the context of
+   SPP stems from the recent development of a high-order positivity preserving limiter
+   [16].", in the heading "2.1. SPP.", and in the sentence "The class of methods that
+   satisfy (2.10) whenever f satisfies (2.7) are known as SPP methods." Journal version
+   only.
+
+1. Title page, p. 2799, author footnotes † and ‡: "Computer, Electrical, aand
+   Mathematical Sciences and Engineering Division" should read "Computer, Electrical,
+   and Mathematical Sciences and Engineering Division". Journal version only.
+
+1. Section 6.4, p. 2814 (arXiv p. 19): "We use a spatial step size $\Delta x = 2^{-d}$,
+   $d = 6,\dots,11$, and compute the solution at a final time $t = 5$ (i.e., after 10
+   cycles)." This should read $d = 7,\dots,11$, matching the grids $N = 128,\dots,2048$
+   in Table 1. Table 1 is correct.
+
+1. Section 6.6, p. 2817 (arXiv p. 21), initial conditions of the Woodward–Colella
+   problem: $v(x,0) = 0$ should read $u(x,0) = 0$.
+
+1. Section 6.7, p. 2817 (arXiv p. 21), initial condition: $u(x,y,0) = -x g(x,y)$ and
+   $v(x,y,0) = -y g(x,y)$ should read $(hu)(x,y,0) = -x g(x,y)$ and
+   $(hv)(x,y,0) = -y g(x,y)$. The code used for the computations sets the momenta, not
+   the velocities, to these values. The flow is still inward, and the results shown are
+   those of this initial condition.
+
+1. References, p. 2832, reference [1]: "Haekensack" should read "Hackensack". Journal
+   version only.
