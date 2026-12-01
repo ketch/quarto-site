@@ -16,6 +16,10 @@ figure numbers are the same in both. Each error is in both versions.
 
 - Section 1, p. 454 (arXiv p. 1): "The true solution $y(t) = \phi(t)$ evolves on an
   $O(1)$ time scale." This should read $u(t) = \phi(t)$.
+- Section 1, p. 454 (arXiv p. 2): "The condition $\tau^{(\eta)} = 0$ for
+  $0 \le \eta \le j$ appears often in the literature and is also referred to as the
+  simplifying assumption $C(\eta)$ [12]." This should read "for $1 \le \eta \le j$
+  ... the simplifying assumption $C(j)$".
 - Section 1, p. 455 (arXiv p. 2), sentence after Eq. (3): "In the non-stiff limit
   ($\zeta \ll 1$), a Neumann expansion yields
   $\zeta(I-\zeta A)^{-1} = \zeta I + \zeta^2 A + \zeta^3 A^2 + \dots$, leading to
@@ -30,9 +34,6 @@ figure numbers are the same in both. Each error is in both versions.
   $c_2 = a_{21} + a_{22} = 0$; for example, $a_{21} = -1$, $a_{22} = 1$ satisfies
   them. Applying the same argument to each later row shows that every $c_i = 0$,
   which contradicts the quadrature condition $b^T c = 1/2$. The theorem still holds.
-- Section 2, p. 456 (arXiv p. 3), Theorem 2: "for all $\zeta > 0$" (in the title,
-  the statement, and the proof) should read "for all $\zeta > 0$ for which
-  $I - \zeta A$ is invertible".
 - Section 2, p. 456 (arXiv p. 4), Theorem 3: the statement needs the hypothesis that
   the scheme is consistent ($b^T e = 1$). Without it, there are counterexamples, for
   example $A = \begin{pmatrix} 1 & 0 \\ -1 & 2\end{pmatrix}$, $b = (1,-1)^T$, for
@@ -47,9 +48,36 @@ figure numbers are the same in both. Each error is in both versions.
   Eq. (5) with $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$. Hence a
   scheme with $\tilde{q}_e \ge 4$ has $c = \nu e$, which is impossible for a
   consistent scheme. The theorem holds for consistent schemes.
+- Section 3, p. 459 (arXiv p. 6), tableau of the order 4 scheme with WSO 3: the
+  entry "1" in the bottom-left cell (the row of $b^T$) should be blank.
+- Section 4.2, Fig. 3, p. 460 (arXiv p. 7): the errors are plotted at
+  $\Delta t = 2^{-k}$, but they were computed with $N = \lceil 1.2\cdot 2^k\rceil$
+  steps of size $\Delta t = 1.2/N$, which is up to 4% smaller. The slopes are
+  unaffected.
+- Section 4.3, p. 461 (arXiv p. 8), sentence after Eq. (7): "Here $\nu = 0.1$ and
+  $u(x,t) = \cos(2+10t)\sin(0.2+20x)$." The results in Fig. 4 were computed with
+  $\nu = 1$. With $\nu = 0.1$ the errors are larger, but the convergence rates
+  stated in the text still hold.
 - Section 4.3, p. 461 (arXiv p. 8): "Figure 4 shows that order reduction arises with
   the stage order 1 scheme, and that the WSO 2 scheme recovers 3rd order convergence
   for $u$ and $u_x$, ..." "The stage order 1 scheme" should read "the WSO 1 scheme";
   all three schemes have stage order 1.
+- Section 5, p. 462 (arXiv p. 8): "The numerical results confirm that the schemes avoid
+  OR for linear problems and for some nonlinear problems in which the mechanism for
+  order reduction is linear (i.e., boundary conditions)." This holds for the order 3
+  schemes. The order 4 scheme with WSO 3 does show order reduction on linear
+  problems: order 3 for the linear ODE (Fig. 2, right) and orders 3.5 and 3 for
+  $u_x$ and $u_{xx}$ in the Schrödinger test (Fig. 3, right), as explained in
+  Section 4 (WSO $p$ is required for ODEs).
+- Section 5, p. 462 (arXiv p. 9): "The key limitation found herein is that the
+  eigenvector criterion cannot go beyond WSO 3 for DIRK schemes." This should read
+  "for DIRK schemes with invertible $A$", as in Theorem 3. Schemes with an explicit
+  first stage can go beyond WSO 3. For example, the following 4-stage scheme of
+  order 3 satisfies the WSO eigenvector criterion of order 4 (to rounding error).
+  The rows of $A$ are (0, 0, 0, 0); (0.095555663512416, 0.280571891807317, 0, 0);
+  (0.035735351422709, −0.014437381726818, 0.079485105003125, 0); and
+  (0.258712272842748, −0.127426490593407, 0.892528870533618, 0.265657741121142),
+  and $b$ = (0.602372448784417, 1.233157388661074, −0.936803391564302,
+  0.101273554118811).
 - Reference 12, p. 463 (arXiv p. 10): the authors are E. Hairer and G. Wanner, in that
   order.
