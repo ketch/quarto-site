@@ -6,3 +6,99 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2013_sd_erk in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Sci. Comput. 35(2):A957–A986) and
+for [arXiv v2](https://arxiv.org/abs/1207.5830v2). Section numbers are the same in both.
+Equations, figures and tables are numbered by section in the journal version and
+consecutively in arXiv, so both numbers are given; some reference numbers also differ.
+Each error is in both versions unless noted.
+
+1. Section 2, p. A959 (arXiv p. 4), sentence: "For a $(p + 1)$th-order accurate
+   $d$-dimensional scheme, $N^s$ solution collocation points with index $j$ are
+   introduced at positions $\vec\xi_j^s$ in each cell $i$, with $N^s$ given by
+   $N^s = (p + 1)^3$." This should read $N^s = (p+1)^d$.
+
+1. Section 2, p. A959 (arXiv p. 4), Eq. (2.5) (arXiv: Eq. (5)), second line: this should
+   read $L_j^s(\vec\xi_m^{\,s}) = \delta_{jm}$.
+
+1. Section 2.2.1, p. A963 (arXiv p. 8), Eq. (2.19) (arXiv: Eq. (19)): this should read
+   $\vec r_1^{\,\prime} = (1, 0)^T$, $\vec r_2^{\,\prime} = (0, 1)^T$, since the primed
+   vectors are dimensionless ($\vec r_1 = \Delta r\, \vec r_1^{\,\prime}$, p. A962).
+
+1. Section 3, p. A964 (arXiv p. 8), Eq. (3.2) (arXiv: Eq. (21)), second line: the sum
+   should run from $j=1$ to $s$:
+   $Q^{n+1} = Q^n + \Delta t \sum_{j=1}^{s} b_j F(Y_j)$.
+
+1. Section 3.1, p. A964 (arXiv p. 9), Eq. (3.4) (arXiv: Eq. (23)): the sum should start
+   at $j=1$: $\psi(z) = 1 + \sum_{j=1}^{s} b^T A^{j-1} e\, z^j$.
+
+1. Section 3.2, p. A966 (arXiv p. 12), unnumbered display defining $C^{(p+1)}$: this
+   should read $C^{(p+1)} = \left(\sum_i \left(\tau_i^{(p+1)}\right)^2\right)^{1/2}$. The
+   tabulated values of $C^{(p+1)}$ are correct.
+
+1. Section 3.2, p. A967 (arXiv p. 12), sentence: "To avoid the need for large amounts of
+   memory, we employ the low-storage algorithm presented in [24], which reduces the
+   requirement to $3\times N^{DOF}$, i.e., 3 registers per stage." This should end
+   "i.e., 3 registers"; Algorithm 1 uses three registers for any number of stages.
+
+1. Section 3.2, p. A967 (arXiv p. 12), Problem 2: the index ranges of the constraints
+   should be $1 \le j \le p$ and $1 \le j \le s$.
+
+1. Section 3.3, p. A968 (arXiv p. 13), sentence: "The maximum stable CFL number
+   $\nu_{stab}$ defined in section 2.2.1 is also shown for completeness." The reference
+   should be to section 3.1 (Eq. (3.8); arXiv: Eq. (27)).
+
+1. Section 3.4, p. A970 (arXiv p. 15), Table 3.2 (arXiv: Table 2), last row: "Optimal
+   ERK(18,3)" should read "Optimal ERK(17,3)". The values in this row are those of the
+   17-stage method of Table A.4 (arXiv: Table 8).
+
+1. Section 4.2, p. A972 (arXiv p. 17), Eq. (4.3) (arXiv: Eq. (33)): the flux should read
+   $\vec{\mathbf f} = \vec a\, q$.
+
+1. Section 4.2, p. A972 (arXiv p. 17), velocity field after Eq. (4.4) (arXiv: Eq. (34)):
+   this should read $\vec a(x,y) = \omega\,[y,\ -x]^T$. The printed field rotates the
+   pulse counterclockwise, from $(0, 7.5)$ to $(-7.5, 0)$ at $t = 0.25$; the text (a
+   clockwise rotation, with exact solution centered at $(7.5, 0)$) and Fig. 4.2 (arXiv:
+   Fig. 6) correspond to the corrected field.
+
+1. Section 4.2, p. A972 (arXiv p. 20), Eq. (4.6) (arXiv: Eq. (36)): the absolute-value
+   bar before the second "max" should be removed, so that the equation reads
+   $\|\varepsilon(t^e)\|_{L_\infty} = \max_i |\varepsilon_i| = \max_i |Q_i(t^e) - q_{ex,i}(t^e)|$.
+
+1. Section 4.3, p. A976 (arXiv p. 23), Eq. (4.14) (arXiv: Eq. (44)): the right side should
+   be multiplied by $10^{-3}$. As printed, the formula gives
+   $p'(0,x,y) = c_0^2 e^{-\eta^2/b^2}$, which is 1000 times the initial pressure in
+   (4.13) (arXiv: (43)). With the factor $10^{-3}$, the formula gives the range of
+   pressure values shown in Fig. 4.5 (arXiv: Fig. 9).
+
+1. Section 4.3, p. A976 (arXiv p. 24), line after Eq. (4.14) (arXiv: Eq. (44)): this
+   should read $\eta = \sqrt{x^2 + y^2}$, since the initial pulse and the domain are
+   centered at the origin.
+
+1. Section 4.4, p. A979 (arXiv p. 28), Fig. 4.10(b) (arXiv: Fig. 14(b)): the labels
+   "2,1", "3,1" and "8,1" of the 2nd-order group should read "2,2", "3,2" and "8,2".
+
+1. References, p. A985 (arXiv p. 32), [2] (arXiv: [3]): "J. Schöerl" should read
+   "J. Schöberl".
+
+1. References, p. A985 (arXiv p. 33), [13]: the title should end "...and Their
+   Application to Some Heat Transfer Problems".
+
+1. References, p. A985 (arXiv p. 33), [18]: the title should end "...der
+   Differentialgleichungen einer unabhängigen Veränderlichen", the journal should be
+   Z. Math. Phys. (Zeitschrift für Mathematik und Physik), and the pages should be
+   23–38.
+
+1. References, p. A986 (arXiv p. 34), [27]: the journal should be Z. Math. Phys.
+   (Zeitschrift für Mathematik und Physik).
+
+1. References, p. A986 (arXiv p. 34), [30]: the pages should be 364–372.
+
+1. References, p. A986 (arXiv p. 35), [40]: the volume should be 57.
+
+1. References, arXiv p. 32, [1]: "K. Abeele" should read "K. Van den Abeele". arXiv v2
+   only.
+
+1. References, arXiv p. 34, [28]: the year "2102" should read "2012". arXiv v2 only.
