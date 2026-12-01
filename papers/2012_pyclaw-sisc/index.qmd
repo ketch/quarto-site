@@ -6,3 +6,78 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2012_pyclaw-sisc in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Sci. Comput. 34(4):C210–C231) and for
+[arXiv v2](https://arxiv.org/abs/1111.6583v2). Section, equation, listing, figure, and
+reference numbers are the same in both. Each error is in both versions unless noted.
+
+1. Section 1, p. C212 (arXiv p. 3), Listing 2, lines 16–20: lines 16–17 store the
+   velocities of test case 6 of [13] in the momentum components `q[1]` and `q[2]`. With
+   `u = 0.75*t - 0.75*b` and `v = 0.5*l - 0.5*r`, the lines should read
+   `solution.q[1,...] = solution.q[0,...]*u`, `solution.q[2,...] = solution.q[0,...]*v`,
+   and `solution.q[3,...] = 0.5*solution.q[0,...]*(u**2+v**2) + 1./(gamma-1.)`. As
+   printed, the listing sets velocities $u/\rho$, $v/\rho$ and a pressure different from 1
+   in the two quadrants where $\rho \ne 1$, so it does not solve test case 6.
+
+1. Section 2, p. C212 (arXiv p. 4), Eq. (2.1): this should read
+   $\kappa(\mathbf{x})\mathbf{q}_t + \nabla\cdot \mathbf{f}(\mathbf{q},\mathbf{x}) =
+   \mathbf{s}(\mathbf{q},\mathbf{x})$ (no subscript $x$ on the flux).
+
+1. Section 2, p. C213 (arXiv p. 4): "In order to combat this, shock-capturing methods use
+   special nonlinear algorithms to compute numerical derivatives in a nonoscillatory way
+   by limiting the the value of the computed derivative in the vicinity of a
+   discontinuity [15]." "the the value" should read "the value".
+
+1. Section 3.3, p. C217 (arXiv p. 9), text before Listing 3 and Listing 3, line 1: "replace
+   line 9" should read "replace line 4", and line 1 of Listing 3 should read
+   `solver = pyclaw.SharpClawSolver2D(riemann.rp2_euler_4wave)`. The solver is created on
+   line 4 of Listing 2, which is a two-dimensional problem.
+
+1. Section 5.2, arXiv p. 12: "The parallel operations scale extremely well: the the CFL
+   condition-related reduction takes essentially the same amount of time for all runs from
+   16 processors up, as does the communication of ghost cell values in localToGlobal."
+   "the the CFL" should read "the CFL". arXiv v2 only.
+
+1. Section 6.2, p. C222 (arXiv p. 15): "There are many excellent open source distributed
+   version control hosting sites, including Bitbucket (http://www.bitbucket.org) and
+   GitHub (http://www.github.org), which provide a range a services to both developers and
+   community users." The GitHub address should be http://www.github.com.
+
+1. Section 7.1, p. C223 (arXiv p. 15), Eq. (7.1): the diagonal entries of the momentum
+   flux should read $hu^2 + \frac{1}{2}gh^2$, $hv^2 + \frac{1}{2}gh^2$, and
+   $hw^2 + \frac{1}{2}gh^2$.
+
+1. Section 7.2, p. C225 (arXiv p. 17): "Behind the shock, $p = 5$, $\rho \approx 2.82$,
+   $v \approx 1.61$, and these conditions are also imposed at the left edge of the
+   domain." $v \approx 1.61$ should read $u \approx 1.61$ (the shock moves in the
+   $z$-direction; $v = 0$).
+
+1. Section 7.2, arXiv p. 19, Fig. 7.2(b) caption: "location of of bubble material" should
+   read "location of bubble material". arXiv v2 only.
+
+1. Section 7.3, p. C226 (arXiv p. 18), Eq. (7.5): this should read
+   $\sigma(\epsilon,x,y) = \exp(K(x,y)\epsilon) - 1$, so that zero strain gives zero
+   stress. The computed results are unaffected, since only derivatives of $\sigma$ enter
+   (7.4).
+
+1. Section 7.3, p. C228 (arXiv p. 20): "In units of the medium periodi, the domain
+   considered is 200 × 200, and the grid spacing is $\Delta x = \Delta y = 1/240$."
+   "periodi" should read "period".
+
+1. Section 7.3, p. C228 (arXiv p. 20): "Hence the full simulation involves
+   $6.8\times 10^9$ unknowns." This should read $6.9\times 10^9$ ($48{,}000^2$ cells with
+   three unknowns each).
+
+1. References, p. C230 (arXiv p. 22), [7]: the title should read "The motion of atmospheric
+   disturbances on the spherical earth".
+
+1. References, p. C230 (arXiv p. 23), [12]: the first editor is H. G. Bock, not
+   "H. G. Block".
+
+1. References, p. C231 (arXiv p. 23), [29]: the second author is Y. Li, not "L. Yong".
+
+1. References, p. C231 (arXiv p. 23), [30]: the title should read "A standard test set for
+   numerical approximations to the shallow water equations in spherical geometry", and the
+   pages should read 211–224.
