@@ -6,3 +6,109 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2018_perturbations in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 76(3):1337–1369) and for
+[arXiv v2](https://arxiv.org/abs/1505.04024v2). Section, equation, theorem, lemma,
+proposition, table, and figure numbers are the same in both. Remark and reference numbers
+differ: journal Remark 2 and journal reference [3] are not in arXiv v2, so journal Remarks
+3–9 are arXiv Remarks 2–8, and journal references [4]–[31] are arXiv [3]–[30]. Each error
+is in both versions unless noted.
+
+1. Section 1, p. 1338 (arXiv p. 2): "We refer to [13, pp. 1–2] and [24, p. 501] for
+   details." (arXiv: [12, p. 1-2]). Pages 1–2 are not pages of reference [13], which
+   occupies pp. 924–948 of SIAM J. Numer. Anal. 43.
+
+1. Section 1.1.1, p. 1340 (arXiv p. 4): "In practice, for hyperbolic problems, $\tilde f$
+   and $f$ are discretizations of a spatial differential operator [30, p.144], and their
+   difference can be made arbitrarily small by increasing the accuracy of these
+   discretizations." (arXiv: [29, p.144]). Page 144 is not a page of reference [30], which
+   occupies pp. 439–471 of J. Comput. Phys. 77.
+
+1. Section 2, p. 1344 (arXiv p. 8), Eq. (15): the coefficients should read
+   $\gamma_{j\ell} = \frac{r^j}{(j-\ell)!\,\ell!}\frac{\partial^j\psi}{\partial z^{j-\ell}\partial\tilde z^{\ell}}(-r,-r)$;
+   that is, $j!$ should be $(j-\ell)!\,\ell!$, and the evaluation point $(-r,r)$ should be
+   $(-r,-r)$. Only the non-negativity of the $\gamma_{j\ell}$ is used later, so nothing
+   else is affected.
+
+1. Section 2.1.2, p. 1347 (arXiv p. 11), Table 2: the entries for $(s,p) = (7,6)$ and
+   $(s,p) = (10,5)$ should read 3.54 and 5.94 (the computed values are 3.5448 and 5.9444).
+   The printed values are still upper bounds on $R^{\text{opt}}_{\text{Lin}}(K)$.
+
+1. Section 3.2, p. 1353 (arXiv p. 16), Example 3, first display: the equivalence
+   $v_r \ge 0 \iff \alpha > 0$ and $0 \le r \le 1/\alpha$ fails for $\alpha < 0$. Since
+   $v_r = (1,\ 1-\alpha r,\ 1-r+r^2/2)^t$, for $\alpha < 0$ we have $v_r \ge 0$ for every
+   $r \ge 0$. Formula (45) is unaffected, because $\alpha_r \ge 0$ already requires
+   $\alpha \ge 1/2$.
+
+1. Section 3.2, p. 1353 (arXiv p. 17), Example 3: "$R^{\text{opt}}(K) =
+   R^{\text{opt}}_{\text{Lin}}(K) = (1+\sqrt{7}) \approx 1.21525$" should read
+   "$R^{\text{opt}}(K) = R^{\text{opt}}_{\text{Lin}}(K) = (1+\sqrt{7})/3 \approx 1.21525$",
+   as in (29).
+
+1. Section 3.3, arXiv p. 17, sentence before (46): "Theorem 23" should read "Eq. (23) of
+   Theorem 2". arXiv v2 only.
+
+1. Section 3.4, p. 1355 (arXiv p. 18): "To answer questions 3 and 4 in Sect. 1.3, two
+   algorithms are proposed." This should read "questions 4 and 5", as stated in Sect. 1.3.
+
+1. Section 3.4, p. 1355 (arXiv p. 18), Proposition 4, Eqs. (50b) and (50c): the index range
+   $2 \le i \le s$ should read $2 \le i \le s+1$, since $\gamma_r$ has $s+1$ components.
+
+1. Section 3.5.2, p. 1358 (arXiv p. 21), Lemma 3, item 1, and its proof in Section 5,
+   p. 1365 (arXiv p. 28): $\hat\alpha^{\text{down}}_{i,j} = 0$ should read
+   $\hat\alpha^{\text{down}}_{i,j} = \alpha^{\text{down}}_{i,j}$. Rows 1 to $j_0-1$ of
+   $\alpha^{\text{down}}$ are left unchanged by (54) and (50), and they need not be zero.
+   Item 2 and the conclusions drawn from it are unaffected.
+
+1. Section 3.6.2, p. 1359 (arXiv p. 24), Eq. (57), and p. 1361 (arXiv p. 24): for the
+   problem as printed, in conservative form $u_t + (a(x,t)u)_x = 0$, the statements "If
+   $g(x) \in [0, 1]$, then the exact solution remains in $[0, 1]$ for all time." and "The
+   forward invariance of the interval $[0, 1]$ is then preserved by the explicit Euler
+   method as long as $0 \le h \le 1$." are false. Where $u = 1$ and $a_x < 0$, we have
+   $u_t = -a_x u > 0$; and in the first-order upwind discretization, the row sums of the
+   forward Euler matrix exceed 1 wherever $a$ decreases from one grid point to the next,
+   for every $h > 0$, so (58b) fails. Both statements hold for the advective form
+   $u_t + a(x,t)u_x = 0$.
+
+1. Section 4, p. 1362 (arXiv p. 24): "From Table 4 we see that" should read "From Table 3
+   we see that"; bound (49), used in the bullets that follow, appears only in Table 3.
+
+1. Section 4, p. 1362 (arXiv p. 24), second bullet: "Consistent with Theorem 5" should read
+   "Consistent with Theorem 3".
+
+1. Section 4, p. 1362 (arXiv p. 25), third bullet: "The simple bound (49) predicts the
+   optimal coefficient to within a factor of three in every case." This is not true for the
+   Prince–Dormand method, for which Table 3 gives bound (49) $= 0.059$ and
+   $R^{\text{opt}}(K) = 0.013$, a ratio of about 4.5. For every other method in Table 3, the
+   ratio is below three.
+
+1. Section 5, p. 1362 (arXiv p. 25), proof of Theorem 1: "$\tilde z = h\tilde L$" should
+   read "$\tilde z = -h\tilde L$".
+
+1. Section 6.1, p. 1368 (arXiv p. 30), item for $\alpha = 2/3$: "a nontrivial SSP
+   coefficient $R^{\text{opt}}(K) = 1/2$" should read "a nontrivial SSP coefficient
+   $R(K) = 1/2$".
+
+1. Section 6.1, p. 1368 (arXiv p. 30), last item: $\tilde b_1 = (\sqrt{7}-2)/2$ should read
+   $\tilde b_1 = (\sqrt{7}-2)/3$, as in Example 1. The matrices shown correspond to this
+   value.
+
+1. Section 6.2, p. 1368 (arXiv p. 31), Eq. (75) and the sentences around it: the stated
+   $\gamma_r = (1,0,0,0,0)$ and $\alpha_r^{\text{down}}$ do not define a perturbation of the
+   classical method, because by (51b), $\gamma_r = (1,0,0,0,0)$ requires
+   $(\alpha_r^{\text{down}})_{21} = (2-r)/4 \ne 0$. A valid optimal perturbation has all
+   entries of $\alpha_r^{\text{down}}$ equal to zero except
+   $(\alpha_r^{\text{down}})_{31} = r^2/4$, $(\alpha_r^{\text{down}})_{41} = r^3/4$ and
+   $(\alpha_r^{\text{down}})_{42} = r^2/2$; then
+   $\gamma_r = (1,\ (2-r)/2,\ (4-2r-r^2)/4,\ 0,\ \gamma_5)$ with $\gamma_5 \approx 0.505$,
+   and $\alpha_r^{\text{up}} \ge 0$. The next sentence, "However, there exist other optimal
+   perturbations with additionally $(\alpha_r^{\text{down}})_{42} = \epsilon$ where
+   $0 \le \epsilon \le 0.782$.", is also incorrect: at $r = R^{\text{opt}}(K)$, the entry
+   $(\alpha_r^{\text{down}})_{42}$ must equal $r^2/2$. The value
+   $R^{\text{opt}}(K) \approx 0.685016$ is correct.
+
+1. References, p. 1369 (arXiv p. 32), reference [25] (arXiv: [24]), LeVeque and Yee: the
+   volume "210" should read "86", so the entry reads J. Comput. Phys. 86(1), 187–210
+   (1990).
