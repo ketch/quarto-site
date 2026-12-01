@@ -6,3 +6,24 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2020_RK-opt in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Journal of Open Source Software
+5(54):2514). All errors are in the reference list.
+
+1. References, p. 4, entry for Bresten et al. (2017): the title should read "Explicit
+   strong stability preserving multistep Runge–Kutta methods".
+
+1. References, p. 4, entry for Christlieb, Gottlieb, Grant, & Seal (2016): the DOI
+   should be 10.1007/s10915-016-0164-2. The printed DOI, 10.1007/s10915-016-0195-8, is
+   that of the erratum to this article.
+
+1. References, p. 4, entry for Gottlieb, Grant, & Higgs (2015): the DOI should be
+   10.1090/mcom/2966.
+
+1. References, p. 4, entry for Grant, Gottlieb, & Seal (2019): the DOI should be
+   10.1007/s42967-019-0001-3.
+
+1. References, p. 4, entry for Higueras & Roldán (2019a): the DOI should be
+   10.1007/s10915-019-00956-9. The printed DOI is that of Higueras & Roldán (2019b).
