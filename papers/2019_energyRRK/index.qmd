@@ -15,10 +15,11 @@ are the same in both; equations, theorems, and lemmas are numbered differently. 
 error is in both versions unless noted.
 
 - Section 1.1, sentence after Eq. (1.6) (journal p. 2852) / Eq. (6) (arXiv p. 3):
-  the abscissas are $c_i = \sum_j a_{ij}$ (row sums), not $c_j = \sum_i a_{ij}$.
+  the assumption should read $c_i = \sum_j a_{ij}$.
 - Section 1.1, third line of the display leading to Eq. (1.7) (journal p. 2852) /
-  Eq. (7) (arXiv p. 3): the term $-2\Delta t \sum_j b_j \langle u^n - y_j, f_j\rangle$
-  should have a plus sign. Equation (1.7)/(7) itself is correct.
+  Eq. (7) (arXiv p. 3): this line should read
+  $2\Delta t \sum_j b_j \langle y_j, f_j\rangle + 2\Delta t \sum_j b_j \langle u^n - y_j, f_j\rangle + \Delta t^2 \sum_{i,j} b_i b_j \langle f_i, f_j\rangle$.
+  Equation (1.7)/(7) is correct.
 - Lemma 2.1 (journal p. 2853) / Lemma 1 (arXiv p. 4), and Lemma 2.8 (journal
   p. 2855) / Lemma 4 (arXiv p. 7): the proofs assume that
   $\|\sum_j b_j f_j\|^2$ is bounded away from zero, which fails for non-autonomous
