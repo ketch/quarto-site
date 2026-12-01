@@ -6,3 +6,112 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2012_optimal_stability_polynomials in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Appl. Math. Comput. Sci.
+7(2):247–271) and for [arXiv v3](https://arxiv.org/abs/1201.3035v3). Equation, problem,
+algorithm, lemma, theorem, and table numbers are the same in both. Sections 2.3 and 2.4
+of the journal version are Sections 3.3 and 2.3 of arXiv, and the subsections of
+Section 4.1 are numbered 4.1.1–4.1.3 in arXiv. Each error is in both versions unless
+noted.
+
+1. Section 1.2, p. 250 (arXiv p. 3), upwind semidiscretization: the range of the index
+   should be $1 \le i \le N$, not $0 \le i \le N$ (with $U_0 = U_N$ there are $N$
+   unknowns).
+
+1. Section 1.2, p. 250 (arXiv p. 2); Section 2.4, p. 254, Lemma 1 (arXiv: Section 2.3,
+   p. 7); Section 4.1, pp. 259 and 260 (arXiv pp. 11 and 12): $\Lambda \in \mathbb{C}$,
+   $[-h,0] \in S$, and $[-ih,ih] \in S$ should read $\Lambda \subset \mathbb{C}$,
+   $[-h,0] \subset S$, and $[-ih,ih] \subset S$.
+
+1. Section 2.1, p. 252 (arXiv p. 5), Problem 2: the objective should read
+   $\max_{\lambda\in\Lambda}\left(|R(h\lambda)| - 1\right)$ (a parenthesis is missing).
+
+1. Section 2.1, p. 252 (arXiv p. 5), Problem 3: the maximization is over $h$ alone, not
+   over $a_{p+1},\dots,a_s$, since $r_{p,s}(h,\Lambda)$ already minimizes over the
+   coefficients.
+
+1. Section 2.2, p. 253, sentence: "Since $r(0,\Lambda) = -1$ and
+   $\lim_{h\to\infty} r(h,\Lambda) = +\infty$, then there exists $h_{\max} > 0$ such that
+   $r(h,\Lambda) = 0$ for some $h \in [h_{\min}, h_{\max}]$." Since $R(0) = a_0 = 1$,
+   $r(0,\Lambda) = 0$, as stated in the proof of Theorem 1 on the same page. The
+   conclusion of the sentence still holds. Journal version only.
+
+1. Section 2.3, p. 254 (arXiv: Section 3.3, p. 10): the classical upper bound should read
+   $2s^2/|x|$, since $x < 0$.
+
+1. Section 2.4, p. 254 (arXiv: Section 2.3, p. 7), proof of Lemma 1:
+   "$|R(h\lambda)| \le 1$ for all $\lambda \in \Lambda$" should read
+   "$|R(h_0\lambda)| \le 1$ for all $\lambda \in \Lambda$", and "then $h\Lambda$ lies in
+   the region enclosed by $\Lambda$" should read "then $h\Lambda$ lies in the region
+   enclosed by $h_0\Lambda$". The lemma holds.
+
+1. Section 2.4, p. 255 (arXiv: Section 2.3, p. 8), Algorithm 2, Eq. (9), and the end of
+   the proof of Lemma 2 (p. 256): the condition should read
+   $\nu_n < -r/\left(h\,L(R,h\Lambda)\right)$, where $L(R,h\Lambda)$ is the Lipschitz
+   constant of $R$ on a domain containing $h\Lambda$. Then
+   $|R(h\gamma)| \le 1 + r + h L \nu_n < 1$ for every $\gamma \in \Lambda$; the printed
+   condition $\nu_n < -2r/L(R,h\Lambda)$ does not imply this when $h > 1/2$. The proof
+   of Lemma 2 goes through with the corrected condition.
+
+1. arXiv Section 2.3, p. 8, Algorithm 2, last comment: $-\delta < r(h,\Lambda_n) \le 0$
+   should read $r(h,\Lambda_n) \le 0$ ($\delta$ is not defined). arXiv v3 only.
+
+1. Section 2.4, p. 255 (arXiv: Section 2.3, p. 7), Lemma 2 (second case) and its proof:
+   "for all $j \ge k$" should read "for all $k \ge j$" (twice).
+
+1. Section 2.4, p. 256 (arXiv: Section 2.3, p. 9), proof of Lemma 3: the row index range
+   should read $0 \le k \le s$.
+
+1. Section 2.4, p. 256 (arXiv: Section 2.3, p. 9), Theorem 2 and its proof: under the
+   hypotheses of the theorem, $r(h,\Lambda) \ge 0$ for every $h \ge 0$, because
+   $R(0) = 1$ and the origin lies in the closed region enclosed by $\Lambda$, so the
+   maximum principle gives $\max_{\lambda\in\Lambda}|R(h\lambda)| \ge 1$. Hence
+   $r(h,\Lambda) = 0$ for all $0 \le h \le H_{opt}$, and the inequality
+   $r(h_{\min},\Lambda) < 0$ used in the proof cannot hold. For the same reason, the
+   test in Algorithm 2 that increases $h_{\min}$, which (with the condition in item 8)
+   certifies $r(h,\Lambda) < 0$, is never passed. So $h_{\min}$ is never increased, the
+   algorithm does not terminate once $\epsilon < H_{opt}$ (the second case of Lemma 2),
+   and the hypothesis that it terminates for all small enough $\epsilon$ is never met
+   when $H_{opt} > 0$. Replacing $<$ by $\le$ does not repair this, since the test needs
+   a strictly negative $r$ to absorb the discretization error. Thus the global
+   convergence of Algorithm 2 for starlike regions, claimed in the abstract, is not
+   established. The numerical results use Algorithm 1 and are unaffected.
+
+1. Section 3.2, p. 258 (arXiv p. 10): in "the dimension of the problem is $s+1$ (rather
+   than $s+1-p$)", $s+1-p$ should read $s-p$ (the coefficients
+   $a_{p+1},\dots,a_s$), and the equality constraint matrix is
+   $B \in \mathbb{R}^{(p+1)\times(s+1)}$, not $B \in \mathbb{R}^{p\times s}$, since (11)
+   has $p+1$ equations in $a_0,\dots,a_s$.
+
+1. Section 3.2, p. 258 (arXiv p. 10), Eq. (12) and the next sentence: this should read
+   $Q_j(z) = T_j\left(1 - \frac{2z}{hx}\right)$, and "for all $\lambda \in [hx,0]$"
+   should read "for all $\lambda \in [x,0]$". As printed, $[hx,0]$ is mapped to $[1,3]$.
+   The RK-opt code uses the correct map.
+
+1. Section 4.1, p. 260 (arXiv: Section 4.1.1, p. 12), Table 1, column $p = 10$: the
+   entries 0.120, 0.125, 0.129, 0.132, 0.132 for $s = 20, 25, 30, 35, 40$ are too large.
+   For the 6400 points of $[-1,0]$ used in the text, no polynomial of degree $s$ that
+   satisfies (4) with $p = 10$ has $|R(h\lambda)| \le 1$ at all of them when $h/s^2$
+   equals the printed value, even rounded down by 0.0005. For suitable sets of $s-9$ of
+   the points $z_m = h\lambda_m$, the weights
+   $w_m = 1/\left(z_m^{11}\prod_{l\ne m}(z_m - z_l)\right)$ annihilate
+   $z^{11},\dots,z^s$, so $\sum_m w_m R(z_m)$ is the same for every such $R$, and this
+   forces $\max_m |R(z_m)| \ge 2.5$.
+
+1. Section 4.2, p. 263 (arXiv p. 14), Eq. (14): this should read
+   $\Lambda = \{z : |z| = 1, \operatorname{Re}(z) \le 0\} \cup \{iy : -1 \le y \le 1\}
+   \cup \{z : |z+\alpha| = 1\}$. The second circle is centered at $-\alpha$,
+   $\mathbb{R}(z)$ should be $\operatorname{Re}(z)$, and the computation (RK-opt,
+   `spectrum('gap')`) also includes the segment $[-i,i]$ of the imaginary axis. The
+   results in Figures 7 and 8 (arXiv: Figure 7) are for this set.
+
+1. arXiv Section 4.3, p. 16: $\{z \in \mathbb{C} : \|(z-D)^{-1}\| > 1/\epsilon\}$ should
+   read $\{z \in \mathbb{C} : \|(zI-L)^{-1}\| > 1/\epsilon\}$. arXiv v3 only.
+
+1. arXiv references, p. 21, Niegemann, Diehl, and Busch: the pages should read 364–372.
+   arXiv v3 only.
+
+1. arXiv references, p. 20, Hettich: the authors should read R. Hettich and
+   K. O. Kortanek. arXiv v3 only.
