@@ -13,11 +13,6 @@ Locations are given for the journal version (J. Sci. Comput. 71(3):944–958) an
 [arXiv v2](https://arxiv.org/abs/1605.02429v2). Section, equation, and theorem numbers
 are the same in both. Each error is in both versions.
 
-- Section 1, p. 945 (arXiv p. 2): "For instance, dense output of at least third order
-  accuracy can be obtained for any RK method using Hermite interpolation, and
-  higher-order formulae can also be derived [6, Section 2.6]." This holds only for
-  methods of order at least 3; for a method of order $p$, cubic Hermite interpolation
-  gives dense output of order $\min(p,3)$.
 - Section 3.1, p. 950 (arXiv p. 9), Eq. (16): this should read
   $u(t_0+\theta) \approx u_0 + \sum_j \bar{b}_j(\theta) f(t_0 + c_j)$. The results of
   Section 3 are unaffected, since their proofs use (10a)–(10c).
