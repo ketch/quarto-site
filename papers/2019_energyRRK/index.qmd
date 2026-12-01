@@ -75,10 +75,14 @@ error is in both versions unless noted.
   $\Delta t_{\max}$: "where $I(A,b)$ is the length of the method's imaginary axis
   stability interval." $I(A,b)$ is the half-length of that interval (the imaginary
   stability boundary).
-- Section 4.4.1, p. 2866 (arXiv p. 18): "Convergence results at $t = 0.03$ (just
-  before shock formation) are shown in Figure 9, ..." (and similarly in the caption of
-  Fig. 9). For the stated initial data $\exp(-30x^2)$ the shock forms at
-  $t \approx 0.21$, not just after $t = 0.03$, and Fig. 9 shows step sizes larger than
-  $0.03$. Some parameter of the Burgers' equation experiments as described (initial
-  data, final time, or step-size units) differs from what was used to produce
-  Figs. 8–11.
+- Section 4.4.1, p. 2866 (arXiv p. 18), Eq. (4.6) (arXiv: (28)), and Section 4.4.2,
+  p. 2866 (arXiv p. 20), Eq. (4.7) (arXiv: (29)): the computations for Figs. 8–11 used
+  these fluxes without the factor $1/6$, which is consistent with
+  $U_t + (3U^2)_x = 0$ rather than (4.5). The computed solution at time $t$ therefore
+  corresponds to (4.5) at time $6t$ (and, for Figs. 10–11, with $\epsilon = 1/600$ in
+  (4.7)). For this problem the shock forms at $t \approx 0.035$, consistent with the
+  statement that $t = 0.03$ is just before shock formation.
+- Figs. 9 and 11, pp. 2867–2868 (arXiv pp. 19, 21): the horizontal axis is
+  $\Delta t/\Delta x$, not $\Delta t$.
+- Fig. 10 caption, p. 2867 (arXiv p. 20): the step size used was
+  $\Delta t = 0.3\Delta x$, not $0.2\Delta x$.
