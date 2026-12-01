@@ -6,3 +6,32 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2017_dense in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Page numbers refer to the published version (J. Sci. Comput. 71:944–958). Each
+of these errors is also present in the arXiv version.
+
+- p. 945, Section 1: Hermite interpolation gives dense output of third order only
+  for methods of order at least 3, not for "any RK method"; in general cubic
+  Hermite interpolation gives order $\min(p,3)$.
+- p. 950, Eq. (16): the quadrature rule should read
+  $u(t_0+\theta) \approx u_0 + \sum_j \bar{b}_j(\theta) f(t_0 + c_j)$; the
+  abscissas are $c_j$, not $\theta c_j$. The proofs use (10a)–(10c) and are not
+  affected.
+- p. 951, heading of Section 3.2: "Ouput" should be "Output".
+- p. 952, first sentence of Section 4: the formulae constructed are dense output
+  formulae *of* orders 1 and 2 (applied to optimal SSP methods of orders 2–4),
+  not formulae for SSP methods of orders 1 and 2.
+- p. 953, proof of Theorem 5, Statement 1: the proof checks (12) only at
+  $r = C(A,b)$, which fails to show $C(A,\bar{b})>0$ when $\gamma \le 1/2$,
+  $C(A,b) > 2$, and (25) does not hold. The statement is still true: applying
+  the same argument at a smaller value of $r$, such as $r = \min(C(A,b), 2)$,
+  shows $C(A,\bar{b}) > 0$.
+- p. 957, Appendix, general Shu–Osher form of the dense output: a factor of $C$ is
+  missing. It should read
+  $u_{n+\theta} = \mu u_n + C\sum_j \bar{\beta}_j(\theta)\left(y_j + \frac{h}{C} f(y_j)\right)$
+  with $\bar{\beta}^T = \bar{b}^T(I+CA)^{-1}$ and
+  $\mu = 1 - C\bar{b}^T(I+CA)^{-1}e$ (the vector $e$ of ones is missing in the
+  printed definition of $\mu$). The printed formula is correct only when $C=1$.
+  The three explicit examples that follow are correct.

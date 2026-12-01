@@ -6,3 +6,32 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2018_wso in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Page, equation, and theorem numbers refer to the first arXiv version,
+[arXiv:1811.01285v1](https://arxiv.org/abs/1811.01285v1). In the revised arXiv
+version, Lemma 1, Lemma 2, and Theorem 1 are Theorems 1–3, and Section 4 is
+rewritten.
+
+- p. 2, paragraph after Eq. (3): the expansion yields terms
+  $b^T A^\ell \tau^{(j)}$ with $\ell \ge 0$, not $\ell > 0$.
+- p. 2, proof of Lemma 1: with $a_{11} = c_1 = 0$, the conditions
+  $\tau_2^{(2)} = \tau_2^{(3)} = 0$ imply only $c_2 = a_{21}+a_{22} = 0$, not
+  $a_{21} = a_{22} = 0$. The lemma is still true: with $c_2 = 0$ the second stage
+  equals the first and the scheme is reducible.
+- p. 4, Theorem 1: the statement needs the hypothesis that the scheme is
+  consistent ($b^T e = 1$). Without it, there are counterexamples, for example
+  $A = \begin{pmatrix} 1 & 0 \\ -1 & 2\end{pmatrix}$, $b = (1,-1)^T$, for which
+  the WSO criterion holds for every $j$.
+- pp. 4–5, proof of Theorem 1: the proof analyzes only the leading
+  $2\times 2$ block, and dismisses the case $c_1 = c_2$ by saying such schemes are
+  "equal-time". That case requires an induction over the remaining rows: if
+  $c_1 = \dots = c_{k-1} = \nu$, then row $k$ satisfies Eq. (5) with
+  $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$, so all
+  $c_i = \nu$, which contradicts $b^T \tau^{(2)} = 0$ for a consistent scheme.
+- p. 6, Section 4.1: the stiffness parameter is $\lambda = -10^4$, not
+  $\lambda = 10^{-4}$ (as in the title of Fig. 2). Corrected in the revised arXiv
+  version.
+- p. 7, Section 4.2: the additional loss of order for $u_x$ is half an order (as
+  Figs. 3–5 show), not a full order. Corrected in the revised arXiv version.
