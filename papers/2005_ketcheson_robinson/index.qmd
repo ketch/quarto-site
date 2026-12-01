@@ -6,3 +6,81 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2005_ketcheson_robinson in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (International Journal for Numerical
+Methods in Fluids 48(3):271–303).
+
+1. Section 2.1, p. 277, caption of Figure 1, and Section 3.3, p. 288: "Burger's
+   equation" should read "Burgers' equation".
+
+1. Section 2.3.1, p. 281, sentence: "We omit here discussion of the cases c3 = c2, c2 = 0,
+   and c3 = 0, as they have already been shown to be non-SSP [3]." The case $c_3=c_2$
+   contains SSP methods. It forces $c_2=c_3=2/3$ and gives the one-parameter family
+   $b_1=1/4$, $b_2=3/4-b_3$, $a_{32}=1/(4b_3)$, which has a positive SSP coefficient for
+   $3/8<b_3<3/4$. The largest value, $c^{SSP}=3/4$, is reached at $b_3=9/16$
+   ($a_{31}=2/9$, $a_{32}=4/9$, $b_2=3/16$).
+
+1. Section 2.3.1, p. 282, Eq. (54): the square root should be a separate term, not
+   multiplied by $-4$; this should read
+   $\mu = \left(-17c_2^3+33c_2^2-12c_2-4-\sqrt{1620c_2^6-4752c_2^5+4797c_2^4-1656c_2^3-120c_2^2+96c_2+16}\right)^{1/3}$,
+   taking the real cube root.
+
+1. Section 2.3.1, p. 282, Eq. (56): the term $+c_3^2$ is missing from the radicand, which
+   should read $-15c_3^2c_2^2+6c_3^2c_2+12c_2^2c_3-8c_2c_3+c_3^2$. Figure 2 agrees with
+   the corrected formula.
+
+1. Section 2.3.1, p. 283, Eq. (59): the first term should read
+   $|3-4(c_2+c_3)+6c_2c_3|$.
+
+1. Section 2.3.2, p. 283, second stage of SSP43: $\mathscr{L}(\mathbf{u}^1)$ should read
+   $\mathscr{L}(\mathbf{u}^{(1)})$.
+
+1. Section 2.4.1, p. 284, Eq. (64): this should read
+   $A_j = (a_{j+1\,j-1}-a_{j\,j-1})/B_j$ (with $a_{42}=b_2$). The printed formula, with
+   $c_j$ in place of $a_{j\,j-1}$, is correct for $j=2$ but not for $j=3$. For
+   Williamson's scheme ($c_2=1/3$, $c_3=3/4$) it gives $A_3=-27/32$ instead of
+   $-153/128$, and the resulting scheme is not consistent.
+
+1. Section 3.2.3, p. 288: "LTE" should read "LT3".
+
+1. Section 3.3, p. 290, Eq. (87): this should read
+   $\theta_j \sim 1 + \frac{\varepsilon_2-\varepsilon_1}{\varepsilon_3}h$. The conclusion
+   that $\theta_j$ may be $O(h)$ away from 1 is unaffected.
+
+1. Section 3.4.1, p. 291, Eq. (92): as printed, this is Eq. (91) with $j$ replaced by
+   $j-1$, so it adds no condition, and (90)–(92) then do not ensure a TVD
+   semi-discretization. It should read
+   $\mathrm{sign}(\mathbf{u}_j-\mathbf{u}_{j-1}) = \mathrm{sign}(\mathbf{u}^+_{j-1/2}-\mathbf{u}_{j-1})$,
+   the mirror image of (91). Superbee and Minmod satisfy this condition, so the
+   conclusions are unaffected.
+
+1. Section 4.1, p. 292, Eq. (96): this should read
+   $\max_n\left(\mathrm{TV}(u^n)-\mathrm{TV}(u_0)\right)$.
+
+1. Section 4.1.1, p. 293: "Figures 4 and 5" should read "Figures 4–6".
+
+1. Section 4.1.2, p. 297, sentence: "In Figure 10 we plot 1/C3 versus γ, showing that the
+   non-linear stability again appears to correlate inversely with truncation error,
+   though not as strongly as in the second-order case." "Versus $\gamma$" should read "as
+   a function of $c_2$ and $c_3$".
+
+1. Section 4.2, p. 297: "discontinous" should read "discontinuous".
+
+1. Section 4.1.2, p. 298, Figure 10: the contour labels are values of $3/(4C_3)$, not of
+   $1/C_3$, with $C_3$ from Eq. (59). For example, the contour labeled 0.20 passes
+   through $(c_2,c_3)=(0,0.6)$, where $C_3=3.75$. Multiplying the labels by $4/3$ gives
+   $1/C_3$. The comparison with Figures 8 and 9 is unaffected.
+
+1. Section 5, p. 302: "every similar" should read "very similar".
+
+1. References, p. 302, Ref. 2: "Kennnedy" should read "Kennedy", and the year should be
+   2003.
+
+1. References, p. 302, Ref. 5: "stabilty" should read "stability".
+
+1. References, p. 302, Ref. 8: "Mathematics and Computers in Simulations" should read
+   "Mathematics and Computers in Simulation".
+
+1. References, p. 303, Ref. 21: "Englewoods Cliffs" should read "Englewood Cliffs".
