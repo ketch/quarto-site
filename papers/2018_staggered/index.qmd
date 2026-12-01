@@ -6,3 +6,36 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2018_staggered in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Geophysical Journal International
+212(2):1098–1110).
+
+1. Section 3.2, p. 1103, Eq. (24): the middle block $(\Delta F)\mathcal{P}$ should be
+   $(\Delta F)\mathcal{P}^T$, so that (24) reads
+   $\left[\cdots\ -(\Delta C)\mathcal{R}^0\ \ (\Delta F)\mathcal{P}^T\ \ \mathbf{0}\ \cdots\right]$.
+
+1. Section 3.3, p. 1103, sentence "For instance, for matrix $\mathcal{D}^P$ as shown in
+   (20), we modify $\mathcal{D}_y^V$ such that": $\mathcal{D}^P$ should read
+   $\mathcal{D}_y^P$.
+
+1. Section 3.3, p. 1103, sentence: "As discussed in Appendix A, if $\mathcal{P}$ is
+   chosen to be the interpolation operator described therein,
+   $\mathbf{c}_\mathcal{P}\mathcal{P}^T$ turns out to be a weighted-averaging operator and
+   therefore, $(\mathbf{c}_\mathcal{R}\mathcal{R}^0 - \mathbf{c}_\mathcal{P}\mathcal{P}^T)$
+   is a valid restriction operator." The conclusion is incorrect: each row of
+   $\mathbf{c}_\mathcal{P}\mathcal{P}^T$ sums to 1 (see (A2)), and so does each row of
+   $\mathbf{c}_\mathcal{R}\mathcal{R}^0$ with $\mathbf{c}_\mathcal{R} = 1$, so the rows of
+   $\mathbf{c}_\mathcal{R}\mathcal{R}^0 - \mathbf{c}_\mathcal{P}\mathcal{P}^T$ sum to zero
+   and it maps a constant fine-grid field to zero. It is a difference of two restriction
+   operators, not a restriction operator. The same applies to the statement in
+   Appendix A, p. 1109, that it "transfers solution from fine grid to coarse grid". The
+   zero row sums are what make the interface row of (26) a consistent derivative
+   approximation, so the method and the results are unaffected.
+
+1. Appendix C, p. 1110, Eqs (C3) and (C4), third equation of each: the diffusion term
+   acts on $v_y$, not $v_x$ (see Eq. (31)). The equations should read
+   $\frac{\partial v_y}{\partial t} = -\frac{\partial q}{\partial Y} + \left(\frac{\Delta C}{c}\right)^2 \frac{\partial^2 v_y}{\partial X^2}$
+   and
+   $\rho\frac{\partial v_y}{\partial t} = -\frac{\partial p}{\partial y} + \rho(\Delta C)^2\frac{\partial^2 v_y}{\partial x^2}$.
