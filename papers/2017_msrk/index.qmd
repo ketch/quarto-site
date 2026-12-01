@@ -6,3 +6,122 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2017_msrk in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Math. Comp. 86(304):747–769) and for
+[arXiv v2](https://arxiv.org/abs/1307.8058v2). Theorem numbers, equations (1)–(12), and
+section numbers through Section 4.2.7 and in Section 5 are the same in both. Later
+equation numbers differ; journal Section 4.2.8 combines arXiv Sections 4.2.8 and 4.2.9,
+and journal Section 4.2.9 is not in arXiv v2; journal Table $n$ is arXiv Table $n+1$.
+Each error is in both versions unless noted.
+
+1. Section 1, arXiv p. 2, Eq. (5): this should read
+   $0 \le \Delta t \le \mathcal{C}\Delta t_{FE}$. arXiv v2 only.
+
+1. Section 1, p. 748 (arXiv p. 3), sentence after the convex-combination form of (6): the
+   SSP coefficient should read $\mathcal{C} = \min_i \alpha_i/\beta_i$, without the factor
+   $\Delta t_{FE}$, since the time-step restriction (5) is
+   $\Delta t \le \mathcal{C}\Delta t_{FE}$.
+
+1. Section 2, p. 750 (arXiv p. 5), Eq. (9), and Section 2.2, p. 752 (arXiv p. 7), Eq. (15)
+   (arXiv: Eq. (14)): the zero block next to $\mathbf{I}_{(k-1)\times(k-1)}$ in $\mathbf{S}$
+   and in $\tilde{\mathbf{D}}$ should be $\mathbf{0}_{(k-1)\times 1}$, not
+   $\mathbf{0}_{1\times(k-1)}$.
+
+1. Section 2.2, arXiv p. 7, stage residuals: the residual index $k$ in
+   $\boldsymbol{\tau}_k$, $\tau_k$ and "vanish for all $k \le q$" is also the number of
+   steps, which appears in $\mathbf{l} = (k-1, k-2, \dots, 1, 0)^T$ in the same formula. A
+   separate index should be used (the journal version uses $j$). arXiv v2 only.
+
+1. Section 2.2, arXiv p. 7: "residualts" should read "residuals". arXiv v2 only.
+
+1. Section 3, arXiv p. 8, sentence: "Optimal values of $R_{s,k,p}$ are given in [20]." The
+   citation should be [21] (Ketcheson, Math. Comp. 78, 2009), not [20]. arXiv v2 only.
+
+1. Section 3, p. 756, proof of Theorem 3, sentence after (28): "Indeed, since $r(\gamma)$ is
+   the only non-negative root of (25), we have $r(\gamma) = R$." "Non-negative" should read
+   "positive": if $c(\gamma) = 0$, then 0 is also a root. Since $R > 0$, the conclusion
+   $r(\gamma) = R$ and Theorem 3 are unaffected. Journal version only.
+
+1. Section 4.2, p. 758 (arXiv p. 12), first bullet: "For methods of even order, the SSP
+   coefficient increases monotonically with $k$, and the marginal increase from $k$ to
+   $k + 1$ is smaller for larger $k$." The second part does not hold for every row of the
+   tables. For example, for fourth order with $s = 9$ (Table 2), $\mathcal{C}_{\rm eff}$
+   increases by 0.00129 from $k = 2$ to 3 and by 0.00181 from $k = 3$ to 4; for eighth
+   order with $s = 10$ (Table 6), it increases by 0.01505 from $k = 3$ to 4 and by 0.03202
+   from $k = 4$ to 5.
+
+1. Section 4.2.1, arXiv p. 13, coefficients of the second-order methods:
+   "$a_{ij} = \; = \frac{1}{R_{s,k,2}}$" should read $a_{ij} = \frac{1}{R_{s,k,2}}$.
+   arXiv v2 only.
+
+1. Section 4.2.2, p. 759, Table 1: the entries 0.57475 at $(s,k) = (2,4)$ and 0.57834 at
+   $(s,k) = (3,3)$ should not have asterisks. These methods use all 4 and 3 steps,
+   respectively ($k_0 = 4$ for $s = 2$ and $k_0 = 3$ for $s = 3$, as stated on p. 758).
+   Journal version only.
+
+1. Section 4.2.6, p. 760 (arXiv p. 16), sentence: "Compared to the seven-step two-stage
+   method in [17], which has $\mathcal{C} = 0.234$ and $\mathcal{C}_{\rm eff} = 0.117$, our
+   five-step methods with $s \ge 3$, four-step with $k \ge 5$, three-step with $k \ge 6$
+   and two-step with $k \ge 9$ all have larger effective SSP coefficient." This should read
+   "four-step with $s \ge 5$, three-step with $s \ge 6$ and two-step with $s \ge 9$", as
+   Table 5 shows.
+
+1. Section 4.2.6, p. 760 (arXiv p. 16), sentence beginning "Our (7, 4), (7, 5), (3, 5)
+   methods": "larger SSP coefficients that those" should read "larger SSP coefficients
+   than those".
+
+1. Section 4.2, p. 762 (arXiv p. 15), Figure 1: five plotted values disagree with the
+   tables. Fifth order (c), $(s,k) = (2,5)$: about 0.236 (Table 3: 0.26143). Sixth order
+   (d), $(4,4)$ and $(4,5)$: about 0.243 and 0.275 (Table 4: 0.27118 and 0.31639). Eighth
+   order (f), $(7,5)$ and $(9,5)$: about 0.190 and 0.229 (Table 6: 0.22229 and 0.23826).
+   The other plotted values agree with the tables.
+
+1. Section 4.2.8, p. 762 (arXiv: Section 4.2.9, p. 17), sentence: "Searching for
+   tenth-order methods, we obtained an $(s, k) = (20, 3)$ with $\mathcal{C}_{\rm eff} =
+   0.0917$ and a $(k, s) = (8, 6)$ method with $\mathcal{C}_{\rm eff} = 0.0839$." "$(k, s) =
+   (8, 6)$" should read "$(s, k) = (8, 6)$" (8 stages, 6 steps). In arXiv v2 the value is
+   also misprinted as $\mathcal{C}_{\rm eff} = 0.839$; it should be 0.0839.
+
+1. Section 4.2.9, p. 763, and Section 5.3, Table 7, p. 766 (arXiv: Section 5.3, Table 8,
+   p. 21): these give $\mathcal{C}_{\rm eff} = 0.229$ for the $(s,k,p) = (9,5,8)$ method,
+   but Table 6 (p. 761; arXiv Table 7, p. 16) gives 0.23826. In arXiv v2, Table 8 also
+   gives $\mathcal{C}_{\rm eff} = 0.243$ ($\mathcal{C} = 0.971$) for $(4,4,6)$, while
+   Table 5 (p. 14) gives 0.27118.
+
+1. Section 5.1, p. 764 (arXiv p. 19), sentence: "The exact solution to this problem is a
+   sine wave with period 4 that travels in time." "Period 4" should read "period 1/2": the
+   exact solution is $\sin(4\pi(x - t))$.
+
+1. Section 5.3, Example 1, p. 765 (arXiv p. 20), sentence: "The problem was
+   semi-discretized using a first-order forward difference on a grid with $N = 101$ points
+   and evolved to a final time of $t = 1/8$." "Forward difference" should read "backward
+   (upwind) difference". With the forward difference, Euler's method is not TVD or
+   positive for any step size, contrary to the next sentence.
+
+1. Section 5.3, Example 1, pp. 765–766, sentences: "Table 7 shows the normalized observed
+   effective time-step $\frac{1}{s}\frac{\Delta t_{TVD}}{\Delta x}$ for which each method
+   maintains the total variation diminishing property and the normalized observed
+   effective time-step $\frac{1}{s}\frac{\Delta t^+}{\Delta x}$ for which each method
+   maintains positivity." and "These examples confirm that the observed positivity
+   preserving time-step correlates well with the size of the SSP coefficient, and these
+   methods compare favorably with the baseline methods." Table 7 has no positivity data;
+   it lists only the observed TVD time-step and the theoretical value. The positivity
+   data is in Table 8 of arXiv v2. Journal version only.
+
+1. Section 5.3, Example 2, arXiv p. 22, caption of Figure 4, and arXiv p. 23, first
+   sentence: the plotted quantity is the observed time-step $\Delta t$, not
+   $\Delta t/\Delta x$ (no vertical axis goes above 0.025, while
+   $\Delta x = 1/100$). arXiv v2 only.
+
+1. References, p. 767, [10] (arXiv: [11], p. 24): the URL should read
+   http://www.sspsite.org/msrk.html.
+
+1. References, arXiv p. 24, [4]: "Turfo" should read "Tufo". arXiv v2 only.
+
+1. References, arXiv pp. 24–26: in [9], the volume is 74 (249 is the issue number); in
+   [22], the year should be 2011 (volume 49); in [30], the authors should read "H.
+   Nguyen-Thu, T. Nguyen-Ba, and R. Vaillancourt" and "based on step methods" should read
+   "based on $k$ step methods"; in [32], "Journal of Scientific Computation" should read
+   "Journal of Scientific Computing". arXiv v2 only.
