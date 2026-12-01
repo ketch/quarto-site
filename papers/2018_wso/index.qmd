@@ -70,13 +70,6 @@ figure numbers are the same in both. Each error is in both versions.
   Section 4 (WSO $p$ is required for ODEs).
 - Section 5, p. 462 (arXiv p. 9): "The key limitation found herein is that the
   eigenvector criterion cannot go beyond WSO 3 for DIRK schemes." This should read
-  "for DIRK schemes with invertible $A$", as in Theorem 3. Schemes with an explicit
-  first stage can go beyond WSO 3. For example, the following 4-stage scheme of
-  order 3 satisfies the WSO eigenvector criterion of order 4 (to rounding error).
-  The rows of $A$ are (0, 0, 0, 0); (0.095555663512416, 0.280571891807317, 0, 0);
-  (0.035735351422709, −0.014437381726818, 0.079485105003125, 0); and
-  (0.258712272842748, −0.127426490593407, 0.892528870533618, 0.265657741121142),
-  and $b$ = (0.602372448784417, 1.233157388661074, −0.936803391564302,
-  0.101273554118811).
+  "for DIRK schemes with invertible $A$", as in Theorem 3.
 - Reference 12, p. 463 (arXiv p. 10): the authors are E. Hairer and G. Wanner, in that
   order.
