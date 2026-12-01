@@ -6,3 +6,96 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2009_monotonicity-glms in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Math. Comp. 78(267):1497–1513).
+
+1. Section 2.1, p. 1499, Eq. (12): the range $1 \le q \le p$ should read $0 \le q \le p$;
+   the condition for $q = 0$ is consistency, $\sum_i a_{i0} = 1$. The same correction
+   applies to Eq. (23) (Section 2.4, p. 1502) and to the range of $q$ given after (24c)
+   (p. 1503).
+   The right-hand side (24b) already includes the $q = 0$ entry.
+
+1. Section 2.2, p. 1500, proof of Theorem 1, first line of the display: $||u^{n+1}||$
+   should read $||u_n||$, consistent with (9).
+
+1. Section 2.3, p. 1501, proof of Theorem 2, sentence before (17a): "(12) for $p = 0, 1$"
+   should read "(12) for $q = 0, 1$".
+
+1. Section 2.3, p. 1502, alternate proof of Theorem 2, sentence: "For $z \in D_R$,
+   $|1+z/R| \le 1$, so using (13) and (14), we find $|\sum_i \psi(z)| \le 1$." The bound
+   should read $\sum_i |\psi_i(z)| \le 1$, which follows from (13) and (14). A bound on
+   $|\sum_i \psi_i(z)|$ does not imply that the region of absolute stability contains
+   $D_R$. Theorem 2 is unaffected; its first proof is complete.
+
+1. Section 2.5, p. 1503, sentences: "Table 1 gives optimal threshold factors for two-,
+   three- and four-step methods with up to ten stages (for one-step methods, we recover
+   the results presented in [17])." and "Table 2 gives optimal threshold factors for
+   two-, three- and four-stage methods with up to ten steps (for one-stage methods, we
+   recover the results presented in [19])." The two parenthetical remarks should be
+   swapped: Table 1 includes the one-stage methods ($s = 1$, results of [19]) and Table 2
+   includes the one-step methods ($k = 1$, results of [17]).
+
+1. Section 2.5, p. 1503, Eq. (26): $u_{n-k+1}$ should read $u_{n-1}$. As printed, the
+   method is not first-order accurate for $k \ge 3$.
+
+1. Section 2.5, p. 1504, Table 1: the following entries should read (printed value →
+   correct value): for $k = 2$: $s = 3$, $p = 5$: 0.654 → 0.655; $s = 7$, $p = 10$:
+   blank → 0.381. For $k = 3$: $s = 2$, $p = 4$: 0.822 → 0.823; $s = 3$, $p = 7$:
+   0.051 → 0.052; $s = 5$, $p = 2$: 4.651 → 4.650; $s = 7$, $p = 4$: 4.777 → 4.775;
+   $s = 8$, $p = 6$: 4.307 → 4.308; $s = 9$, $p = 10$: 3.019 → 3.020; $s = 10$, $p = 10$:
+   3.513 → 3.514. Table 2 gives the correct values for $k = 2$, $s = 3$, $p = 5$, for
+   $k = 3$, $s = 2$, $p = 4$, and for $k = 3$, $s = 3$, $p = 7$.
+
+1. Section 2.5, p. 1505, Table 2, $s = 2$, $k = 8$, $p = 9$: 0.010 should read 0.009.
+
+1. Section 3.1, p. 1506, sentence: "Using the present algorithm we have computed optimal
+   methods of up to fiftieth-order." "fiftieth-order" should read "fifteenth-order"
+   (Table 3 goes up to $p = 15$, and Section 4 says "up to fifteenth-order").
+
+1. Section 3.2, p. 1507, Lemma 2: "Any optimal SSP method of the form (31) has the
+   property that $\beta_j \tilde{\beta}_j = 0$ for each $j$." This should read "Some
+   optimal SSP method of the form (31) has ...". As printed it is false: if the constraint
+   for some $j$ is not active, adding the same small amount to $\beta_j$ and
+   $\tilde{\beta}_j$ changes neither the order conditions nor $\tilde{c}$. Accordingly, in
+   the proof (p. 1508), the modified method has an SSP coefficient at least as large as
+   the original one, not a larger one. The corrected lemma is all that is needed to
+   justify restricting the search to methods with $\beta_j \tilde{\beta}_j = 0$. The same
+   applies to the sentence in Section 3.4, p. 1510: "As for explicit methods with
+   downwinding, it is straightforward to show that the optimal solution will always have
+   $\beta_j \tilde{\beta}_j = 0$ for each $j$."
+
+1. Section 3.3, p. 1508, Eq. (35) and the sentence before it: "$\tilde{c} \ge r$" should
+   read "$c \ge r$" (these methods do not use downwinding), and (35) should read
+   $\beta_j \ge 0$ $(0 \le j \le k)$, $\alpha_j - r\beta_j \ge 0$ $(0 \le j \le k-1)$,
+   since there is no coefficient $\alpha_k$. LP 4 should also require $\beta_k \ge 0$;
+   adding this constraint changes no value in Table 5.
+
+1. Section 3.2, p. 1509, Table 4, $k = 12$, $p = 12$: 0.000 should read 0.001.
+
+1. Section 3.3, p. 1510, Table 5: the following entries should read (printed value →
+   correct value): $k = 49$, $p = 10$: 0.580 → 0.596; $k = 50$, $p = 10$: 0.573 → 0.596;
+   $k = 50$, $p = 13$: 0.477 → 0.478; $k = 47$, $p = 14$: 0.441 → 0.442; $k = 48$,
+   $p = 14$: 0.444 → 0.443; $k = 45$, $p = 15$: 0.389 → 0.388; $k = 47$, $p = 15$:
+   0.395 → 0.394; $k = 50$, $p = 15$: 0.402 → 0.401. The optimal SSP coefficient cannot
+   decrease as $k$ increases, since a $k$-step method is also a $(k+1)$-step method, so
+   the printed values 0.580 and 0.573 are inconsistent with the 0.596 printed for
+   $k = 48$.
+
+1. Section 3.4, p. 1510, Eq. (36): the range should be $0 \le j \le k$, since the
+   implicit coefficients $\beta_k$ and $\tilde{\beta}_k$ must also be nonnegative. LP 5
+   is unaffected, because $\beta_k$ and $\tilde{\beta}_k$ enter it only through
+   $\beta_k - \tilde{\beta}_k$.
+
+1. Section 3.4, p. 1511, Table 6: the following entries should read (printed value →
+   correct value): $k = 9$: $p = 5$: 1.093 → 1.098; $p = 8$: 0.474 → 0.476; $p = 9$:
+   0.280 → 0.293. $k = 12$: $p = 10$: 0.304 → 0.339; $p = 13$: 0.021 → 0.022.
+   $k = 13$: $p = 10$: 0.376 → 0.382; $p = 11$: 0.234 → 0.250. $k = 15$, $p = 15$:
+   0.014 → 0.016. $k = 16$: $p = 12$: 0.240 → 0.264; $p = 13$: 0.157 → 0.160; $p = 15$:
+   0.029 → 0.030. $k = 17$, $p = 12$: 0.266 → 0.305. $k = 21$, $p = 14$: 0.227 → 0.229.
+   $k = 25$, $p = 14$: 0.308 → 0.310. $k = 26$, $p = 14$: 0.325 → 0.326. $k = 39$,
+   $p = 14$: 0.421 → 0.420. $k = 40$, $p = 14$: 0.425 → 0.424. Most of these entries
+   understate the optimal SSP coefficient. For example, the printed value 0.266 for
+   $k = 17$, $p = 12$ is smaller than the value 0.273 in Table 5 for the same $k$ and $p$
+   without downwinding, which is impossible. The qualitative conclusions are unaffected.
