@@ -6,3 +6,43 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2014_partitioned_multirate in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 63(3):633–653) and for
+[arXiv v1](https://arxiv.org/abs/1310.7168v1). Section numbers, and the numbers of
+equations, theorems, remarks, tables and figures from Section 3 on, are the same in both.
+In Section 2 the numbering differs: arXiv Eqs. (1.1)–(1.2) and (2.1)–(2.7) are Eqs.
+(2.1)–(2.9) in the journal version, and the journal's Sections 2.1–2.3 are unnumbered in
+arXiv. Each error is in both versions unless noted.
+
+1. Section 2.3, p. 636 (arXiv: Section 2, p. 4), Eq. (2.9) (arXiv: Eq. (2.7)): the range
+   should be $j = 0,\ldots,p-1$. For $j = p$ the condition $b_k^T c^p = \frac{1}{p+1}$ is a
+   condition for order $p+1$.
+
+1. Section 4.1, p. 640 (arXiv p. 8), Eq. (4.4a): the perturbation $\rho_{n,j}$ should be
+   $\rho_{n,i}$.
+
+1. Section 4.1, p. 641 (arXiv p. 8), Eq. (4.8): this should read
+   $\|r_j(\underline{Z})\| \le M$ for $j = 1,\ldots,s$.
+
+1. Section 5.3, p. 645 (arXiv p. 12), proof of Theorem 5.1: the definition
+   $\hat\varepsilon_n = \varepsilon_n - \xi_n$ should read
+   $\hat\varepsilon_n = \varepsilon_n + \xi_n$. With this sign, the stated recursion
+   $\hat\varepsilon_{n+1} = R(\underline{Z})\hat\varepsilon_n + \hat\delta_n$,
+   $\hat\delta_n = \xi_{n+1} - \xi_n + \eta_n$ follows from
+   $\delta_n = (R(\underline{Z}) - I)\xi_n + \eta_n$. The rest of the proof and the
+   theorem are unaffected.
+
+1. Section 5.4.1, arXiv p. 13, OS1 scheme: (5.6) should read
+   $(I + \frac{1}{4} Z_2) W = \frac{1}{4} I_1$, which gives the bound
+   $\|W\|_\infty \le \frac{1}{4}(1-\theta)^{-1}$ instead of $(1-\theta)^{-1}$. The
+   conclusion that OS1 converges with order 1 is unaffected. arXiv v1 only.
+
+1. Section 6.1, Remark 6.2, p. 650 (arXiv p. 17), line before Eq. (6.7): "$Z_k = I_k L$"
+   should read $Z_k = \Delta t\, I_k L$. Eq. (6.7) is correct.
+
+1. References, p. 653 (arXiv p. 20), ref. [12]: "oefficient" should read "coefficient".
+
+1. References, arXiv p. 20, ref. [12]: the authors should be listed in the order
+   L. Portero, J.C. Jorge, B. Bujanda. arXiv v1 only.
