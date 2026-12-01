@@ -13,25 +13,26 @@ Locations are given for the journal version (J. Sci. Comput. 71(3):944–958) an
 [arXiv v2](https://arxiv.org/abs/1605.02429v2). Section, equation, and theorem numbers
 are the same in both. Each error is in both versions.
 
-- Section 1 (journal p. 945 / arXiv p. 2): Hermite interpolation gives dense output of
-  third order only for methods of order at least 3, not for "any RK method"; in
-  general cubic Hermite interpolation gives order $\min(p,3)$.
-- Section 3.1, Eq. (16) (journal p. 950 / arXiv p. 9): the quadrature rule should read
-  $u(t_0+\theta) \approx u_0 + \sum_j \bar{b}_j(\theta) f(t_0 + c_j)$; the abscissas
-  are $c_j$, not $\theta c_j$. The proofs use (10a)–(10c) and are not affected.
-- Heading of Section 3.2 (journal p. 951 / arXiv p. 10): "Ouput" should be "Output".
-- First sentence of Section 4 (journal p. 952 / arXiv p. 11): the formulae constructed
-  are dense output formulae *of* orders 1 and 2 (applied to optimal SSP methods of
-  orders 2–4), not formulae for SSP methods of orders 1 and 2.
-- Proof of Theorem 5, Statement 1 (journal p. 953 / arXiv p. 13): the proof checks (12)
-  only at $r = C(A,b)$, which fails to show $C(A,\bar{b})>0$ when $\gamma \le 1/2$,
-  $C(A,b) > 2$, and (25) does not hold. The statement is still true: applying the same
-  argument at a smaller value of $r$, such as $r = \min(C(A,b), 2)$, shows
-  $C(A,\bar{b}) > 0$.
-- Appendix, general Shu–Osher form of the dense output (journal p. 957 / arXiv p. 18):
-  a factor of $C$ is missing. It should read
-  $u_{n+\theta} = \mu u_n + C\sum_j \bar{\beta}_j(\theta)\left(y_j + \frac{h}{C} f(y_j)\right)$
-  with $\bar{\beta}^T = \bar{b}^T(I+CA)^{-1}$ and
-  $\mu = 1 - C\bar{b}^T(I+CA)^{-1}e$ (the vector $e$ of ones is missing in the printed
-  definition of $\mu$). The printed formula is correct only when $C=1$. The three
-  explicit examples that follow are correct.
+- Section 1, p. 945 (arXiv p. 2): "For instance, dense output of at least third order
+  accuracy can be obtained for any RK method using Hermite interpolation, and
+  higher-order formulae can also be derived [6, Section 2.6]." This holds only for
+  methods of order at least 3; for a method of order $p$, cubic Hermite interpolation
+  gives dense output of order $\min(p,3)$.
+- Section 3.1, p. 950 (arXiv p. 9), Eq. (16): this should read
+  $u(t_0+\theta) \approx u_0 + \sum_j \bar{b}_j(\theta) f(t_0 + c_j)$. The results of
+  Section 3 are unaffected, since their proofs use (10a)–(10c).
+- Section 3.2, p. 951 (arXiv p. 10), section heading: "Ouput" should read "Output".
+- Section 4, p. 952 (arXiv p. 11), first sentence: "In this section we develop dense
+  output formulae for the optimal SSP Runge–Kutta methods of orders 1 and 2." This
+  should read "In this section we develop dense output formulae of orders 1 and 2 for
+  optimal SSP Runge–Kutta methods."
+- Section 4.2, p. 953 (arXiv pp. 12–13), proof of Theorem 5: the proof checks (12) only
+  with $r = C(A,b)$, and in the case $\gamma \in [0, 1/2]$ this works only if (25) holds
+  or $C(A,b) \le 2$, so the proof of Statement 1 is incomplete. Statement 1 is still
+  true: the same argument with $r = \min(C(A,b), 2)$ shows that
+  $C(A,\bar{b}) \ge \min(C(A,b), 2)$.
+- Appendix, p. 957 (arXiv: Appendix A, p. 18), dense output in Shu–Osher form: this
+  should read
+  $u_{n+\theta} = \mu u_n + C\sum_{j=1}^s \bar{\beta}_j(\theta)\left(y_j + \frac{h}{C} f(y_j)\right)$,
+  with $\mu := 1 - C\bar{b}^\top(I+CA)^{-1}e$. The three methods written out after it
+  are correct.
