@@ -6,3 +6,83 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2014_hork in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Comm. App. Math. and Comp. Sci. 9(2):175–200)
+and for [arXiv v3](https://arxiv.org/abs/1305.6165v3). Section, equation, figure, table,
+and algorithm numbers are the same in both. Each error is in both versions unless noted.
+
+1. Section 2, p. 177 (arXiv p. 3), Eq. (2): the range of the index should read
+   $1 \le i \le s$.
+
+1. Section 2, pp. 177–178 (arXiv p. 3), sentence: "The number of order conditions
+   increases dramatically with $p$: only eight conditions are required for order four, but
+   order ten requires 1,205 conditions and order fourteen requires 53,263 conditions."
+   Order fourteen requires 53,272 conditions (the number of rooted trees with at most 14
+   nodes).
+
+1. Section 2.2, p. 180 (arXiv p. 4), sentence: "We consider methods based on the explicit
+   Euler method and Chebyshev nodes." The same claim is made just before Algorithm 3.
+   Except for the stegoton problem (Figures 9 and 12), the DC-Euler methods used in the
+   computations have equally spaced nodes $c_j = (j-1)/(p-1)$. For example, the
+   fourth-order DC-Euler entry 2.93 in Table 2 is the imaginary stability interval of the
+   equispaced method; with Chebyshev nodes it would be 2.97.
+
+1. Section 2.2, pp. 180–181 (arXiv p. 6), sentence: "In Algorithm 3,
+   $\mathcal{I}_{j-1}^{j}(f(Y_{k-1,:}))$ represents the integral of the degree $p-1$
+   polynomial that interpolates the points $Y_{k-1,j}$ for $j=1,\dots,p-1$, over the
+   interval $[t_n + c_j h, t_n + c_{j+1} h]$." The polynomial interpolates the values
+   $f(Y_{k-1,j})$ for $j=0,\dots,p-1$.
+
+1. Section 2.2, p. 181 (arXiv p. 6), Algorithm 3, correction step: the $\theta$ term should
+   be multiplied by the substep length, so that the step reads
+   $Y_{kj} = Y_{k,j-1} + (c_{j+1}-c_j)h\theta\left(f(Y_{k,j-1})-f(Y_{k-1,j-1})\right) + \mathcal{I}_{j-1}^{j}(f(Y_{k-1,:}))$.
+   The computations use this form.
+
+1. Section 2.2, p. 181 (arXiv p. 6), Algorithm 3, last line: the comment on
+   $\hat{y}_{n+1} = Y_{p-1,p-1}$ should read "Embedded method solution value".
+
+1. Section 3, p. 182 (arXiv p. 7), sentence: "We do not attempt to account for
+   machine-specific overhead or communication, although the simple parallel tests in
+   Section 5.5 suggest that the bounds we give are realistically achievable for at least
+   some classes of moderate-sized problems." The parallel tests are in Section 6, not
+   Section 5.5.
+
+1. Section 3.1, p. 185 (arXiv p. 9), Table 1, row "DC-Euler, $\theta = 0$", column $E$:
+   this should read $E = \frac{(p-1)^2+1}{2(p-1)^2}$. The printed entry is $S$, not $S/P$.
+
+1. Section 4.1, p. 185 (arXiv p. 10), sentence: "In order to make broad comparisons, we
+   measure the size of the and real-axis interval that is contained in the absolute
+   stability region." A word is missing: the sentence refers to the imaginary- and
+   real-axis intervals $I_\text{imag}$ and $I_\text{real}$ defined in (13)–(14).
+
+1. Section 4.1, p. 187 (arXiv p. 10), Eq. (15): this should read
+   $\sum_{k=0}^{p} \frac{z^k}{k!}$.
+
+1. Section 4.2, p. 187 (arXiv p. 11), Eq. (17), and Section 4.3, p. 188 (arXiv p. 12),
+   Eq. (18): the exponent $1/p+1$ should read $1/(p+1)$.
+
+1. Section 4.2, p. 188 (arXiv p. 11), sentence: "Interestingly, a ranking of methods based
+   on this metric gives the same ordering as that based on $I_\text{real}/s$." The
+   orderings differ. For example, at orders 4 to 8, IDC-Euler with $\theta = 1/2$ has a
+   larger $I_\text{real}/s$ than Ex-Euler (Figure 5, right) but a smaller accuracy
+   efficiency (Figure 6, left).
+
+1. Section 5.3.1, p. 189 (arXiv p. 13), Eq. (21): in the equation for $y_4'$, the term
+   $+2y_3$ should read $-2y_3$. The computations use the correct equation.
+
+1. Section 5.3.1, p. 190 (arXiv p. 13), sentence: "The initial step size is 0.01." The
+   code used an initial step size of 0.1.
+
+1. Section 5.3.2, p. 191 (arXiv p. 13), Eq. (24b): this should read $y_2(0) = 3$.
+
+1. Section 5.3.3, arXiv p. 16, Figure 9(b) and the sentence "However, the midpoint
+   extrapolation method performs quite poorly on this problem.": the legend labels of
+   Ex-Euler 8(7) and Ex-Midpoint 8(6) are swapped, and the method that performs poorly is
+   Euler extrapolation, as Figure 12 shows. arXiv v3 only.
+
+1. Section 6, p. 196 (arXiv p. 19), Figure 13 caption, sentence: "The ratio of runtime with
+   multiple threads to runtime using a single thread is plotted." The plotted quantity is
+   the speedup: the ratio of the single-thread runtime to the runtime with multiple
+   threads.
