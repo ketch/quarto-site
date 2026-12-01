@@ -14,6 +14,3 @@ Locations are given for the journal version (Journal of Open Source Software
 
 1. References, p. 3, entry Bresten et al. (2017): the title should read "Explicit strong
    stability preserving multistep Runge–Kutta methods".
-
-1. References, p. 4, entry Ketcheson (2011), "Step Sizes for Strong Stability Preservation
-   with Downwind-Biased Operators": the pages should read 1649–1660.
