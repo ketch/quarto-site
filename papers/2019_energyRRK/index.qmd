@@ -59,14 +59,14 @@ error is in both versions unless noted.
   $S(A,\gamma b) \to \mathbb{C}$." As $\gamma \to 0$, $S(A,\gamma b)$ does not tend to
   $\mathbb{C}$; it grows toward the set
   $\{z : \mathrm{Re}\,R(z) < 1\} \cup \{z : R(z) = 1\}$.
-- Section 3.1, p. 2859 (arXiv p. 11), displayed expansion of $E_\gamma(y)$ and the
-  sentence after it: "The leading terms up to $y^p$ (which vanish for a standard RK
-  method) are positive for $0 \le \gamma < 1$, ..." The expansion should read
-  $E_\gamma(y) = 2\gamma(1-\gamma)(1-\cos y) + O(y^{p+1})$, whose terms alternate in
-  sign (the $y^4$ term is $-\gamma(1-\gamma)y^4/12$). The conclusion of that sentence
-  (that $S(A,\gamma b)$ contains a segment of the imaginary axis around 0 for
-  $\gamma \in [0,1)$) still holds, because the leading term $\gamma(1-\gamma)y^2$ is
-  positive.
+- Section 3.1, p. 2859 (arXiv p. 11), displayed formula for $E_\gamma(y)$: it should
+  read
+  $E_\gamma(y) = \sum_{j=1}^{\lfloor p/2\rfloor} \frac{2(-1)^{j+1}}{(2j)!}\gamma(1-\gamma)y^{2j} + O(y^{p+2})$
+  for even $p$, with remainder $O(y^{p+1})$ for odd $p$. The next sentence ("The
+  leading terms up to $y^p$ (which vanish for a standard RK method) are positive for
+  $0 \le \gamma < 1$, ...") should say only that the leading term
+  $\gamma(1-\gamma)y^2$ is positive; its conclusion, that $S(A,\gamma b)$ contains a
+  segment of the imaginary axis around 0 for $\gamma \in [0,1)$, still holds.
 - Section 4.1, p. 2862 (arXiv p. 13): "The energy associated with mode $\xi$ is
   modified by the factor $|R(i\xi\Delta t)|$ at each step." The factor is
   $|R(i\xi\Delta t)|^2$. Likewise, in the next paragraph the factor
