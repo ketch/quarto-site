@@ -32,7 +32,8 @@ in both versions unless noted.
   follows, that the sum is $O(z^{p+1})$, holds for this corrected sum but not for
   $\tau^k Q(z)\theta_k$ alone.
 - Section 2.2, p. 2235 (arXiv p. 11), Definition 2.2, Eq. (2.18) (arXiv: Eq. (30)): the
-  maximum should be over $j = 2,\dots,s$, as in Tables 1–5.
+  for explicit methods, where $\tilde{r}_1 = 0$, the maximum should be over
+  $j = 2,\dots,s$. This is what Table 1 uses.
 - Section 2.2, p. 2236 (arXiv p. 11), Theorem 2.3, Eq. (2.19) (arXiv: Eq. (31)): $M$
   should be replaced by $\max(M,1)$. The bound must cover the last-stage defect
   $\tilde{r}_{s+1}$, whose amplification factor is $Q_{s+1}=1$, so it fails when $M<1$
