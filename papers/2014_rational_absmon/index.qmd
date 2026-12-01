@@ -6,3 +6,64 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2014_rational_absmon in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (LMS J. Comput. Math. 17(1):159–205) and for
+[arXiv v1](https://arxiv.org/abs/1303.6651v1). The journal version was reorganized:
+Sections 1 and 3–6 correspond, arXiv Section 2.5 became Section 8, arXiv Section 2.6 became
+Section 2.5, arXiv Section 7 became Section 7.4, arXiv Section 8 became Sections 7.1–7.3,
+and arXiv Section 9 became Appendix A. Theorem, lemma, remark and equation numbers differ.
+Each error is in both versions unless noted.
+
+1. Section 4.1, p. 172 (arXiv pp. 16–17), Theorem 4.1 (arXiv: displayed value of
+   $R(\psi_{36})$) and its proof: $R(\psi_{36}) = \mathrm{root}_1(1,-6,0,40)$ and
+   $B(\psi_{36}) = \mathrm{root}_1(1,-6,0,40)$ should read
+   $R(\psi_{36}) = \mathrm{root}_1(1,6,0,-40)$ and $B(\psi_{36}) = \mathrm{root}_1(1,6,0,-40)$.
+   The real root of $z^3-6z^2+40$ is $\approx -2.207606$, which is $x^* = -B(\psi_{36})$. The
+   radical expression and the value $\approx 2.207606$ are correct.
+
+1. Section 6.1, p. 183, proof of Theorem 6.1: "Then $\psi_{341}(x^*) = 0$, so by Theorem 1.13
+   with $\ell = 0$ we have $R(\psi_{343}) \leqslant |x^*|$." Here $R(\psi_{343})$ should read
+   $R(\psi_{341})$. Journal version only.
+
+1. Section 6.2, pp. 184–185 (arXiv p. 30), proof of Theorem 6.3: "On the other hand, for
+   $(2-\sqrt{2})/4 < a < 1/3$ (the exceptional $(3-\sqrt{3})/6$ value can safely be added
+   again), $\psi'_a(\cdot)$ has a root of the form
+   $(4a-1+\sqrt{-8a^2+8a-1})/((2a-1)(6a-1))$ in the interval $(-2-\sqrt{8}, -1-\sqrt{7})$,
+   so (again by Theorem 1.13) $R(\psi_a) < 2+\sqrt{8}$, too, for these $a$ values." The
+   interval should be $(-2-\sqrt{8}, -1-\sqrt{3}]$: the root increases to $-1-\sqrt{3}$ at
+   $a = (3-\sqrt{3})/6$ and then decreases to $-1-\sqrt{7}$ as $a \to 1/3$ (for example, it is
+   $\approx -2.74$ at $a = 0.2$). The conclusion $R(\psi_a) < 2+\sqrt{8}$ and Theorem 6.3 are
+   unaffected, since the root still lies in $(-2-\sqrt{8}, 0)$.
+
+1. Section 7.4, p. 191: "In the rest of this section, we will show that there are no
+   solutions In the rest of this section, we will show that there are no solutions for
+   $a \geqslant \frac{1}{24}(9+2\sqrt{6})$." The repeated words should be deleted, so that
+   the sentence reads "In the rest of this section, we will show that there are no solutions
+   for $a \geqslant \frac{1}{24}(9+2\sqrt{6})$." Journal version only.
+
+1. Section 8, p. 197 (arXiv: Section 2.5, p. 10), Remark 8.1 (arXiv: Remark 2.10):
+   $\tilde{q} = Q'(x) = -a$ should read $\tilde{q} = -Q'(x) = a$. Only then is
+   $\tilde{q} > 0$, as Conjecture 8.2 assumes, and does the sum in the conjecture differ from
+   the sum in (2.7) (arXiv: (2.4)) by the factor $(-1)^{k-m}$.
+
+1. Section 8, p. 197 (arXiv: Section 2.5, p. 10), Conjecture 8.2 (arXiv: Conjecture 2.11):
+   "$p_m \in \mathbb{R}$ $(m = 0, 1, \ldots, s+1)$" should read
+   "$p_m \in \mathbb{R}$ $(m = 0, 1, \ldots, s)$", and the conclusion should hold for
+   $m = 1, 2, \ldots, s$, not $m = 1, 2, \ldots, s+1$. The sum in the hypotheses only
+   contains $p_m$ with $m \leqslant s$, so $p_{s+1}$ is unconstrained, while the printed
+   conclusion would force $p_{s+1} = 0$.
+
+1. References, p. 205 (arXiv p. 42), entry [1]: "problémes" should read "problèmes".
+
+1. arXiv Section 4.2, p. 19, paragraph beginning "Now we see that only 3 out of the 18
+   roots": $f_{353}(a) = 0$ (twice) should read $f_{351}(a) = 0$. arXiv v1 only.
+
+1. arXiv Section 6, p. 27, first proof of Lemma 6.1: "$0 > \frac{1}{3\alpha-1} > -4$" should
+   read "$0 > \frac{1}{3a-1} > -4$". arXiv v1 only.
+
+1. arXiv Section 9.1, p. 41, definition of $a^*_{47}$: commas are missing after
+   486403976093629932677089384897095046935 and after
+   9165142322735094610456262590295894934837; the polynomial has 31 coefficients (degree 30).
+   arXiv v1 only.
