@@ -37,16 +37,13 @@ figure numbers are the same in both. Each error is in both versions.
 - Section 2, p. 456 (arXiv p. 4), Theorem 3: "DIRK schemes with invertible $A$ have
   $\tilde{q}_e \le 3$." This should read "Consistent DIRK schemes ($b^T e = 1$) with
   invertible $A$ have $\tilde{q}_e \le 3$."
-- Section 2, pp. 456–458 (arXiv p. 4), proof of Theorem 3: the proof says "We can
-  therefore study $A$ row by row" but treats only the first two rows, and it rules out
-  equal-time schemes ($c = \nu e$) by the third-order condition, which the theorem
-  does not assume. For a consistent equal-time scheme with invertible $A$,
-  $b^T \tau^{(2)} = \nu^2/2 \ne 0$, so $\tilde{q}_e = 1$. When the leading
-  $2\times 2$ block is equal-time, the remaining rows need an induction: if
-  $c_1 = \dots = c_{k-1} = \nu$, then row $k$ of $A\tau^{(j)} = \mu_j \tau^{(j)}$ is
-  Eq. (5) with $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$. Hence a
-  scheme with $\tilde{q}_e \ge 4$ has $c = \nu e$, which is impossible for a
-  consistent scheme. The theorem holds for consistent schemes.
+- Section 2, pp. 456–458 (arXiv p. 4), proof of Theorem 3: when $c_1 = c_2$, the first
+  two rows satisfy the eigenvector relation for every $j$, so the argument must be
+  applied to the first row $k$ with $c_k \ne c_1$; that row satisfies Eq. (5) with
+  $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$. Also, equal-time
+  schemes are ruled out by the third-order condition, which the theorem does not
+  assume; for a consistent scheme, $b^T \tau^{(2)} = \nu^2/2 \ne 0$ rules them out.
+  The theorem holds for consistent schemes.
 - Section 3, p. 459 (arXiv p. 6), tableau of the order 4 scheme with WSO 3: the
   entry "1" in the bottom-left cell (the row of $b^T$) should be blank.
 - Section 4.2, Fig. 3, p. 460 (arXiv p. 7): the errors are plotted at
