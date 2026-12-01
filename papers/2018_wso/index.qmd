@@ -9,29 +9,46 @@ to change them.
 
 ## Errata
 
-Page, equation, and theorem numbers refer to the first arXiv version,
-[arXiv:1811.01285v1](https://arxiv.org/abs/1811.01285v1). In the revised arXiv
-version, Lemma 1, Lemma 2, and Theorem 1 are Theorems 1–3, and Section 4 is
-rewritten.
+Locations are given for the published version (in *Spectral and High Order Methods
+for Partial Differential Equations ICOSAHOM 2018*, pp. 453–463) and for
+[arXiv v2](https://arxiv.org/abs/1811.01285v2). Section, equation, theorem, and
+figure numbers are the same in both. Each error is in both versions.
 
-- p. 2, paragraph after Eq. (3): the expansion yields terms
-  $b^T A^\ell \tau^{(j)}$ with $\ell \ge 0$, not $\ell > 0$.
-- p. 2, proof of Lemma 1: with $a_{11} = c_1 = 0$, the conditions
-  $\tau_2^{(2)} = \tau_2^{(3)} = 0$ imply only $c_2 = a_{21}+a_{22} = 0$, not
-  $a_{21} = a_{22} = 0$. The lemma is still true: with $c_2 = 0$ the second stage
-  equals the first and the scheme is reducible.
-- p. 4, Theorem 1: the statement needs the hypothesis that the scheme is
-  consistent ($b^T e = 1$). Without it, there are counterexamples, for example
-  $A = \begin{pmatrix} 1 & 0 \\ -1 & 2\end{pmatrix}$, $b = (1,-1)^T$, for which
-  the WSO criterion holds for every $j$.
-- pp. 4–5, proof of Theorem 1: the proof analyzes only the leading
-  $2\times 2$ block, and dismisses the case $c_1 = c_2$ by saying such schemes are
-  "equal-time". That case requires an induction over the remaining rows: if
-  $c_1 = \dots = c_{k-1} = \nu$, then row $k$ satisfies Eq. (5) with
-  $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$, so all
-  $c_i = \nu$, which contradicts $b^T \tau^{(2)} = 0$ for a consistent scheme.
-- p. 6, Section 4.1: the stiffness parameter is $\lambda = -10^4$, not
-  $\lambda = 10^{-4}$ (as in the title of Fig. 2). Corrected in the revised arXiv
-  version.
-- p. 7, Section 4.2: the additional loss of order for $u_x$ is half an order (as
-  Figs. 3–5 show), not a full order. Corrected in the revised arXiv version.
+- Section 1, p. 453 (arXiv p. 1): "The true solution $y(t) = \phi(t)$ evolves on an
+  $O(1)$ time scale." This should read $u(t) = \phi(t)$.
+- Section 1, p. 455 (arXiv p. 2), sentence after Eq. (3): "In the non-stiff limit
+  ($\zeta \ll 1$), a Neumann expansion yields
+  $\zeta(I-\zeta A)^{-1} = \zeta I + \zeta^2 A + \zeta^3 A^2 + \dots$, leading to
+  expressions $b^T A^\ell \tau^{(j)}$ with $\ell > 0$." This should read
+  $\ell \ge 0$.
+- Section 1, p. 455 (arXiv p. 2): "This work focuses particularly on
+  diagonally-implicit Runge-Kutta (DIRK) schemes, for which $A$ is lower diagonal."
+  This should read "lower triangular".
+- Section 1, p. 455 (arXiv p. 2), proof of Theorem 1: "The conditions
+  $\tau_2^{(2)} = \tau_2^{(3)} = 0$ then imply $a_{21} = a_{22} = c_2 = 0$, which
+  would render the scheme reducible." These conditions imply only
+  $c_2 = a_{21} + a_{22} = 0$. The theorem still holds: with $c_1 = c_2 = 0$, the
+  second stage equals the first, so the scheme is reducible.
+- Section 2, p. 456 (arXiv p. 3), Theorem 2: "for all $\zeta > 0$" (in the title,
+  the statement, and the proof) should read "for all $\zeta > 0$ for which
+  $I - \zeta A$ is invertible".
+- Section 2, p. 456 (arXiv p. 4), Theorem 3: the statement needs the hypothesis that
+  the scheme is consistent ($b^T e = 1$). Without it, there are counterexamples, for
+  example $A = \begin{pmatrix} 1 & 0 \\ -1 & 2\end{pmatrix}$, $b = (1,-1)^T$, for
+  which the WSO eigenvector criterion holds for every $j$.
+- Section 2, pp. 456–458 (arXiv p. 4), proof of Theorem 3: the proof says "We can
+  therefore study $A$ row by row" but treats only the first two rows, and it rules out
+  equal-time schemes ($c = \nu e$) by the third-order condition, which the theorem
+  does not assume. For a consistent equal-time scheme with invertible $A$,
+  $b^T \tau^{(2)} = \nu^2/2 \ne 0$, so $\tilde{q}_e = 1$. When the leading
+  $2\times 2$ block is equal-time, the remaining rows need an induction: if
+  $c_1 = \dots = c_{k-1} = \nu$, then row $k$ of $A\tau^{(j)} = \mu_j \tau^{(j)}$ is
+  Eq. (5) with $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$. Hence a
+  scheme with $\tilde{q}_e \ge 4$ has $c = \nu e$, which is impossible for a
+  consistent scheme. The theorem holds for consistent schemes.
+- Section 4.3, p. 461 (arXiv p. 8): "Figure 4 shows that order reduction arises with
+  the stage order 1 scheme, and that the WSO 2 scheme recovers 3rd order convergence
+  for $u$ and $u_x$, ..." "The stage order 1 scheme" should read "the WSO 1 scheme";
+  all three schemes have stage order 1.
+- Reference 12, p. 463 (arXiv p. 10): the authors are E. Hairer and G. Wanner, in that
+  order.
