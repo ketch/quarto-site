@@ -6,3 +6,64 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2011_dwssp in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Numer. Anal. 49(4):1649–1660) and
+for [arXiv v2](https://arxiv.org/abs/1105.5798v2). Section, equation, and theorem numbers
+are the same in both. Each error is in both versions unless noted.
+
+1. Section 2, p. 1652 (arXiv p. 4), Theorem 2.3: the construction (22) in Section 5,
+   which is said to prove the theorem, applies only for $r \ge 2+\sqrt{2}$. The theorem
+   still holds for $0 < r < 2+\sqrt{2}$, since the SSP coefficients of ordinary
+   (non-downwind) two-stage second-order Runge–Kutta methods take every value in
+   $(0, 4]$.
+
+1. Section 3, p. 1652 (arXiv p. 5), Lemma 3.1, Eqs. (13a)–(13b) and (14): the
+   coefficient of $u^{n-1}$ should be $v_i = 1 - \sum_{j=1}^s (p_{ij} + \tilde{p}_{ij})$
+   instead of 1 (with $i = s+1$ in (13b)), and (14) should also require $v_i \ge 0$. As
+   printed, consistency forces all $p_{ij}$ and $\tilde{p}_{ij}$ to vanish. The method
+   (22) is written in the corrected form, and Theorem 2.1 is unaffected.
+
+1. Section 3, p. 1652, Eqs. (13a)–(13b), (14), and (15): the factor $\Delta t$ in front
+   of each of the four sums in (13) should be deleted, and $r_{ij}$, which is not
+   defined, should be deleted from (14) and (15). Journal version only.
+
+1. Section 4, p. 1653 (arXiv p. 6), Eq. (19a): the range should be $0 \le j \le k$,
+   since the implicit coefficients $\beta_k$ and $\tilde{\beta}_k$ must also be
+   nonnegative; otherwise the conditions (19) do not imply $\tilde{\mathcal{C}} \ge r$.
+   Theorem 2.2 is unaffected, since its proof uses only the necessity of (19).
+
+1. Section 4, p. 1654 (arXiv p. 6), Lemma 4.1: "Any optimal downwind linear multistep
+   method (12) has the property that $\beta_j \tilde{\beta}_j = 0$ for each $j$." This
+   should read "Some optimal downwind linear multistep method (12) has ...". As printed
+   it is false: if $j = k$, or if the constraint (19b) for $j$ is not active, adding the
+   same small amount to $\beta_j$ and $\tilde{\beta}_j$ changes neither the order
+   conditions (18) nor $\tilde{\mathcal{C}}$. Accordingly, in the proof (arXiv pp. 6–7),
+   the modified method has a downwind SSP coefficient at least as large as the original
+   one, not a larger one, and the replacement should also be applied for $j = k$ and
+   when $\beta_j = \tilde{\beta}_j > 0$. The corrected lemma is all that the proof of
+   Theorem 2.2 needs.
+
+1. Section 4, p. 1654 (arXiv p. 6), proof of Lemma 4.1, first sentence: "the inequality
+   constraint (19a)" should read "the inequality constraint (19b)".
+
+1. Section 5, p. 1655 (arXiv p. 8), sentences: "It can be shown that the method (22) is
+   A-stable (i.e., unconditionally stable when $F(u) = -\tilde{F}(u) = \lambda u$ with
+   $\Re(\lambda) \le 0$)." and "Further calculation reveals that the method is A-stable
+   since $|\psi(z)| \le 1$ for all $z$ with nonpositive real part." The method is
+   A-stable only for $r \ge 4$; for $2+\sqrt{2} < r < 4$,
+   $\lim_{|z|\to\infty} |\psi(z)| = 2/(r^2-4r+2) > 1$. The numerical tests use $r = 8$
+   and are unaffected.
+
+1. Section 6.1, p. 1657 (arXiv p. 10), display after (27): the last term in the inverted
+   factor, $-\frac{r^2-4r+1}{2r^2}\Delta t^2 \mathbf{L}\tilde{\mathbf{L}}$, should read
+   $+\frac{r^2-4r+2}{2r^2}\Delta t^2 \mathbf{L}\tilde{\mathbf{L}}$. The first-order
+   expansion on the next line is correct.
+
+1. Section 6.2, p. 1657 (arXiv p. 10): "acheived" should read "achieved".
+
+1. References, p. 1659, ref. [1]: "Spjker" should read "Spijker". Journal version only.
+
+1. References, p. 1659 (arXiv p. 13): in ref. [5], the year should be 2006; in ref. [8],
+   the volume should be 59.
