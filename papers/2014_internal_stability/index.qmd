@@ -9,34 +9,44 @@ to change them.
 
 ## Errata
 
-Page numbers refer to the published version (SIAM J. Numer. Anal. 52(5):2227–2249).
-Unless noted, each error is also present in the arXiv version.
+Locations are given for the journal version (SIAM J. Numer. Anal. 52(5):2227–2249) and
+for [arXiv v3](https://arxiv.org/abs/1309.1317v3), which is a longer version including
+the proofs omitted from the journal version. Section, table, and most theorem numbers
+are the same in both; equations and references are numbered differently. Each error
+is in both versions unless noted.
 
-- p. 2231, Section 1.2: the tolerance is six orders of magnitude larger than the
-  roundoff of double-precision (64-bit) arithmetic, not 32-bit. (Published version
-  only.)
-- p. 2233, paragraph after (2.10): $Q_j(z)$ has degree at most $s-j+1$, not $s-j$.
-- p. 2233, (2.12): $\theta_k$ should not contain the factor $1/k!$, since
-  $\tau^k/k!$ already appears in the sum.
-- p. 2233, (2.12)–(2.14a): the defect $\tilde{r}_{s+1}$ of the final stage (with
-  $Q_{s+1} = 1$) is omitted. The claim that the sum is $O(z^{p+1})$ holds only
-  when that term is included (the vectors should be in $\mathbb{R}^{s+1}$).
-- p. 2235, Definition 2.2: the maximum in (2.18) should be over $j = 2,\dots,s$,
-  as used in the tables. ($\tilde{r}_1 = 0$ for explicit methods.)
-- p. 2236, Theorem 2.3: the bound (2.19) does not cover the term
-  $\tilde{r}_{s+1}$, whose amplification factor is $Q_{s+1}=1$, so it fails when
-  $M<1$ (for instance for SSP(2,2) in the Shu–Osher form (2.15), where
-  $M = \sqrt{3}/2$). Replacing $M$ by $\max(M,1)$ corrects it.
-- p. 2236, Table 1: the values for the Bogacki–Shampine 5(4) and Prince–Dormand 8
-  methods are maxima over the connected component of the stability region that
-  contains the origin. The stability regions of these methods also have small
-  disconnected components, where $|Q_j|$ is larger (for Bogacki–Shampine, the
+- Section 1.2 (journal p. 2231): the tolerance is six orders of magnitude larger than
+  the roundoff of double-precision (64-bit) arithmetic, not 32-bit. Journal version
+  only.
+- Section 2.1, paragraph after Eq. (2.10) (journal p. 2233) / Eq. (22) (arXiv p. 8):
+  $Q_j(z)$ has degree at most $s-j+1$, not $s-j$.
+- Section 2.1.1, Eq. (2.12) (journal p. 2233) / Eq. (24) (arXiv p. 8): $\theta_k$ should
+  not contain the factor $1/k!$, since $\tau^k/k!$ already appears in the sum.
+- Section 2.1.1, Eqs. (2.12)–(2.14a) (journal p. 2233) / Eqs. (24)–(26a) (arXiv
+  pp. 8–9): the defect $\tilde{r}_{s+1}$ of the final stage (with $Q_{s+1} = 1$) is
+  omitted. The claim that the sum is $O(z^{p+1})$ holds only when that term is
+  included (the vectors should be in $\mathbb{R}^{s+1}$).
+- Definition 2.2, Eq. (2.18) (journal p. 2235) / Eq. (30) (arXiv p. 11): the maximum
+  should be over $j = 2,\dots,s$, as used in the tables ($\tilde{r}_1 = 0$ for explicit
+  methods).
+- Theorem 2.3, Eq. (2.19) (journal p. 2236) / Eq. (31) (arXiv p. 11): the bound does
+  not account for the term $\tilde{r}_{s+1}$, whose amplification factor is
+  $Q_{s+1}=1$, so it fails when $M<1$. For example, for a method in Butcher form with
+  $S=\{0\}$, $M = 0$ but $\tilde{r}_{s+1}$ enters the error unchanged; and for
+  SSP(2,2) in the Shu–Osher form (2.15)/(27), $M = \sqrt{3}/2$ and the bound with the
+  factor $s$ fails. Replacing $M$ by $\max(M,1)$ corrects it.
+- Table 1 (journal p. 2236 / arXiv p. 12): the values for the Bogacki–Shampine 5(4) and
+  Prince–Dormand 8 methods are maxima over the connected component of the stability
+  region that contains the origin. The stability regions of these methods also have
+  small disconnected components, where $|Q_j|$ is larger (for Bogacki–Shampine, the
   maximum over the whole region is about 11.8).
-- p. 2236, Table 2: $M_0$ for the Shu–Osher form is
-  $10^{11}/(2!\,9!) \approx 1.38\cdot 10^5$, which rounds to $1.4\cdot 10^5$. The
-  $M$ values in this table ($3.4\cdot10^5$ and $1.7\cdot10^5$) are maxima over the
-  part of the stability region in the left half-plane; over the whole region they
-  are about $1.0\cdot10^7$ and $5.1\cdot10^6$.
-- p. 2244, Lemma 4.1: with stages labeled as in Lemma 4.2, the exponent should be
-  $m-\ell$, not $\ell-1$. The set of polynomials, and therefore $M$, is unchanged.
-- Reference [19]: the page range should be 364–372.
+- Table 2 (journal p. 2236 / arXiv p. 12): $M_0$ for the Shu–Osher form is
+  $10^{11}/(2!\,9!) \approx 1.38\cdot 10^5$, which rounds to $1.4\cdot 10^5$. The $M$
+  values in this table ($3.4\cdot10^5$ and $1.7\cdot10^5$) are maxima over the part of
+  the stability region in the left half-plane; over the whole region they are about
+  $1.0\cdot10^7$ and $5.1\cdot10^6$.
+- Lemma 4.1 (journal p. 2244) / Lemma 4.4 (arXiv p. 37): with stages labeled as in the
+  next lemma, the exponent should be $m-\ell$, not $\ell-1$. The set of polynomials,
+  and therefore $M$, is unchanged.
+- Reference [19] (journal p. 2249) / [20] (arXiv p. 57): the page range should be
+  364–372.

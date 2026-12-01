@@ -9,27 +9,32 @@ to change them.
 
 ## Errata
 
-Page numbers refer to the published version (IMA J. Numer. Anal. 35(3):1426–1455).
-Unless noted, each error is also present in the arXiv version.
+Locations are given for the journal version (IMA J. Numer. Anal. 35(3):1426–1455) and
+for [arXiv v1](https://arxiv.org/abs/1312.0216v1). Section, table, and figure numbers
+are the same in both; some theorems and remarks are numbered differently. Each error
+is in both versions unless noted.
 
-- p. 1426, first paragraph: the statement that the stability function is the
-  Taylor polynomial of the exponential applies to *explicit* one-step methods
-  whose number of stages or derivatives equals the order. (Backward Euler and the
-  trapezoidal rule are counterexamples among implicit methods.)
-- p. 1434, Table 1: for $n = 8$, $\max_{z\in S_8}|z| = 0.652176\ldots$, which
-  rounded up is $0.6522$, not $0.6523$. (The printed value is still an upper
-  bound, so Corollary 2.3 is unaffected.)
-- p. 1435, Remark 2.5: the Lagrange function should use the scaled polynomial
-  $\sum_{k=0}^n (n(x+iy))^k/k!$. As written, it gives the farthest point of $U_n$,
-  which is $n$ times the value for $S_n$. (Published version only.)
-- p. 1443, last paragraph of Section 4: $x^n_{\min}(y)$ should be defined using the
-  equation $\left|\sum_{k=0}^n (x+iy)^k/k!\right| = 1$, not the inequality
-  $\le 1$. (With the inequality, $x^n_{\min}(y) = 0$ whenever $iy \in U_n$.)
-- p. 1444: "can be exactly be represented" should be "can be exactly represented".
-  (Published version only.)
-- p. 1446, list after Fig. 11: the approximate local extrema of
-  $x^{100}_{\min}$ are about $-7\cdot10^{-20}$, $-1\cdot10^{-32}$,
+- Section 1, first paragraph (journal p. 1426 / arXiv p. 2): the statement that the
+  stability function is the Taylor polynomial of the exponential applies to *explicit*
+  one-step methods whose number of stages or derivatives equals the order. (Backward
+  Euler and the trapezoidal rule are counterexamples among implicit methods.)
+- Table 1 (journal p. 1434 / arXiv p. 11): for $n = 8$,
+  $\max_{z\in S_8}|z| = 0.652176\ldots$, which rounded up is $0.6522$, not $0.6523$.
+  The printed value is still an upper bound, so Corollary 2.3 (arXiv: Corollary 2.4) is
+  unaffected.
+- Remark 2.5 (journal p. 1435): the Lagrange function should use the scaled polynomial
+  $\sum_{k=0}^n (n(x+iy))^k/k!$. As written, it gives the farthest point of $U_n$, which
+  is $n$ times the value for $S_n$. Journal version only.
+- Section 4, definition of $x^n_{\min}(y)$ (journal p. 1443 / arXiv p. 21): it should be
+  defined using the equation $\left|\sum_{k=0}^n (x+iy)^k/k!\right| = 1$, not the
+  inequality $\le 1$. (With the inequality, $x^n_{\min}(y) = 0$ whenever
+  $iy \in U_n$.)
+- Section 4 (journal p. 1444): "can be exactly be represented" should be "can be exactly
+  represented". Journal version only.
+- Section 4, list after Fig. 11 (journal p. 1446 / arXiv p. 23): the approximate local
+  extrema of $x^{100}_{\min}$ are about $-7\cdot10^{-20}$, $-1\cdot10^{-32}$,
   $-1\cdot10^{-50}$, $-3\cdot10^{-81}$, $5\cdot10^{-112}$, $3\cdot10^{-63}$,
-  $1\cdot10^{-40}$, and $8\cdot10^{-26}$, not $-10^{-19}$, $-10^{-30}$,
-  $-10^{-45}$, $-10^{-72}$, $10^{-90}$, $10^{-55}$, $10^{-38}$, $10^{-24}$.
-- Reference to Szegő (1924): "Eigenshaft" should be "Eigenschaft".
+  $1\cdot10^{-40}$, and $8\cdot10^{-26}$, not $-10^{-19}$, $-10^{-30}$, $-10^{-45}$,
+  $-10^{-72}$, $10^{-90}$, $10^{-55}$, $10^{-38}$, $10^{-24}$.
+- Reference to Szegő (1924) (journal p. 1455 / arXiv p. 35): "Eigenshaft" should be
+  "Eigenschaft".

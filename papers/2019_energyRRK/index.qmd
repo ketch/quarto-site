@@ -9,53 +9,57 @@ to change them.
 
 ## Errata
 
-Page numbers refer to the published version (SIAM J. Numer. Anal. 57(6):2850–2870).
-Unless noted, each error is also present in the arXiv version.
+Locations are given for the journal version (SIAM J. Numer. Anal. 57(6):2850–2870)
+and for [arXiv v1](https://arxiv.org/abs/1905.09847v1). Section and figure numbers
+are the same in both; equations, theorems, and lemmas are numbered differently. Each
+error is in both versions unless noted.
 
-- p. 2852, sentence after (1.6): the abscissas are $c_i = \sum_j a_{ij}$ (row sums),
-  not $c_j = \sum_i a_{ij}$.
-- p. 2852, third line of the display leading to (1.7): the term
-  $-2\Delta t \sum_j b_j \langle u^n - y_j, f_j\rangle$ should have a plus sign.
-  Equation (1.7) is correct.
-- p. 2853, Lemma 2.1 (and Lemma 2.8): the proofs need
-  $\|\sum_j b_j f_j\|^2$ to be bounded away from zero, which fails for
-  non-autonomous problems with $f(t_n,u^n) = 0$. For example, for
+- Section 1.1, sentence after Eq. (1.6) (journal p. 2852) / Eq. (6) (arXiv p. 3):
+  the abscissas are $c_i = \sum_j a_{ij}$ (row sums), not $c_j = \sum_i a_{ij}$.
+- Section 1.1, third line of the display leading to Eq. (1.7) (journal p. 2852) /
+  Eq. (7) (arXiv p. 3): the term $-2\Delta t \sum_j b_j \langle u^n - y_j, f_j\rangle$
+  should have a plus sign. Equation (1.7)/(7) itself is correct.
+- Lemma 2.1 (journal p. 2853) / Lemma 1 (arXiv p. 4), and Lemma 2.8 (journal
+  p. 2855) / Lemma 4 (arXiv p. 7): the proofs need $\|\sum_j b_j f_j\|^2$ to be
+  bounded away from zero, which fails for non-autonomous problems with
+  $f(t_n,u^n) = 0$. For example, for
   $u'(t) = t\begin{pmatrix}0&-1\\1&0\end{pmatrix}u$ with $t_n = 0$,
   $u^n = (1,0)^T$, the relaxation version of SSPRK(2,2) gives $\gamma_n = 0$ and
   that of SSPRK(3,3) gives $\gamma_n = 2/3$, for every $\Delta t$. The lemmas hold
   if one assumes $f(t_n,u^n) \ne 0$.
-- p. 2854, paragraph after Remark 2.6: the definition should read
-  $\Delta E(\gamma) := \|u_\gamma^{n+1}\|^2 - \|u^n\|^2$ (not
-  $-\|u^{n+1}\|^2$).
-- p. 2855, proof of Theorem 2.7, part 2: since $\gamma_n = 1 + O(\Delta t^{p-1})$,
-  $\gamma_n^{k-1} = 1 + O(\Delta t^{p-1})$, not $1 + O(\Delta t^{(k-1)(p-1)})$.
-  The resulting error contribution is $O(\Delta t^{p+k-1})$, which is still
-  $O(\Delta t^{p+1})$ for $k\ge 2$, so the theorem holds.
-- p. 2856, Corollary 2.10: $u(\gamma_1 \Delta t)$ should be
-  $u(t_0 + \gamma_0 \Delta t)$.
-- p. 2857, proof of Lemma 2.8: in the expansion of $\langle f_i, f_j\rangle$ the
-  power should be $\Delta t^{\rho(t_1)+\rho(t_2)-2}$. In the last chain of
+- Section 2, paragraph after Remark 2.6 (journal p. 2854) / Remark 4 (arXiv p. 5):
+  the definition should read $\Delta E(\gamma) := \|u_\gamma^{n+1}\|^2 - \|u^n\|^2$
+  (not $-\|u^{n+1}\|^2$).
+- Proof of Theorem 2.7, part 2 (journal p. 2855) / Theorem 3 (arXiv p. 6): since
+  $\gamma_n = 1 + O(\Delta t^{p-1})$, $\gamma_n^{k-1} = 1 + O(\Delta t^{p-1})$, not
+  $1 + O(\Delta t^{(k-1)(p-1)})$. The resulting error contribution is
+  $O(\Delta t^{p+k-1})$, which is still $O(\Delta t^{p+1})$ for $k\ge 2$, so the
+  theorem holds.
+- Corollary 2.10 (journal p. 2856) / Corollary 5 (arXiv p. 7): $u(\gamma_1 \Delta t)$
+  should be $u(t_0 + \gamma_0 \Delta t)$.
+- Proof of Lemma 2.8 (journal p. 2857): in the expansion of $\langle f_i, f_j\rangle$
+  the power should be $\Delta t^{\rho(t_1)+\rho(t_2)-2}$. In the last chain of
   equalities, the third line should read
   $\frac{2}{\gamma(t_1)\gamma(t_2)} - \frac{2}{\gamma(t_{12})} - \frac{2}{\gamma(t_{21})}$.
-  (Both occur in the published version only; the arXiv proof is different.)
-- p. 2858, Section 2.2: "where $g(v) = f(v_{m+1}, v_{1:m})$" should refer to the
-  first $m$ components of $g$.
-- p. 2859, Section 3.1: the statement that $S(A,\gamma b)\to\mathbb{C}$ as
-  $\gamma \to 0$ is false. Since
+  Journal version only; the proof in the arXiv version is different.
+- Section 2.2 (journal p. 2858 / arXiv p. 9): "where $g(v) = f(v_{m+1}, v_{1:m})$"
+  should refer to the first $m$ components of $g$.
+- Section 3.1 (journal p. 2859 / arXiv p. 10): the statement that
+  $S(A,\gamma b)\to\mathbb{C}$ as $\gamma \to 0$ is false. Since
   $|1+\gamma(R(z)-1)|^2 = 1 + 2\gamma\,\mathrm{Re}(R(z)-1) + \gamma^2|R(z)-1|^2$,
   every $z$ with $\mathrm{Re}\,R(z) > 1$ (for instance small positive real $z$) lies
   outside $S(A,\gamma b)$ for all $\gamma>0$.
-- p. 2859, Section 3.1: the terms of $E_\gamma(y)$ alternate in sign:
-  $E_\gamma(y) = 2\gamma(1-\gamma)(1-\cos y) + O(y^{p+1})$, so for instance the
-  $y^4$ term is $-\gamma(1-\gamma)y^4/12$. The conclusion (stability on a segment
-  of the imaginary axis for $0<\gamma<1$) still follows from the $y^2$ term.
-- p. 2862, Section 4.1: $I(A,b)$ is the half-length of the imaginary-axis
-  stability interval (the imaginary stability boundary), and the energy of mode
-  $\xi$ is multiplied by $|R(i\xi\Delta t)|^2$ at each step, not
+- Section 3.1 (journal p. 2859 / arXiv p. 11): the terms of $E_\gamma(y)$ alternate in
+  sign: $E_\gamma(y) = 2\gamma(1-\gamma)(1-\cos y) + O(y^{p+1})$, so for instance the
+  $y^4$ term is $-\gamma(1-\gamma)y^4/12$. The conclusion (stability on a segment of
+  the imaginary axis for $0<\gamma<1$) still follows from the $y^2$ term.
+- Section 4.1 (journal p. 2862 / arXiv pp. 13–14): $I(A,b)$ is the half-length of the
+  imaginary-axis stability interval (the imaginary stability boundary), and the
+  energy of mode $\xi$ is multiplied by $|R(i\xi\Delta t)|^2$ at each step, not
   $|R(i\xi\Delta t)|$.
-- Section 4.4 (Burgers' equation) and Figs. 8–11: the description of the
-  experiment does not match the figures. For the initial data $\exp(-30x^2)$ the
-  shock forms at $t \approx 0.21$, so $t=0.03$ is not "just before shock
-  formation", and Fig. 9 shows step sizes larger than $0.03$. Some parameter of
-  the experiment as stated (initial data, final time, or step-size units)
-  differs from what was used to produce the figures.
+- Section 4.4 and Figs. 8–11 (journal pp. 2866–2868 / arXiv pp. 16–21): the
+  description of the Burgers' equation experiment does not match the figures. For
+  the initial data $\exp(-30x^2)$ the shock forms at $t \approx 0.21$, so $t=0.03$ is
+  not "just before shock formation", and Fig. 9 shows step sizes larger than $0.03$.
+  Some parameter of the experiment as stated (initial data, final time, or step-size
+  units) differs from what was used to produce the figures.
