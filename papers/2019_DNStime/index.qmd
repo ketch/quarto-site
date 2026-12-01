@@ -6,3 +6,81 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2019_DNStime in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Int. J. Numer. Methods Fluids 92(2):79–93) and
+for [arXiv v2](https://arxiv.org/abs/1810.10197v2). Section, equation, and figure numbers
+are the same in both. References are numbered in order of citation in the journal version
+and alphabetically in arXiv. Each error is in both versions unless noted.
+
+1. Section 2.1, p. 80 (arXiv p. 2), Eq. (2): the factor $i$ in the pressure term should
+   not be there; the equation should read
+   $\partial_t \hat{u}_k = \widehat{(u\times\omega)}_k - \frac{1}{Re}|k|^2\hat{u}_k - k\frac{k\cdot\widehat{(u\times\omega)}_k}{|k|^2}$.
+   With the factor $i$, the right-hand side is not divergence-free. The computations are
+   unaffected.
+
+1. Section 2.2.1, p. 81: "Haiere et al" should read "Hairer et al". Journal version only.
+
+1. Section 2.2.1, p. 81 (arXiv p. 3): "at time step $t \in \mathbb{N}$" should read "at time
+   step $n \in \mathbb{N}$".
+
+1. Section 2.2.1, p. 81 (arXiv p. 3), definition of $\pi_j$ and formula for
+   $err_j^{(n)}$: the components are complex, so $\pi_j$ should map $\mathbb{C}^3$ to
+   $\mathbb{C}$, and the formula should use the modulus:
+   $err_j^{(n)} = \sqrt{\frac{1}{N^2(N/2+1)}\sum_k\left|\frac{\pi_j \hat{u}^{(n)}_k - \pi_j \hat{v}^{(n)}_k}{\pi_j \widehat{sc}^{(n)}_k}\right|^2}$.
+
+1. Section 3.1, p. 82: "de Wuart et al" should read "Carton de Wiart et al". Journal
+   version only.
+
+1. Section 3.1, p. 82 (arXiv p. 4): in "The Reynolds number for this flow is defined as
+   $Re = 1/\nu$, where $\nu$ is the dynamic viscosity", "dynamic viscosity" should read
+   "kinematic viscosity".
+
+1. Section 3.1, p. 82: "To measure accuracy, we look at the maximum (over all time steps)
+   absolute difference (between a computed solution and the reference solutions reported
+   in literature) in the rate of dissipation of kinetic energy." The reference solution is
+   the one computed with RK4 and a small time step, as stated in Section 3 and Sections
+   3.1.1–3.1.3, not data from the literature. Journal version only.
+
+1. Section 3.1, p. 82 (arXiv p. 4), formula for $E_{kin}$: this should read
+   $E_{kin} = \frac{1}{2N^6}\|\hat{u}\|_2^2$.
+
+1. Section 3.1, p. 82 (arXiv p. 4), formula for $\epsilon$: in the last expression,
+   $\hat{u}_k$ should be conjugated, so that it reads
+   $\frac{-1}{N^6}\sum_k\sum_{j=1,2,3}\mathrm{Re}\{\pi_j(\overline{\hat{u}_k}\,f(\hat{u}_k))\}$.
+
+1. Section 3.2, p. 84 (arXiv p. 7), Eq. (4a): the pressure term should read
+   $-k\frac{k\cdot\left(\widehat{(u\times\omega)}_k - Ri\,\hat{\rho}_k e_z\right)}{|k|^2}$:
+   the factor $i$ should not be there (as in Eq. (2)), and the dot product with $k$
+   applies to the buoyancy term too, so the numerator is
+   $k\cdot\widehat{(u\times\omega)}_k - Ri\,\hat{\rho}_k k_z$.
+
+1. Section 3.2.2, p. 87, caption of Figure 8: "$\nu^{-1} = 800$" should read
+   "$\nu^{-1} = 1000$". Journal version only.
+
+1. Section 3.3.1, arXiv p. 12: "determinstic" should read "deterministic". arXiv v2 only.
+
+1. Section 3.3.2, p. 88: "the work of Bogdan et al" should read "the work of Rosa et al".
+   Journal version only.
+
+1. References, p. 91, Ref. 1 (arXiv: Ref. [16], p. 18): Kutta's paper appeared in
+   Zeitschrift für Mathematik und Physik, not Zeitschrift für Angewandte Mathematik und
+   Physik.
+
+1. References, p. 91, Ref. 4 (arXiv: Ref. [19], p. 18): the authors should read "Verma MK,
+   Chatterjee A, Yadav R, Reddy S".
+
+1. References, p. 91, Ref. 10: "Seattle, WA" should read "Chicago, IL". Journal version
+   only.
+
+1. References, p. 91, Ref. 16 (arXiv: Ref. [6], p. 17): the first author's surname is
+   "Carton de Wiart".
+
+1. References, p. 91, Ref. 19 (arXiv: Ref. [3], p. 17): "Frish U" should read "Frisch U".
+
+1. References, p. 92, Ref. 28 (arXiv: Ref. [2], p. 17): the authors should read "Rosa B,
+   Parishani H, Ayala O, Wang L-P".
+
+1. Appendix A.3, arXiv p. 19, heading: "Bogack–Shampine" should read "Bogacki–Shampine".
+   arXiv v2 only.
