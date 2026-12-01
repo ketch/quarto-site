@@ -6,3 +6,52 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2013_effective_order_ssp in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Numer. Anal. 51(4):2149–2165) and
+for [arXiv v2](https://arxiv.org/abs/1207.2902v2). Section, equation, and theorem numbers
+are the same in both. Table and figure numbers differ: journal Tables 1–8 are arXiv
+Tables 3.1–3.3, 5.1–5.4, and 6.1, and journal Figures 1–3 are arXiv Figures 6.1–6.3. Each
+error is in both versions unless noted.
+
+1. Section 3.1, p. 2153 (arXiv p. 4), Table 1 (arXiv: Table 3.1), row $i=0$: the value
+   for the empty tree should read $\gamma(t_0) = 1$, since $E(t) = 1/\gamma(t)$ and
+   $E(\emptyset) = 1$.
+
+1. Section 4, p. 2156 (arXiv p. 7), proof of Theorem 4.2: the inequality given by Jensen's
+   inequality should read $(b^T v)^2 \le b^T v^2$. The theorem still holds, since the
+   proof uses only the case of equality.
+
+1. Section 5.1.1, p. 2157 (arXiv p. 9), caption of Table 4 (arXiv: Table 5.1): "The
+   optimal fourth-order linear SSP coefficients are $\mathcal{C}^{\rm lin}_{4,4} = 0.25$,
+   $\mathcal{C}^{\rm lin}_{5,4} = 0.40$, and $\mathcal{C}^{\rm lin}_{6,4} = 0.44$." These
+   are effective values; it should read $\mathcal{C}^{\rm lin}_{4,4}/4 = 0.25$,
+   $\mathcal{C}^{\rm lin}_{5,4}/5 = 0.40$, and $\mathcal{C}^{\rm lin}_{6,4}/6 = 0.44$
+   (that is, $\mathcal{C}^{\rm lin}_{4,4} = 1$, $\mathcal{C}^{\rm lin}_{5,4} = 2$, and
+   $\mathcal{C}^{\rm lin}_{6,4} \approx 2.65$).
+
+1. Section 5.1.2, p. 2158 (arXiv p. 9), Theorem 5.2, formula for $Y_4$: the doubled "+ +"
+   before $\gamma\Delta t F(Y_3)$ should be a single "+".
+
+1. Section 5.1.3, p. 2158 (arXiv p. 10), sentence introducing the modified Shu–Osher form:
+   "vector $v \in \mathbb{R}^s$" should read "vector $v \in \mathbb{R}^{s+1}$", since the
+   form has stages $1 \le i \le s+1$ (the nonzero entries include $v_{n^2+2} = v_{s+1}$).
+
+1. Section 5.2.1, p. 2161, caption of Table 6: "Runge–Kutte" should read "Runge–Kutta".
+   Journal version only.
+
+1. Section 6.2, p. 2163 (arXiv p. 14), sentence: "We also note the necessity of our
+   modified starting and stopping methods in the $RM^{n-2}T$ approach: in this example, if
+   we use the original approach of $S$ and $S^{-1}$, the solution exhibits oscillations
+   immediately following the application of the starting perturbation method $S$."
+   "$RM^{n-2}T$" should read "$TM^{n-2}R$".
+
+1. Section 6.2, arXiv p. 14, sentences: "If this stability limit is violated, then
+   oscillations may appear, as shown in Figure 6.1b." and "Figure 6.2b shows part of the
+   solution exhibiting oscillations when $\sigma$ is larger than the SSP coefficient."
+   "Figure 6.1b" should read "Figure 6.2b", and "Figure 6.2b" should read "Figure 6.3b".
+   arXiv v2 only.
+
+1. References, arXiv p. 17, entries [25] and [26]: the author "S, G." should read
+   "Gottlieb, S." in both entries. arXiv v2 only.
