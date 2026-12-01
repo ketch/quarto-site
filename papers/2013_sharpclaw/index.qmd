@@ -6,3 +6,86 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2013_sharpclaw in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Sci. Comput. 35(1):A351–A377) and
+for [arXiv v2](https://arxiv.org/abs/1111.3499v2). Section and equation numbers are the
+same in both. Tables 1–4 of the journal version are Tables 3.1–3.4 in arXiv; Figures 1–2
+are arXiv Figures 2.1–2.2, and Figures 3–14 are arXiv Figures 3.1–3.12. Each error is in
+both versions unless noted.
+
+1. Section 1, p. A351 (arXiv p. 1), text after (1.1): the flux should be
+   $f:\mathbb{R}^m \to \mathbb{R}^m$, not $f:\mathbb{R}^m \times \mathbb{R}^m \to \mathbb{R}^m$.
+
+1. Section 2.2, pp. A355–A356 (arXiv pp. 5–6), Eqs. (2.7)–(2.9), and Section 2.3, p. A357
+   (arXiv p. 7), Eq. (2.14): as the text says, (2.1) is integrated over
+   $[x_{i-1/2},x_{i+1/2}]\times[0,\Delta t]$, so the right side of (2.7) should read
+   $-\frac{1}{\Delta x}\int_{t_0}^{t_0+\Delta t}\int_{x_{i-1/2}}^{x_{i+1/2}} A\,\tilde q_x(x,t)\,dx\,dt$,
+   and the integrals on the left of (2.8), (2.9a) and (2.14a) should likewise include the
+   time integral. With the fixed-time integral as printed, the factors $\Delta t$ in (2.9)
+   and (2.14) are wrong. In (2.14b) the factor $\Delta t$ should multiply all three terms:
+   $\Delta t\left(\mathcal{A}^+\Delta q_{i-1/2}+\mathcal{A}^-\Delta q_{i+1/2} + A(q^L_{i+1/2}-q^R_{i-1/2})\right)$.
+   The fully discrete schemes and the semidiscrete schemes (2.11) and (2.15) are correct.
+
+1. Section 2.3, p. A357 (arXiv p. 7), display defining the total fluctuation: this should
+   read
+   $\mathcal{A}\Delta q_i = \sum_{p=1}^m s^p(q^R_{i-1/2},q^L_{i+1/2})\,\mathcal{W}^p(q^R_{i-1/2},q^L_{i+1/2})$,
+   without the superscript $\pm$ on $s^p$, since it is the sum of the left- and right-going
+   fluctuations.
+
+1. Section 2.7.1, p. A360 (arXiv p. 10), Eq. (2.30b): the last factor should be
+   $\Delta Q_{i+1/2}$, not $\Delta Q_{i-1/2}$, so that the formula reads
+   $q^L_{i+1/2} = Q_i + \phi(\theta_{i+1/2,1-k},\dots,\theta_{i+1/2,k-2})\,\Delta Q_{i+1/2}$.
+
+1. Section 2.7.2, p. A361 (arXiv p. 10), Eq. (2.32a): the arguments of $\phi$ should be
+   $\theta^p_{i-1/2,1-k},\dots,\theta^p_{i-1/2,k-2}$, not $\theta^p_{i+1/2,\cdot}$.
+
+1. Section 2.8, p. A362 (arXiv p. 11): "In all numerical examples of the next section, a
+   CFL number of 2.45 is used." This contradicts Section 3.3.2, p. A373 (arXiv p. 21),
+   where the convergence study is run "at a fixed CFL of 0.3".
+
+1. Section 2.9, p. A363 (arXiv p. 12), Eqs. (2.36c) and (2.36d): the $y$ interfaces should
+   be indexed by $j$: $\tilde q_i^R(y_{j-1/2}) \approx q(x_i,y_{j-1/2})$ and
+   $\tilde q_i^L(y_{j+1/2}) \approx q(x_i,y_{j+1/2})$.
+
+1. Section 3.1, p. A363 (arXiv p. 12): "In this section, the high-order wave propagation
+   algorithm is applied to the 1D equations of linear acoustics in piecewise homogeneous
+   materials:" Equations (3.1) are the 2D acoustics equations; "1D" should be deleted.
+
+1. Section 3.1.1, p. A364 (arXiv p. 13): "The initial condition is a compact, six-times
+   differentiable purely right-moving pulse:" The pulse has a zero of order exactly 6 at
+   $|x-x_0|=a$, so its sixth derivative jumps there; it is five times continuously
+   differentiable, not six times differentiable. This does not affect the convergence
+   tests.
+
+1. Section 3.1.1, p. A365 (arXiv p. 14), Table 3 (arXiv: Table 3.3), column "SharpClaw
+   f-wave", row mx = 800: the error 2.51e-05 does not match the printed orders 4.36 and
+   5.12, which both correspond to an error of about 2.26e-05; with 2.51e-05 the orders
+   would be 4.21 and 5.27. The observed rate of about five is unaffected.
+
+1. Section 3.1.2, p. A366 (arXiv p. 15): "Figure 3 shows a snapshot of the root mean square
+   (RMS) pressure distribution in space for a plane wave with k = 15 incident from the
+   left." Figure 3 (arXiv: Figure 3.1) shows the pressure, not the RMS pressure, as its
+   caption says.
+
+1. Section 3.2, p. A367 (arXiv p. 16): "This is a conservation law of the form (1.1), with"
+   should refer to (1.2) (with $\kappa = 1$, $\psi = 0$), since the flux $f(q,x)$ depends
+   on $x$.
+
+1. Section 3.3, p. A369 (arXiv pp. 17–18), Eqs. (3.8b), (3.8c) and (3.10b): the momentum
+   fluxes should be $hu^2 + \frac12 gh^2$, $hv^2 + \frac12 gh^2$ and
+   $hU^2 + \frac12 gh^2$; the factor $\frac12$ belongs only to the $gh^2$ terms.
+
+1. References, p. A376 (arXiv p. 23), [6]: "T. C. Rebollo" should read "T. Chacón
+   Rebollo".
+
+1. References, p. A376 (arXiv p. 23), [16]: the title should read "Shock dynamics in
+   layered periodic media".
+
+1. References, arXiv p. 23, [8]: "stablity" should read "stability". arXiv v2 only.
+
+1. References, arXiv p. 23, [15]: "p. 1123" should read "pp. 609–616". arXiv v2 only.
+
+1. References, arXiv p. 24, [33]: "pp. 609–618–618" should read "pp. 609–618". arXiv v2
+   only.
