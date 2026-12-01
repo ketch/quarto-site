@@ -18,9 +18,6 @@ is in both versions unless noted.
   number of stages or derivatives used is equal to the order of accuracy must have as
   stability function the corresponding Taylor polynomial of the exponential." This
   should read "Any *explicit* one-step method ...".
-- Section 2, p. 1434 (arXiv p. 11), Table 1: the entry for $n = 8$ should read 0.6522
-  (the exact value is $0.652176\ldots$). The printed value is still an upper bound, so
-  Corollary 2.3 (arXiv: Corollary 2.4) is unaffected.
 - Section 2, p. 1435, Remark 2.5: in the Lagrange function, $(x+iy)^k/k!$ should be
   $(n(x+iy))^k/k!$. As printed, the method gives the farthest point of $U_n$ instead of
   $S_n$. Journal version only.
