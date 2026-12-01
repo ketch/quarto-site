@@ -6,3 +6,71 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2009_implicit_ssp in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Applied Numerical Mathematics
+59(2):373–392).
+
+1. Section 2.4, p. 379, proof of Proposition 1: "the poles of $\phi$ are the diagonal
+   entries of $\mathbf{A}$" should read "the poles of $\phi$ are the reciprocals
+   $1/a_{ii}$ of the nonzero diagonal entries of $\mathbf{A}$", since
+   $\det(I - z\mathbf{A}) = \prod_i (1 - z a_{ii})$. The poles are still real, so the
+   proposition holds.
+
+1. Section 2.4, p. 380, sentence after Corollary 1: "$\Pi_{n,p}$ is empty for $p > s$"
+   should read "$\Pi_{n,p}$ is empty for $p > n$".
+
+1. Section 3.4.1, p. 384, three-stage fifth-order family: the displayed matrix
+   $\mathbf{A}$ should be transposed. As printed, its row sums are not the Gauss nodes
+   and the method has order 1 only; its transpose has order 5 for every $\gamma$. In the
+   sentence that follows, "$a_{21}$ and $a_{31}$" should then read "$a_{12}$ and
+   $a_{13}$".
+
+1. Section 3.4.1, p. 384, sentence: "Using the W transformation [3] we find the one
+   parameter family of three-stage, fifth-order methods". This family (all of whose
+   abscissae are the Gauss nodes) does not contain every three-stage fifth-order method;
+   for example, the three-stage Radau IIA method is not in it. So the argument does not
+   prove the nonexistence of three-stage fifth-order SSP methods, which is used on
+   p. 385 (Section 3.4.2). That result is still true: by Result 6, $\mathbf{A}$ has a
+   zero row, and for three stages the order conditions then force the abscissae $0$,
+   $(6\mp\sqrt{6})/10$ and have a unique solution, which has
+   $a_{23} = 7/25 - 73\sqrt{6}/600 < 0$.
+
+1. Section 3.4.1, p. 384, Table 3, row $s = 5$: $\hat{R}^{\rm IRK}_{5,5}$ should read
+   3.20 (the method of Table 8 has $R(\mathbf{K}) = 3.1992$).
+
+1. Section 3.4.2, p. 385, Table 4, row $s = 9$, and Table 5, $s = 9$, implicit $p = 6$:
+   the effective SSP coefficient should read 0.64, not 0.63 ($5.7964/9 = 0.644$ for the
+   method of Table 9).
+
+1. Section 3.4.2, p. 385, Table 5, implicit $p = 3$, rows $s = 9, 10, 11$: the entries
+   should read 1.88, 1.89, 1.90, since $(s-1+\sqrt{s^2-1})/s = 1.8827$, $1.8950$,
+   $1.9050$.
+
+1. Section 4.3, p. 389, Table 6, row $s = 5$, $R(\mathbf{K})$ for $p = 5$: 3.21 should
+   read 3.20.
+
+1. Section 4.3, p. 389, initial condition for the Buckley–Leverett example: the
+   computation shown in Fig. 6 uses $u(x,0) = 0$ for $x < 1/2$ and $u(x,0) = 1/2$ for
+   $x > 1/2$ (the curve labeled IC, and TV = 1 in panel (a)), not $u(x,0) = 1$ for
+   $x \le 1/2$ and $0$ otherwise as stated.
+
+1. Section 4.3, p. 389, sentence: "We compute the solution for
+   $n = \lceil \frac{1}{8}\frac{1}{\Delta t} \rceil$ timesteps." This disagrees with
+   Fig. 6, whose panels show $t = 0.085$ ($\Delta t = 0.005$) and $t = 0.084$
+   ($\Delta t = 0.006$), that is, 17 and 14 steps. The formula gives a final time of at
+   least $1/8$; the figure is consistent with a final time between 0.080 and 0.084, for
+   example $n = \lceil \frac{1}{12}\frac{1}{\Delta t} \rceil$.
+
+1. References, p. 391, [1]: "BIT 17 (1976) 375–378" should read "BIT 16 (1976)
+   237–240".
+
+1. References, p. 391, [6]: "Mathematics of Computation 249 (2005)" should read
+   "Mathematics of Computation 74 (249) (2005)".
+
+1. References, p. 391, [7]: "Applied Numerical Mathematics 58 (2007)" should read
+   "Applied Numerical Mathematics 58 (2008)".
+
+1. References, p. 391, [15]: "Springer Series in Computational Mathematics, vol. 14"
+   should read "vol. 33".
