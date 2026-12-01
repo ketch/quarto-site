@@ -58,13 +58,6 @@ figure numbers are the same in both. Each error is in both versions.
   the stage order 1 scheme, and that the WSO 2 scheme recovers 3rd order convergence
   for $u$ and $u_x$, ..." "The stage order 1 scheme" should read "the WSO 1 scheme";
   all three schemes have stage order 1.
-- Section 5, p. 462 (arXiv p. 8): "The numerical results confirm that the schemes avoid
-  OR for linear problems and for some nonlinear problems in which the mechanism for
-  order reduction is linear (i.e., boundary conditions)." This holds for the order 3
-  schemes. The order 4 scheme with WSO 3 does show order reduction on linear
-  problems: order 3 for the linear ODE (Fig. 2, right) and orders 3.5 and 3 for
-  $u_x$ and $u_{xx}$ in the Schrödinger test (Fig. 3, right), as explained in
-  Section 4 (WSO $p$ is required for ODEs).
 - Section 5, p. 462 (arXiv p. 9): "The key limitation found herein is that the
   eigenvector criterion cannot go beyond WSO 3 for DIRK schemes." This should read
   "for DIRK schemes with invertible $A$", as in Theorem 3.
