@@ -15,11 +15,8 @@ proofs omitted from the journal version. Section and table numbers are the same 
 both; equations, some lemmas, and references are numbered differently. Each error is
 in both versions unless noted.
 
-- Section 1.2, p. 2231: "The step size controller rejects every step and continually
-  reduces the step size; the integration cannot be completed to the desired tolerance
-  in a finite number of steps—even though that tolerance is six orders of magnitude
-  larger than roundoff of 32 bit calculation!" "32 bit" should read "64 bit". Journal
-  version only.
+- Section 1.2, p. 2231, last sentence of the second paragraph: "32 bit" should read
+  "64 bit". Journal version only.
 - Section 2.1, p. 2233 (arXiv p. 8): "We are mostly interested in ERK methods, for
   which $Q_j(z)$ is a polynomial of degree at most $s-j$ and the first component of
   $\tilde{r}$ is zero, since no error is made in setting $Y_1 = U_n$." The degree
