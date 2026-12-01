@@ -6,3 +6,67 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2018_positivity in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 74(1):244–266) and for
+[arXiv v2](https://arxiv.org/abs/1610.00228v2). Section, equation, theorem, footnote, and
+reference numbers are the same in both. Each error is in both versions.
+
+1. Section 1.1, p. 247 (arXiv p. 3), list of limiters: the formulas for the minmod and
+   monotonized central limiters belong to the convention
+   $u_{k+1/2} = u_k + \frac{1}{2}\psi(\theta_k)(u_{k+1}-u_k)$. With the flux used in the
+   paper (and for the Koren limiter), they should be halved: minmod
+   $\psi(\theta) = \max\left(0, \min\left(\frac{1}{2}, \frac{\theta}{2}\right)\right)$ with
+   $\mu = \frac{1}{2}$, and monotonized central
+   $\psi(\theta) = \max\left(0, \min\left(\theta, \frac{1+\theta}{4}, 1\right)\right)$ with
+   $\mu = 1$. As printed, the monotonized central limiter satisfies neither (9) nor (8). The
+   analysis uses only (9) with a general $\mu$ and is unaffected.
+
+1. Section 2.3, p. 250 (arXiv p. 6), proof of Theorem 2: "Take $N = m$" should read
+   "Take $N = m+1$". With $N = m$, the periodic stencil in (14) wraps around
+   ($u_{N-m} = u_N$), so the identity $u^1_N = P_j(\tilde{\xi})$ fails for $j = 0$ and
+   $j = m$. Theorem 2 and Corollary 1 are unaffected.
+
+1. Section 2.3, p. 251 (arXiv p. 7), proof of Theorem 3, last paragraph: "DJ-reducible"
+   should read "DJ-irreducible", and $a_{i,i_1}a_{i_1,i_2}\cdots b_r \ne 0$ should read
+   $a_{i_1,i}a_{i_2,i_1}\cdots a_{i_r,i_{r-1}} \ne 0$, with $i < i_1 < \dots < i_r = m+1$
+   and $a_{m+1,j} = b_j$.
+
+1. Section 2.3, p. 251 (arXiv pp. 6–7), proof of Theorem 3: $i$ is taken to be the first
+   stage with a negative coefficient, but the negative value is then passed along the
+   chain $i_1, \dots, i_r$ by multiplying it by $a_{i_1,i}, a_{i_2,i_1}, \dots$; some of
+   these may be negative, which can make the propagated value positive. The proof works
+   if $i$ is instead taken to be the last stage (counting $u^{n+1}$ as stage $m+1$) with a
+   negative coefficient, since then all coefficients on the chain are positive. Theorem 3
+   holds.
+
+1. Section 3, p. 253 (arXiv p. 8), proof of Proposition 2: "implying $\gamma_\alpha \le 1$
+   here" should read "implying $\gamma_\alpha \ge 1$ here", and "implying
+   $\gamma_\alpha \le 1/\alpha$" should read "implying $\gamma_\alpha \ge 1/\alpha$".
+
+1. Section 4.1, p. 256 (arXiv p. 10), Conjecture 1, and Section 6, p. 263 (arXiv p. 16),
+   sentence: "Nevertheless, the necessary condition for non-negativity obtained by
+   evaluating the polynomials $P_i$ at the hypercube vertices often turns out to be
+   sufficient as well (sufficiency can be proved by examining the critical points and the
+   boundaries)." The vertex condition is always sufficient: the $P_i$ are multilinear
+   (Section 2), so each attains its minimum over a hypercube at a vertex. Hence
+   Conjecture 1 is equivalent to the non-negativity on $B$ of the values of
+   $P_{0,\alpha,\beta}$, $P_{1,\alpha,\beta}$ and $P_{2,\alpha,\beta}$ at the 64 vertices
+   of $[0,1]^6$ (38 distinct rational functions of $(\alpha,\beta)$).
+
+1. Section 5, p. 262 (arXiv p. 15), footnote 3, sentence: "To explain the discrepancy,
+   note that the polynomial $P_3$ in our proof becomes negative along a 9-dimensional
+   hyperface of the hypercube $[0, \varepsilon]^{10}$ for any $\varepsilon > 0$; in [13] it
+   seems that the non-negativity of the corresponding (but slightly different) polynomial
+   was checked only at the vertices of the hypercube $[0, 1]^{10}$." This cannot explain
+   the discrepancy: since $P_3$ is multilinear, checking the vertices is exact, and the
+   point $(0,\varepsilon,0,0,0,\varepsilon,0,\varepsilon,0,\varepsilon)$ used in the proof
+   of Proposition 8 is itself a vertex of $[0,\varepsilon]^{10}$. Proposition 8 is
+   unaffected.
+
+1. Section 6.1, p. 264 (arXiv p. 17), sentence after (37): "any consistent
+   semi-discretization will also not be positivity-preserving" should read "any
+   consistent time discretization will also not be positivity-preserving".
+
+1. References, p. 266 (arXiv p. 19), Ref. [1]: "problémes" should read "problèmes".
