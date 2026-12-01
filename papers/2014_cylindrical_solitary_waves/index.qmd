@@ -6,3 +6,86 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2014_cylindrical_solitary_waves in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 58(3):672–689) and for
+[arXiv v1](https://arxiv.org/abs/1209.5164v1). Section 4 and the figure and table numbers
+are the same in both. Eqs. (1) and (2) are swapped in arXiv. The discretizations and
+Riemann solvers (arXiv Sections 3.1–3.4, Eqs. (7)–(17)) are in Appendices 1 and 2 of the
+journal version (Eqs. (11)–(21)); journal Section 3.1 is arXiv Section 3.5, and journal
+Eqs. (7)–(10) are arXiv Eqs. (18)–(21). Each error is in both versions unless noted.
+
+1. Section 1, p. 674, sentence: "New approximate Riemann solvers for the heterogeneous 2D
+   p-system are discussed in Sect. 3." "Sect. 3" should read "Appendix 2". Journal
+   version only.
+
+1. Section 1, arXiv p. 2, sentence: "Each solution shown results from the same initial
+   condition: a small, cylindrically symmetric Gaussian pulse centered at the origin, shown
+   (close-up) in Figure 1(a) and given by:" The pulse is centered at $(0.25, 0.25)$, as in
+   the formula that follows, not at the origin. arXiv v1 only.
+
+1. Section 2.1, p. 675 (arXiv p. 4), Eq. (3): this should read
+   $\sigma(\epsilon,\mathbf{x}) = \exp(K(\mathbf{x})\epsilon) - 1$. With $+1$ the stress is
+   always greater than 1, so it could not take the initial values (2) (arXiv (1)), which
+   tend to zero away from the pulse.
+
+1. Section 2.1, p. 675 (arXiv p. 4), Eq. (4b): the first components of the fluxes should be
+   $-u$ and $-v$, so that $\mathbf{f}(\mathbf{q},\mathbf{x}) = [-u,\ -\sigma(\epsilon,\mathbf{x}),\ 0]^T$
+   and $\mathbf{g}(\mathbf{q},\mathbf{x}) = [-v,\ 0,\ -\sigma(\epsilon,\mathbf{x})]^T$. As
+   printed, the system is not hyperbolic and does not agree with (1) (arXiv (2)). The
+   Jacobians (12) (arXiv (8)) are correct.
+
+1. Section 3.1.1, p. 677 (arXiv: Section 3.5.1, p. 9), sentence: "Considering the nonlinear
+   constitutive relation (4) and the material properties $\rho_B = K_B = 10$, we perform a
+   self-convergence study in the sinusoidal medium (6) using the Clawpack discretization."
+   "(4)" should read "(3)".
+
+1. Section 3.1.2, p. 677 (arXiv: Section 3.5.2, p. 9), sentence: "Table 1a, b show the
+   convergence rates and relative errors following (7) using Clawpack and SharpClaw
+   respectively." (arXiv: "Tables 1(a) and 1(b)"). This should read "Table 2a, b".
+
+1. Section 4.2, p. 678 (arXiv p. 10), Eq. (8) (arXiv Eq. (19)): since $u$ is only the
+   $x$-component of velocity, the kinetic energy should include $v$:
+   $\eta(u,v,\epsilon)=\int_{\mathbf{x}}\left(\frac{1}{2}\rho(\mathbf{x})(u^2+v^2)+\int_0^\epsilon\sigma(s,\mathbf{x})\,ds\right)d\mathbf{x}$.
+   Without the $v^2$ term, $\eta$ is not conserved even for smooth solutions.
+
+1. Section 4.2, p. 680 (arXiv p. 12), caption of Fig. 4: "Stress at $t = 90$" should read
+   "Stress at $t = 80$". Both panels are labeled $t = 80.0$, and the front is at radius
+   about 89.5, close to that of the homogeneous solution at $t = 80$ in Fig. 5.
+
+1. Section 4.3, p. 681 (arXiv p. 13), sentence: "For comparison, we also simulate just the
+   outer pulse (without the inner pulse) over the same time (dotted line)." This should
+   read "just the inner (outward-going) pulse (without the outer pulse) ... (dashed line)".
+   The dashed curve in Fig. 8b lies on the inner pulse at $t = 0$ and on the outward-going
+   pulse at $t = 9$, as the caption of Fig. 8 and the following text indicate.
+
+1. Appendix 1, p. 685 (arXiv: Section 3.1, p. 6), Clawpack update formula: the left side
+   should be $\mathbf{Q}^{n+1}_{ij}$. In the sentence after the formula,
+   $\tilde{\mathbf{G}}^n_{i,j-\frac12}$ should read $\tilde{\mathbf{G}}^n_{i,j\pm\frac12}$.
+
+1. Appendix 1, p. 685, sentence: "where $\mathcal{A}^\pm\Delta\mathbf{Q}^n_{i\mp\frac12,j}$
+   and $\mathcal{B}^\pm\Delta\mathbf{Q}^n_{i,j\mp\frac12}$ are first-order fluctuations
+   computed by the normal Riemann solvers described in Sect. 5." Here and in the next
+   sentence ("transverse Riemann solvers described in Sect. 5"), "Sect. 5" should read
+   "Appendix 2". Journal version only.
+
+1. Appendix 1, p. 685 (arXiv: Section 3.2, p. 6), SharpClaw semi-discrete scheme: the left
+   side should be $\frac{d\mathbf{Q}_{ij}}{dt}$; the time level $n+1$ does not belong in a
+   semi-discretization.
+
+1. Appendix 2, p. 688 (arXiv: Section 3.4, p. 8), transverse Riemann solvers, Eq. (21)
+   (arXiv Eq. (17)) and the formulas after it: the up- and down-going parts of
+   $\mathcal{A}^\pm\Delta\mathbf{Q}_{i-\frac12,j}$ should not both be taken from the edge
+   $(i, j-\frac12)$. In the Clawpack p-system transverse solver (rpt2_psystem.f90), the
+   down-going part uses $\mathbf{r}^1$ and the speed $-c$ of cell $(\hat\imath, j-1)$, and
+   the up-going part uses $\mathbf{r}^3$ and the speed $+c$ of cell $(\hat\imath, j+1)$,
+   where $\hat\imath = i-1$ for $\mathcal{A}^-$ and $\hat\imath = i$ for $\mathcal{A}^+$.
+   The corrections $\mathcal{A}^\pm\mathcal{B}^\pm\Delta\mathbf{Q}_{i,j-\frac12}$ change in
+   the same way.
+
+1. References, p. 688, Ref. [1]: "Barry, S.F." should read "Smith, B.F.". Journal version
+   only.
+
+1. References, p. 688 (arXiv p. 16), Ref. [6] (arXiv Ref. [4]): "PhD thesis, Citeseer,
+   2009" should read "PhD thesis, University of Washington, 2009".
