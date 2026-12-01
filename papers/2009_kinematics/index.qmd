@@ -6,3 +6,95 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2009_kinematics in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Sandia National Laboratories report
+SAND2009-5154, September 2009).
+
+1. Front matter, p. 8: "intentially" should read "intentionally".
+
+1. Section 1, p. 10: "Collella" (twice) should read "Colella".
+
+1. Section 2, p. 14: "intial" should read "initial".
+
+1. Section 2, p. 15: "algorithmn" should read "algorithm".
+
+1. Section 2.1, p. 17, line before (2.24): "the ordered eigenvalues of $\mathbf{V}$"
+   should read "the ordered eigenvalues of $\tilde{\mathbf{V}}$", since $\Lambda$ is
+   defined by (2.23).
+
+1. Section 2.1, p. 17: "by performing performing a polar decomposition" should read "by
+   performing a polar decomposition".
+
+1. Section 2.1, p. 17: "the stretch part or the decomposition" should read "the stretch
+   part of the decomposition".
+
+1. Section 2.1, p. 21, sentence: "Brannon's algorithm extracts the rotation part of
+   $\tilde{\mathbf{R}}$ via a fixed point iteration, which converges if the maximumal
+   eigenvalue of $\tilde{\mathbf{R}}$ is less than $\sqrt{3}$." The condition should be on
+   singular values, not eigenvalues: the iteration converges if $\tilde{\mathbf{R}}$ is
+   nonsingular and its largest singular value is less than $\sqrt{3}$. The iteration
+   (2.35) maps each singular value $\sigma$ to $\sigma(3-\sigma^2)/2$, and the eigenvalues
+   of a nonsymmetric matrix do not control it. The rescaling (2.34) ensures the correct
+   condition, so the algorithm is unaffected. Also, "maximumal" should read "maximal".
+
+1. Section 3, p. 22: "quaterions" (three times, the first one hyphenated) should read
+   "quaternions".
+
+1. Section 3.1, p. 25, caption of Figure 4: "a discontinuous velocity field (ABC Vortical
+   Flow)" should read "a velocity field with discontinuous vorticity (ABC Vortical Flow)".
+   The velocity (5.72)–(5.75) is continuous; only its gradient jumps.
+
+1. Section 4.1, p. 26: "from the the classical numerics" should read "from the classical
+   numerics".
+
+1. Section 5, p. 33: "is including in Appendix A" should read "is included in Appendix
+   A".
+
+1. Section 5, p. 33: "acronymns" should read "acronyms".
+
+1. Section 5.2, p. 35: "acheived" should read "achieved".
+
+1. Section 5.4, p. 40, sentence after (5.70): "where $\alpha$ is the divergence which
+   will be recalled represents the logarithm derivative of density." By conservation of
+   mass the divergence is minus the material derivative of $\ln\rho$:
+   $\alpha = -D(\ln\rho)/Dt$. Eq. (5.71) is consistent with this.
+
+1. Section 5.4, p. 40: "convegence" should read "convergence".
+
+1. Section 5.5, p. 42, sentence: "Consider a simple incompressible flow in which
+   tangential velocity discontinuities are allowed." The tangential velocity
+   (5.72)–(5.75) is continuous at $r = a$, $b$ and $c$; only its gradient (the
+   vorticity) is discontinuous, as the preceding sentence says. "tangential velocity
+   discontinuities" should read "discontinuities in the gradient of the tangential
+   velocity".
+
+1. Section 5.5, p. 44, sentence: "It appears that in this ALE case that none of the
+   algorithms are converging." This holds only for the rotation errors (Table 21, observed
+   orders 0.06–0.10 on the finest mesh). The stretch eigenvalue errors in Table 20
+   converge for every method, with observed orders 0.70–0.94 on the finest mesh.
+
+1. Section 6.1, p. 46: "advantantage" should read "advantage".
+
+1. Section 6.2, p. 48, sentence: "It will be seen that convergence rates for this problem
+   appear to be approaching first-order for the Lagrangian cases." This holds for the
+   stretch eigenvalues (Table 30), but the Lagrangian rotation errors (Table 32) converge
+   at about order 0.5, like the ALE rotation errors (Table 33).
+
+1. Section 7, p. 51: "computating" should read "computing".
+
+1. References, p. 53, ref. [4]: "marices" should read "matrices".
+
+1. References, p. 53, ref. [8]: "Computer Methods in Applied Mechanical Engineering"
+   should read "Computer Methods in Applied Mechanics and Engineering".
+
+1. References, p. 54, ref. [14]: the journal is International Journal for Numerical
+   Methods in Engineering, not Computer Methods in Applied Mechanical Engineering, and
+   "constitutuve" should read "constitutive".
+
+1. References, p. 56, ref. [34]: "Brakely J. Plohr" should read "Bradley J. Plohr", and
+   "Dahi Yu" should read "Dahai Yu".
+
+1. References, p. 56, ref. [37]: "Impact Computer. Sci. Engrg." should read "Impact
+   Comput. Sci. Engrg." (IMPACT of Computing in Science and Engineering).
