@@ -20,13 +20,19 @@ error is in both versions unless noted.
   Eq. (7) (arXiv p. 3): the term $-2\Delta t \sum_j b_j \langle u^n - y_j, f_j\rangle$
   should have a plus sign. Equation (1.7)/(7) itself is correct.
 - Lemma 2.1 (journal p. 2853) / Lemma 1 (arXiv p. 4), and Lemma 2.8 (journal
-  p. 2855) / Lemma 4 (arXiv p. 7): the proofs need $\|\sum_j b_j f_j\|^2$ to be
-  bounded away from zero, which fails for non-autonomous problems with
-  $f(t_n,u^n) = 0$. For example, for
-  $u'(t) = t\begin{pmatrix}0&-1\\1&0\end{pmatrix}u$ with $t_n = 0$,
-  $u^n = (1,0)^T$, the relaxation version of SSPRK(2,2) gives $\gamma_n = 0$ and
-  that of SSPRK(3,3) gives $\gamma_n = 2/3$, for every $\Delta t$. The lemmas hold
-  if one assumes $f(t_n,u^n) \ne 0$.
+  p. 2855) / Lemma 4 (arXiv p. 7): the proofs assume that
+  $\|\sum_j b_j f_j\|^2$ is bounded away from zero, which fails for non-autonomous
+  problems when $f(t_n,u^n) = 0$. In that case, if $\partial f/\partial t \ne 0$ at
+  $(t_n,u^n)$, then $f_i = c_i \Delta t\, \partial f/\partial t + O(\Delta t^2)$ and
+  $\gamma_n \to 8\, b^T C A c$ as $\Delta t \to 0$, where $C = \mathrm{diag}(c)$.
+  Lemma 2.1 therefore holds when $f(t_n,u^n) \ne 0$, and in this degenerate case
+  only if $b^T C A c > 0$. Lemma 2.8 requires $\gamma_n \to 1$, i.e.
+  $b^T C A c = 1/8$ (one of the fourth-order conditions), so it needs the
+  assumption $f(t_n,u^n) \ne 0$ for methods that do not satisfy that condition.
+  For example, for $u'(t) = t\begin{pmatrix}0&-1\\1&0\end{pmatrix}u$ with $t_n = 0$
+  and $u^n = (1,0)^T$, the relaxation version of SSPRK(2,2) gives $\gamma_n = 0$
+  (contradicting both lemmas) and that of SSPRK(3,3) gives $\gamma_n = 2/3$
+  (contradicting Lemma 2.8), for every $\Delta t$.
 - Section 2, paragraph after Remark 2.6 (journal p. 2854) / Remark 4 (arXiv p. 5):
   the definition should read $\Delta E(\gamma) := \|u_\gamma^{n+1}\|^2 - \|u^n\|^2$
   (not $-\|u^{n+1}\|^2$).
