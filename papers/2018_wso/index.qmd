@@ -34,10 +34,9 @@ figure numbers are the same in both. Each error is in both versions.
   $c_2 = a_{21} + a_{22} = 0$; for example, $a_{21} = -1$, $a_{22} = 1$ satisfies
   them. Applying the same argument to each later row shows that every $c_i = 0$,
   which contradicts the quadrature condition $b^T c = 1/2$. The theorem still holds.
-- Section 2, p. 456 (arXiv p. 4), Theorem 3: the statement needs the hypothesis that
-  the scheme is consistent ($b^T e = 1$). Without it, there are counterexamples, for
-  example $A = \begin{pmatrix} 1 & 0 \\ -1 & 2\end{pmatrix}$, $b = (1,-1)^T$, for
-  which the WSO eigenvector criterion holds for every $j$.
+- Section 2, p. 456 (arXiv p. 4), Theorem 3: "DIRK schemes with invertible $A$ have
+  $\tilde{q}_e \le 3$." This should read "Consistent DIRK schemes ($b^T e = 1$) with
+  invertible $A$ have $\tilde{q}_e \le 3$."
 - Section 2, pp. 456–458 (arXiv p. 4), proof of Theorem 3: the proof says "We can
   therefore study $A$ row by row" but treats only the first two rows, and it rules out
   equal-time schemes ($c = \nu e$) by the third-order condition, which the theorem
