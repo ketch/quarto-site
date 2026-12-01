@@ -172,7 +172,7 @@ include-after-body:
 <a href="/papers/2025_sw2d_homogenization/"><img src="/assets/paper_images/2025_sw2d_homogenization.png" alt="A dispersive effective equation for transverse propagation of planar shallow water waves over periodic bathymetry" /></a>
 <a href="/papers/2025_sw2d_homogenization/"><span class="pub-title">A dispersive effective equation for transverse propagation of planar shallow water waves over periodic bathymetry</span></a><br>
 <span class="pub-authors">David I Ketcheson  and Giovanni Russo</span>,
-<span class="pub-journal">Journal of Nonlinear Waves</span>, 1 (2025)<br>
+<span class="pub-journal">Journal of Nonlinear Waves</span>, 1:e1 (2025)<br>
 <span class="pub-links"><a href="/papers/2025_sw2d_homogenization/">More information</a> | <a href="https://doi.org/10.1017/jnw.2025.1">Published version</a> | <a href="https://arxiv.org/abs/2409.00076">arXiv version</a> | <a href="https://github.com/ketch/Shallow_water_2D_homogenization_RR">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
@@ -367,7 +367,7 @@ include-after-body:
 <a href="/papers/2021_solitary/"><img src="/assets/paper_images/2021_solitary.png" alt="Solitary water waves created by variations in bathymetry" /></a>
 <a href="/papers/2021_solitary/"><span class="pub-title">Solitary water waves created by variations in bathymetry</span></a><br>
 <span class="pub-authors">Manuel Quezada de Luna  and David I Ketcheson</span>,
-<span class="pub-journal">Journal of Fluid Mechanics</span>, 917 (2021)<br>
+<span class="pub-journal">Journal of Fluid Mechanics</span>, 917:A45 (2021)<br>
 <span class="pub-links"><a href="/papers/2021_solitary/">More information</a> | <a href="https://doi.org/10.1017/jfm.2021.267">Published version</a> | <a href="https://arxiv.org/abs/1907.07094">arXiv version</a> | <a href="https://github.com/manuel-quezada/water_wave_diffractons_RR">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
@@ -375,7 +375,7 @@ include-after-body:
 <div class="pub filterable epidemiology">
 <a href="/papers/2020_assessing/"><span class="pub-title">Assessing the age- and gender-dependence of the severity and case fatality rates of COVID-19 disease in Spain</span></a><br>
 <span class="pub-authors">Paula Moraga, David I Ketcheson, Hernando C Ombao,  and Carlos M Duarte</span>,
-<span class="pub-journal">Wellcome Open Research</span>, 5 (2020)<br>
+<span class="pub-journal">Wellcome Open Research</span>, 5:117 (2020)<br>
 <span class="pub-links"><a href="/papers/2020_assessing/">More information</a> | <a href="https://doi.org/10.12688/wellcomeopenres.15996.1">Published version</a></span><div style="clear:both"></div>
 
 </div>
@@ -543,7 +543,7 @@ include-after-body:
 <a href="/papers/2016_clawpack/"><img src="/assets/paper_images/2016_clawpack.png" alt="Clawpack: building an open source ecosystem for solving hyperbolic PDEs" /></a>
 <a href="/papers/2016_clawpack/"><span class="pub-title">Clawpack: building an open source ecosystem for solving hyperbolic PDEs</span></a><br>
 <span class="pub-authors">Kyle T Mandli, Aron J Ahmadia, Marsha Berger, Donna Calhoun, David L George, Yiannis Hadjimichael, David I Ketcheson, Grady I Lemoine,  and Randall J LeVeque</span>,
-<span class="pub-journal">PeerJ Computer Science</span>, 2 (2016)<br>
+<span class="pub-journal">PeerJ Computer Science</span>, 2:e68 (2016)<br>
 <span class="pub-links"><a href="/papers/2016_clawpack/">More information</a> | <a href="https://doi.org/10.7717/peerj-cs.68">Published version</a></span><div style="clear:both"></div>
 
 </div>
@@ -773,7 +773,7 @@ include-after-body:
 <div class="pub filterable inverse-problem optimization radiation-transport">
 <a href="/papers/2007_Favorite_marq/"><span class="pub-title">Using the Levenberg-Marquardt method for the solution of inverse transport problems</span></a><br>
 <span class="pub-authors">Jeffrey A. Favorite  and David I. Ketcheson</span>,
-<span class="pub-journal">Transactions of the American Nuclear Society</span>, 95 (2006)<br>
+<span class="pub-journal">Transactions of the American Nuclear Society</span>, 95:527--531 (2006)<br>
 <span class="pub-links"><a href="/papers/2007_Favorite_marq/">More information</a> | <a href="/assets/papers/2007_Favorite_marq.pdf">Free PDF</a></span><div style="clear:both"></div>
 
 </div>

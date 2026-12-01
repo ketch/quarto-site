@@ -3,7 +3,7 @@
 ```{=html}
 <div class="paper-info">
 <img class="paper-image" src="/assets/paper_images/2025_sw2d_homogenization.png" alt="A dispersive effective equation for transverse propagation of planar shallow water waves over periodic bathymetry" />
-<p class="paper-venue"><span class="pub-journal">Journal of Nonlinear Waves</span>, 1 (2025)</p>
+<p class="paper-venue"><span class="pub-journal">Journal of Nonlinear Waves</span>, 1:e1 (2025)</p>
 <p class="pub-links"><a href="https://doi.org/10.1017/jnw.2025.1">Published version</a> | <a href="https://arxiv.org/abs/2409.00076">arXiv version</a></p>
 <div style="clear:both"></div>
 </div>

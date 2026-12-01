@@ -2,7 +2,7 @@
 
 ```{=html}
 <div class="paper-info">
-<p class="paper-venue"><span class="pub-journal">Transactions of the American Nuclear Society</span>, 95 (2006)</p>
+<p class="paper-venue"><span class="pub-journal">Transactions of the American Nuclear Society</span>, 95:527--531 (2006)</p>
 <p class="pub-links"><a href="/assets/papers/2007_Favorite_marq.pdf">Free PDF</a></p>
 <div style="clear:both"></div>
 </div>
