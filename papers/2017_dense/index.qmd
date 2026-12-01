@@ -17,10 +17,6 @@ are the same in both. Each error is in both versions.
   $u(t_0+\theta) \approx u_0 + \sum_j \bar{b}_j(\theta) f(t_0 + c_j)$. The results of
   Section 3 are unaffected, since their proofs use (10a)–(10c).
 - Section 3.2, p. 951 (arXiv p. 10), section heading: "Ouput" should read "Output".
-- Section 4, p. 952 (arXiv p. 11), first sentence: "In this section we develop dense
-  output formulae for the optimal SSP Runge–Kutta methods of orders 1 and 2." This
-  should read "In this section we develop dense output formulae of orders 1 and 2 for
-  optimal SSP Runge–Kutta methods."
 - Section 4.2, p. 953 (arXiv pp. 12–13), proof of Theorem 5: the proof checks (12) only
   with $r = C(A,b)$, and in the case $\gamma \in [0, 1/2]$ this works only if (25) holds
   or $C(A,b) \le 2$, so the proof of Statement 1 is incomplete. Statement 1 is still
