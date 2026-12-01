@@ -34,8 +34,7 @@ error is in both versions unless noted.
   (contradicting both lemmas) and that of SSPRK(3,3) gives $\gamma_n = 2/3$
   (contradicting Lemma 2.8), for every $\Delta t$.
 - Section 2, paragraph after Remark 2.6 (journal p. 2854) / Remark 4 (arXiv p. 5):
-  the definition should read $\Delta E(\gamma) := \|u_\gamma^{n+1}\|^2 - \|u^n\|^2$
-  (not $-\|u^{n+1}\|^2$).
+  in the definition of $\Delta E(\gamma)$, $\|u^{n+1}\|^2$ should be $\|u^n\|^2$.
 - Proof of Theorem 2.7, part 2 (journal p. 2855) / Theorem 3 (arXiv p. 6): since
   $\gamma_n = 1 + O(\Delta t^{p-1})$, $\gamma_n^{k-1} = 1 + O(\Delta t^{p-1})$, not
   $1 + O(\Delta t^{(k-1)(p-1)})$. The resulting error contribution is
