@@ -6,3 +6,85 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2010_LSRK in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Journal of Computational Physics
+229(5):1763–1773).
+
+1. Section 2.1, p. 1765, relations between the Williamson and Butcher coefficients: these
+   use the indexing $i=1,\dots,m$ with $A_1=0$, while Algorithm 1 and Eq. (10) use
+   $i=2,\dots,m+1$ with $A_2=0$. In the indexing of Algorithm 1 they read
+   $B_i = a_{i,i-1}$ ($i\le m$), $B_{m+1} = b_m$, and
+   $A_i = (b_{i-2}-a_{i-1,i-2})/b_{i-1}$ ($b_{i-1}\ne 0$).
+
+1. Section 2.1, p. 1765, same display, case $b_i=0$: this should read
+   $A_i = (a_{i+1,i-1}-a_{i,i-1})/a_{i+1,i}$. The printed $c_i$ equals $a_{i,i-1}$ only
+   for $i=2$.
+
+1. Section 3, p. 1766, and Section 6, p. 1771: "(5c)" should read "(5)" in "By writing
+   (5c) as a homogeneous linear system" and in "in Shu–Osher form (5c)", and "(6c)"
+   should read "(6)" in "using the transformation (6c) to introduce zeros" and in
+   "transformations of the form (6c)".
+
+1. Section 3.2, p. 1766, line after Eq. (11): this should read
+   $\beta_{i,i-2} = b_{i-2} - a_{i-1,i-2}$.
+
+1. Sections 4, 4.2 and 4.3, pp. 1767–1769: the three statements that the Butcher
+   coefficients are obtained from (9b) should refer to (9); the matrix $A$ is given by
+   (9a).
+
+1. Section 4, p. 1767: "leaving 3s − 3 free parameters" should read "leaving $3m-3$ free
+   parameters".
+
+1. Section 4, p. 1767, sentence: "Clearly this class includes the 2N and 2R methods as
+   well as new methods." The class of Algorithm 3 includes the 2R methods but not the 2N
+   methods in general; for example, a three-stage 2N method with $A_3$, $A_4$ and all
+   $B_i$ nonzero cannot be written in the form of Algorithm 3. The same applies to the
+   statement in Section 1 (p. 1764) that the general algorithm "includes the 2N and 2R
+   algorithms as special cases". The new methods and their properties are unaffected.
+
+1. Section 4.2, p. 1768, Algorithm 5, line $(\hat{u}^{n+1})$: the sum in the denominator
+   should start at $i=1$, so that the line reads
+   $S_2 := \frac{1}{\sum_{i=1}^{m+1}\delta_i}(S_2 + \delta_{m+1}S_1)$, as in (15). As
+   printed, the embedded solution is not consistent. The values in Table 1 correspond to
+   the corrected formula.
+
+1. Section 4.2, p. 1768: in "The relation between the coefficients in Algorithm 5 and the
+   Shu–Osher coefficients for the principal method is again given by (17)", "(17)" should
+   refer to the (unnumbered) formulas for $\beta_{i+1,i-1}$, $\alpha_{i+1,i-1}$ and
+   $\alpha_{i+1,i}$ in Section 4, p. 1767.
+
+1. Section 4.3, p. 1768, Algorithm 6: the initialization $S_2 := 0$ is missing before the
+   loop, and the last term in the line $(\hat{u}^{n+1})$ should read $\delta_{m+2}S_3$.
+
+1. Section 4.3, p. 1769: in "Note that including terms in Stt2 proportional to S3 is
+   superfluous", "Stt2" should read $S_2$.
+
+1. Section 5, p. 1769, Eq. (17): the left side should read $\partial u_i/\partial t$.
+
+1. Section 5.2, p. 1769, first line of the buffer algorithm: this should read
+   $w[1:2r] := w[2:2r+1]$.
+
+1. Section 6, p. 1770, Table 1, row RK4()6[2S]: $S_R$ should be 1.050, not 1.600. The
+   stability function exceeds 1 in modulus on about $(-9.31,-6.30)$, so the largest
+   interval of the negative real axis in the stability region is about $[-6.30,0]$. The
+   method still has the largest $S_R$ in the table, but the improvement is smaller than
+   shown.
+
+1. Section 6, p. 1770, Table 1, row RK4(3)5[3S*]: $D$ should be 3.887, not 3.624. The
+   largest coefficient in magnitude is $\hat{b}_3 \approx -3.887$.
+
+1. Section 6, p. 1770, Table 1, row RK4(3)5[2R+]C: the entries in columns EE and R,EE
+   should be 3 and 4, not 2 and 3. Section 4.2 states that the 2R pairs of [14] need a
+   third register for the error estimate, and Section 1 states that the new methods use
+   one register fewer than any known method.
+
+1. Section 5.3, p. 1771, first display: this should read $S[i] := S[i] + F(w)$.
+
+1. Section 6, p. 1771: "In Table 5 we present a 4(3)5 2S pair" should read "In Table 5 we
+   present a 4(3)6 2S pair".
+
+1. Appendix A, p. 1772, Table 3: the index of the last row should be 7, not 8.
+
+1. References, p. 1773, entry [10] (Gill): the year should be 1951, not 1950.
