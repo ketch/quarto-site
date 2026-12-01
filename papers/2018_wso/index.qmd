@@ -14,52 +14,64 @@ for Partial Differential Equations ICOSAHOM 2018*, pp. 453–463) and for
 [arXiv v2](https://arxiv.org/abs/1811.01285v2). Section, equation, theorem, and
 figure numbers are the same in both. Each error is in both versions.
 
-- Section 1, p. 454 (arXiv p. 1): "The true solution $y(t) = \phi(t)$ evolves on an
-  $O(1)$ time scale." This should read $u(t) = \phi(t)$.
-- Section 1, p. 454 (arXiv p. 2): "The condition $\tau^{(\eta)} = 0$ for
-  $0 \le \eta \le j$ appears often in the literature and is also referred to as the
-  simplifying assumption $C(\eta)$ [12]." This should read "for $1 \le \eta \le j$
-  ... the simplifying assumption $C(j)$".
-- Section 1, p. 455 (arXiv p. 2), sentence after Eq. (3): "In the non-stiff limit
-  ($\zeta \ll 1$), a Neumann expansion yields
-  $\zeta(I-\zeta A)^{-1} = \zeta I + \zeta^2 A + \zeta^3 A^2 + \dots$, leading to
-  expressions $b^T A^\ell \tau^{(j)}$ with $\ell > 0$." This should read
-  $\ell \ge 0$.
-- Section 1, p. 455 (arXiv p. 2): "This work focuses particularly on
-  diagonally-implicit Runge-Kutta (DIRK) schemes, for which $A$ is lower diagonal."
-  This should read "lower triangular".
-- Section 1, p. 455 (arXiv p. 2), proof of Theorem 1: "The conditions
-  $\tau_2^{(2)} = \tau_2^{(3)} = 0$ then imply $a_{21} = a_{22} = c_2 = 0$, which
-  would render the scheme reducible." These conditions imply only
-  $c_2 = a_{21} + a_{22} = 0$. Applying the same argument to each later row shows
-  that every $c_i = 0$, which contradicts the quadrature condition $b^T c = 1/2$. The
-  theorem still holds.
-- Section 2, p. 456 (arXiv p. 4), Theorem 3: "DIRK schemes with invertible $A$ have
-  $\tilde{q}_e \le 3$." This should read "Consistent DIRK schemes ($b^T e = 1$) with
-  invertible $A$ have $\tilde{q}_e \le 3$."
-- Section 2, pp. 456–458 (arXiv p. 4), proof of Theorem 3: when $c_1 = c_2$, the first
-  two rows satisfy the eigenvector relation for every $j$, so the argument must be
-  applied to the first row $k$ with $c_k \ne c_1$; that row satisfies Eq. (5) with
-  $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$. Also, equal-time
-  schemes are ruled out by the third-order condition, which the theorem does not
-  assume; for a consistent scheme, $b^T \tau^{(2)} = \nu^2/2 \ne 0$ rules them out.
-  The theorem holds for consistent schemes.
-- Section 3, p. 459 (arXiv p. 6), tableau of the order 4 scheme with WSO 3: the
-  entry "1" in the bottom-left cell (the row of $b^T$) should be blank.
-- Section 4.2, Fig. 3, p. 460 (arXiv p. 7): the errors are plotted at
-  $\Delta t = 2^{-k}$, but they were computed with $N = \lceil 1.2\cdot 2^k\rceil$
-  steps of size $\Delta t = 1.2/N$, which is up to 4% smaller. The slopes are
-  unaffected.
-- Section 4.3, p. 461 (arXiv p. 8), sentence after Eq. (7): "Here $\nu = 0.1$ and
-  $u(x,t) = \cos(2+10t)\sin(0.2+20x)$." The results in Fig. 4 were computed with
-  $\nu = 1$. With $\nu = 0.1$ the errors are larger, but the convergence rates
-  stated in the text still hold.
-- Section 4.3, p. 461 (arXiv p. 8): "Figure 4 shows that order reduction arises with
-  the stage order 1 scheme, and that the WSO 2 scheme recovers 3rd order convergence
-  for $u$ and $u_x$, ..." "The stage order 1 scheme" should read "the WSO 1 scheme";
-  all three schemes have stage order 1.
-- Section 5, p. 462 (arXiv p. 9): "The key limitation found herein is that the
-  eigenvector criterion cannot go beyond WSO 3 for DIRK schemes." This should read
-  "for DIRK schemes with invertible $A$", as in Theorem 3.
-- Reference 12, p. 463 (arXiv p. 10): the authors are E. Hairer and G. Wanner, in that
-  order.
+1. Section 1, p. 454 (arXiv p. 1): "The true solution $y(t) = \phi(t)$ evolves on an
+   $O(1)$ time scale." This should read $u(t) = \phi(t)$.
+
+1. Section 1, p. 454 (arXiv p. 2): "The condition $\tau^{(\eta)} = 0$ for
+   $0 \le \eta \le j$ appears often in the literature and is also referred to as the
+   simplifying assumption $C(\eta)$ [12]." This should read "for $1 \le \eta \le j$
+   ... the simplifying assumption $C(j)$".
+
+1. Section 1, p. 455 (arXiv p. 2), sentence after Eq. (3): "In the non-stiff limit
+   ($\zeta \ll 1$), a Neumann expansion yields
+   $\zeta(I-\zeta A)^{-1} = \zeta I + \zeta^2 A + \zeta^3 A^2 + \dots$, leading to
+   expressions $b^T A^\ell \tau^{(j)}$ with $\ell > 0$." This should read
+   $\ell \ge 0$.
+
+1. Section 1, p. 455 (arXiv p. 2): "This work focuses particularly on
+   diagonally-implicit Runge-Kutta (DIRK) schemes, for which $A$ is lower diagonal."
+   This should read "lower triangular".
+
+1. Section 1, p. 455 (arXiv p. 2), proof of Theorem 1: "The conditions
+   $\tau_2^{(2)} = \tau_2^{(3)} = 0$ then imply $a_{21} = a_{22} = c_2 = 0$, which
+   would render the scheme reducible." These conditions imply only
+   $c_2 = a_{21} + a_{22} = 0$. Applying the same argument to each later row shows
+   that every $c_i = 0$, which contradicts the quadrature condition $b^T c = 1/2$. The
+   theorem still holds.
+
+1. Section 2, p. 456 (arXiv p. 4), Theorem 3: "DIRK schemes with invertible $A$ have
+   $\tilde{q}_e \le 3$." This should read "Consistent DIRK schemes ($b^T e = 1$) with
+   invertible $A$ have $\tilde{q}_e \le 3$."
+
+1. Section 2, pp. 456–458 (arXiv p. 4), proof of Theorem 3: when $c_1 = c_2$, the first
+   two rows satisfy the eigenvector relation for every $j$, so the argument must be
+   applied to the first row $k$ with $c_k \ne c_1$; that row satisfies Eq. (5) with
+   $(a_{21}, a_{22})$ replaced by $(\sum_{m<k} a_{km}, a_{kk})$. Also, equal-time
+   schemes are ruled out by the third-order condition, which the theorem does not
+   assume; for a consistent scheme, $b^T \tau^{(2)} = \nu^2/2 \ne 0$ rules them out.
+   The theorem holds for consistent schemes.
+
+1. Section 3, p. 459 (arXiv p. 6), tableau of the order 4 scheme with WSO 3: the
+   entry "1" in the bottom-left cell (the row of $b^T$) should be blank.
+
+1. Section 4.2, Fig. 3, p. 460 (arXiv p. 7): the errors are plotted at
+   $\Delta t = 2^{-k}$, but they were computed with $N = \lceil 1.2\cdot 2^k\rceil$
+   steps of size $\Delta t = 1.2/N$, which is up to 4% smaller. The slopes are
+   unaffected.
+
+1. Section 4.3, p. 461 (arXiv p. 8), sentence after Eq. (7): "Here $\nu = 0.1$ and
+   $u(x,t) = \cos(2+10t)\sin(0.2+20x)$." The results in Fig. 4 were computed with
+   $\nu = 1$. With $\nu = 0.1$ the errors are larger, but the convergence rates
+   stated in the text still hold.
+
+1. Section 4.3, p. 461 (arXiv p. 8): "Figure 4 shows that order reduction arises with
+   the stage order 1 scheme, and that the WSO 2 scheme recovers 3rd order convergence
+   for $u$ and $u_x$, ..." "The stage order 1 scheme" should read "the WSO 1 scheme";
+   all three schemes have stage order 1.
+
+1. Section 5, p. 462 (arXiv p. 9): "The key limitation found herein is that the
+   eigenvector criterion cannot go beyond WSO 3 for DIRK schemes." This should read
+   "for DIRK schemes with invertible $A$", as in Theorem 3.
+
+1. Reference 12, p. 463 (arXiv p. 10): the authors are E. Hairer and G. Wanner, in that
+   order.

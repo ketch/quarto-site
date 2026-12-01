@@ -14,22 +14,27 @@ for [arXiv v1](https://arxiv.org/abs/1312.0216v1). Section, table, and figure nu
 are the same in both; some theorems and remarks are numbered differently. Each error
 is in both versions unless noted.
 
-- Section 1, p. 1426 (arXiv p. 2), first paragraph: "Any one-step method for which the
-  number of stages or derivatives used is equal to the order of accuracy must have as
-  stability function the corresponding Taylor polynomial of the exponential." This
-  should read "Any *explicit* one-step method ...".
-- Section 2, p. 1435, Remark 2.5: in the Lagrange function, $(x+iy)^k/k!$ should be
-  $(n(x+iy))^k/k!$. As printed, the method gives the farthest point of $U_n$ instead of
-  $S_n$. Journal version only.
-- Section 4, p. 1443 (arXiv p. 21): "For a given $y \ge 0$, the real solutions $x$ of
-  $\left|\sum_{k=0}^n (x+iy)^k/k!\right| \le 1$ are computed and the solution with the
-  smallest absolute value is denoted by $x^{\min}_n(y)$." The inequality $\le 1$ should
-  be the equation $= 1$.
-- Section 4, p. 1444: "can be exactly be represented" should read "can be exactly
-  represented". Journal version only.
-- Section 4, p. 1446 (arXiv p. 23), list of the local extrema of (4.5) at the end of the
-  section: the extrema of $x^{\min}_{100}$ are approximately $-6.6\cdot10^{-20}$,
-  $-1.2\cdot10^{-32}$, $-1.3\cdot10^{-50}$, $-2.7\cdot10^{-81}$, $5.3\cdot10^{-112}$,
-  $2.4\cdot10^{-63}$, $1.0\cdot10^{-40}$, and $8.1\cdot10^{-26}$.
-- References, p. 1455 (arXiv p. 35), Szegő (1924): "Eigenshaft" should read
-  "Eigenschaft".
+1. Section 1, p. 1426 (arXiv p. 2), first paragraph: "Any one-step method for which the
+   number of stages or derivatives used is equal to the order of accuracy must have as
+   stability function the corresponding Taylor polynomial of the exponential." This
+   should read "Any *explicit* one-step method ...".
+
+1. Section 2, p. 1435, Remark 2.5: in the Lagrange function, $(x+iy)^k/k!$ should be
+   $(n(x+iy))^k/k!$. As printed, the method gives the farthest point of $U_n$ instead of
+   $S_n$. Journal version only.
+
+1. Section 4, p. 1443 (arXiv p. 21): "For a given $y \ge 0$, the real solutions $x$ of
+   $\left|\sum_{k=0}^n (x+iy)^k/k!\right| \le 1$ are computed and the solution with the
+   smallest absolute value is denoted by $x^{\min}_n(y)$." The inequality $\le 1$ should
+   be the equation $= 1$.
+
+1. Section 4, p. 1444: "can be exactly be represented" should read "can be exactly
+   represented". Journal version only.
+
+1. Section 4, p. 1446 (arXiv p. 23), list of the local extrema of (4.5) at the end of the
+   section: the extrema of $x^{\min}_{100}$ are approximately $-6.6\cdot10^{-20}$,
+   $-1.2\cdot10^{-32}$, $-1.3\cdot10^{-50}$, $-2.7\cdot10^{-81}$, $5.3\cdot10^{-112}$,
+   $2.4\cdot10^{-63}$, $1.0\cdot10^{-40}$, and $8.1\cdot10^{-26}$.
+
+1. References, p. 1455 (arXiv p. 35), Szegő (1924): "Eigenshaft" should read
+   "Eigenschaft".
