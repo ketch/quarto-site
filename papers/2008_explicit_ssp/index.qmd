@@ -6,3 +6,123 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2008_explicit_ssp in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Sci. Comput. 30(4):2113–2136).
+
+1. Section 1, p. 2114, sentence: "In the ODE literature, condition (1.5) has been
+   referred to as a circle condition because, in the case that $F$ is linear, (1.5)
+   implies that the eigenvalues of $F$ lie in a circle of radius $\Delta t_\text{FE}$
+   centered at $\lambda = -\Delta t_\text{FE}$." The radius should be
+   $1/\Delta t_\text{FE}$ and the center $\lambda = -1/\Delta t_\text{FE}$.
+
+1. Section 2.2, p. 2118, sentence: "A different but related approach was used by
+   Gottlieb and others in [9, 7] to find results for the cases $s \in \{1, 2, p-1, p\}$
+   and arbitrary values of $p$ (these results were also found by Kraaijevanger)." The
+   roles of $s$ and $p$ are swapped; this should read "$p \in \{1, 2, s-1, s\}$ and
+   arbitrary values of $s$".
+
+1. Section 2.2, p. 2118, definition of $\mathbf{R}_{s,p}(\phi)$: "the maximum of
+   $r(\phi)$" should read "the maximum of $R(\phi)$".
+
+1. Section 2.2, p. 2118, Eq. (2.14b): the upper limit of the sum should be $s$, not
+   $s-k$, so that the formula reads
+   $\phi^{(k)}(x) = \sum_{i=k}^{s} \left(\prod_{j=i-k+1}^{i} j\right) \bar\gamma_i x^{i-k} \ge 0$.
+
+1. Section 2.2, p. 2119, Eq. (2.16a): there should be no sum over $j$; this should read
+   $\mathbf{B}_{ij} = \prod_{k=0}^{i-1}(j-k)$.
+
+1. Section 2.2, p. 2119, sentence: "Table 2.1 lists values of $\mathbf{R}_{s,p}(\phi)$
+   for $s \le 16$, $p \le 30$." This should read "$s \le 30$, $p \le 16$".
+
+1. Section 2.2, p. 2120, Table 2.1, entry $s = 24$, $p = 13$: this should read 8.35
+   ($\mathbf{R}_{24,13}(\phi) = 8.3486$).
+
+1. Section 3.1, p. 2121, Eq. (3.3b): this should read
+   $\mathbf{y}_i = \sum_{j=0}^{i-1}\left(\alpha_{i,j}\mathbf{y}_j + \Delta t\,\beta_{i,j} F(t_n + c_{j+1}\Delta t, \mathbf{y}_j)\right)$.
+   The same index $k$ should be $j$ in Eq. (4.3), p. 2130:
+   $\tilde{\mathbf{y}}_i = \sum_{j=0}^{i-1}\left(\alpha_{i,j}\tilde{\mathbf{y}}_j + \Delta t\,\beta_{i,j} \mathbf{L}(\tilde{\mathbf{y}}_j)\right) + \mathbf{r}_i$.
+
+1. Section 3.1, p. 2121, Eq. (3.4): this should read
+   $\Delta t \le \hat c(\alpha,\beta)\,\Delta t_\text{FE}$, where
+   $\hat c(\alpha,\beta) = \min_{i,j} \alpha_{i,j}/\beta_{i,j}$ (without the factor
+   $\Delta t_\text{FE}$).
+
+1. Section 3.1, p. 2122, sentence: "In [19], by considering absolute monotonicity of
+   the matrix-valued K-function, and algebraic criterion for contractivity preservation
+   was derived." "and algebraic criterion" should read "an algebraic criterion".
+
+1. Section 3.3.2, p. 2125, sentence: "We have found third order 2N methods with
+   $c = \mathbf{R}_{s,3}(\phi)$ and up to $m = 10$ stages." This should read "up to
+   $s = 10$ stages" ($m$ is the number of storage registers).
+
+1. Section 3.3.2, p. 2125, Theorem 3: "Let $n > 2$" should read "Let $n \ge 2$". The
+   theorem also holds for $n = 2$ (the four-stage method), which the text on p. 2126
+   and Figure 4.1(b) include in the family.
+
+1. Section 3.3.2, p. 2125, Theorem 3, Eqs. (3.11a)–(3.11b): the ranges of $i$ should be
+   $1 \le i \le n(n+1)/2$ in (3.11a) and $n(n+1)/2 + 1 \le i \le n^2$ in (3.11b). As
+   printed, the ranges leave out $n+1$ values of $i$.
+
+1. Section 3.3.3, p. 2128, Table 3.1, row SSPRK(5,4): $c_\text{eff}$ should read 0.302,
+   as on p. 2126 and in Table 5.2.
+
+1. Section 4.1, p. 2128, Eq. (4.1): the exponent should be $s$, not $s-1$:
+   $\phi(z) = \frac{1}{s} + \frac{s-1}{s}\left(1 + \frac{z}{s-1}\right)^{s}$.
+
+1. Section 4.1, p. 2129, Figure 4.1, all panels: the axis labels are swapped; the
+   horizontal axis is $\Re(h\lambda)/s$ and the vertical axis is $\Im(h\lambda)/s$.
+
+1. Section 4.1, p. 2130, sentence: "Assuming the $r_j$'s have magnitude on the order of
+   roundoff ($\epsilon_\text{machine}$), the method will be internally stable as long as
+   $\|\phi(\Delta t\mathbf{L})\| \ll 1/\epsilon_\text{machine}$ in the appropriate region
+   of the complex plane." By (4.4), the condition should be on the internal stability
+   polynomials: $\|\theta_j(\Delta t\mathbf{L})\| \ll 1/\epsilon_\text{machine}$ for
+   $1 \le j \le s$.
+
+1. Section 4.1.1, p. 2130, sentence: "It can be shown that the region for which
+   $|\theta_j(z)| < 1$ contains the absolute stability region of the method, so that, for
+   any linearly stable calculation, internal stability is never a concern for these
+   methods." The containment is false: for $s = 3$, $j = 1$ and $z = -9/2$, one has
+   $\phi(z) = -31/32$ but $\theta_1(z) = 25/24$. On the absolute stability region,
+   $|\theta_j(z)|$ stays below 1.11 for the values $s \le 20$ checked numerically, so
+   the conclusion that internal stability is not a concern still holds.
+
+1. Section 4.1.2, p. 2130, Eq. (4.6): the first exponent should be $(n-1)^2 - j$, so
+   that the formula reads
+   $\theta_j(z) = \frac{1}{2n-1}\left[n\left(1+\frac{z}{n^2-n}\right)^{(n-1)^2-j} + (n-1)\left(1+\frac{z}{n^2-n}\right)^{n^2-j}\right]$.
+
+1. Section 4.2, p. 2131, sentence: "Here the sum is over all rooted trees of order
+   $p+1$, $\Phi(t)$ are the elementary differentials, and $\gamma(t)$ and $\sigma(t)$
+   are the density and the symmetry of the tree $t$, respectively." "elementary
+   differentials" should read "elementary weights".
+
+1. Section 4.2, p. 2131, display at the end of the section: this should read
+   $\eta_2/\eta_1 \approx (s_2/s_1)^p\, C_2/C_1$, the form used in the preceding
+   comparison of SSP(10,4) with RK(4,4).
+
+1. Section 5.1, p. 2132, Eq. (5.2): the factor $1/N$ should be $N$ ($= 1/\Delta x$),
+   consistent with $\Delta t_\text{FE} = \Delta x = 1/N$.
+
+1. Section 5.1, p. 2132, sentence: "It can be shown analytically (cf. Remark 3 and
+   [28, section 4.2]) that $c_0$ is exactly equal to the linear SSP coefficient
+   $c^\text{lin}$." This holds only if $N \ge s+1$. With $N = 20$, SSP(25,3) has
+   $c_0 \approx 20.37$, not 20 as listed in Table 5.1, so the statement on p. 2133 that
+   theory and experiment are in perfect agreement does not hold for that row. The linear
+   SSP coefficient $c^\text{lin} = 20$ and the conclusions are unaffected.
+
+1. Section 5.1, p. 2132, Table 5.1 caption: "for some optimal fourth order methods"
+   should read "for some methods"; the table includes methods of orders one through
+   four and non-SSP methods.
+
+1. Section 5.2, pp. 2133–2134, sentence: "In Table 5.2 we list, for various methods, the
+   maximum observed monotone and positive time step for this problem, along with
+   effective SSP coefficients for linear and nonlinear problems." Table 5.2 lists only
+   the observed monotone effective time step and the effective SSP coefficient
+   $c_\text{eff}$ for nonlinear problems.
+
+1. References, p. 2135, entry [5]: the volume is 74 (249 is the issue number), so it
+   should read "Math. Comp., 74 (2005), pp. 201–219".
+
+1. References, p. 2136, entry [6]: the pages should read 105–128.
