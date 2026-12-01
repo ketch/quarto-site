@@ -6,3 +6,64 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2015_diffractons in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Multiscale Model. Simul. 13(1):440–458) and
+for [arXiv v1](https://arxiv.org/abs/1312.4122v1). Equation numbers and Figures 4–14 are
+the same in both; Figures 1–3 appear in a different order, Sections 4.4.1 and 4.4.2 of the
+journal version are Sections 4.5 and 4.6 of the arXiv version, and Appendix C appears only
+in the journal version. Each error is in both versions unless noted.
+
+1. Section 2, arXiv p. 3, sentence after Eq. (5): "Here we take the peak momentum as
+   $m = 0.1$." The peak of $m(1+\cos(\pi(t-10)/10))$ is $2m$, so with $m = 0.1$ the peak
+   momentum is $0.2$; the sentence should read "Here we take $m = 0.1$." arXiv v1 only.
+
+1. Section 3, p. 444 (arXiv p. 5), text after Eq. (8): "depend on the the material
+   coefficient functions" should read "depend on the material coefficient functions".
+
+1. Section 3.3, p. 446 (arXiv p. 8), sentence after Eq. (13): "Here we have introduced the
+   Mach number $M = V/c_\text{eff}$, where $c_\text{eff} = \sqrt{K_h/\rho_m}$ is the speed at
+   which small-amplitude, long-wavelength perturbations travel in the transverse
+   direction." This should read $c_\text{eff} = \sqrt{K_h/\rho_h}$, the transverse speed of
+   the linearization of (11); (13) holds with $M^2 = V^2\rho_h/K_h$. For the medium (7) this
+   gives the value $c_\text{eff} = 1.25$ used in Section 4.2.
+
+1. Section 3.3, p. 446 (arXiv p. 8), Eqs. (15b) and (16): the first term of (15b) is
+   missing a factor $1/2$; it should read
+   $-\frac{(\alpha_2-\beta_2)w_2^2}{2(\alpha_2+\beta_2)w_1}$, as follows from integrating
+   (13) once using $WW''' = (WW'')' - \frac12 ((W')^2)'$. Correspondingly, in the Jacobian
+   (16) the term $-2(\alpha_2-\beta_2)\delta^2 w_2^2$ in the numerator of the (2,1) entry
+   should be $-(\alpha_2-\beta_2)\delta^2 w_2^2$, and the (2,2) entry should be
+   $-\frac{(\alpha_2-\beta_2)w_2}{(\alpha_2+\beta_2)w_1}$. The equilibria, the eigenvalues
+   (17), and the conclusion $|M| > 1$ are unaffected, since they involve only $w_2 = 0$.
+
+1. Section 4.2, arXiv p. 9: "the known value $V = c_\text{eff} = 0.25$ for zero-amplitude
+   waves" should read "$V = c_\text{eff} = 1.25$". arXiv v1 only.
+
+1. Section 4.2, arXiv p. 10, caption of Figure 6: "The blue circles denote measurements."
+   The measurements in the left panel are shown as blue squares; in the right panel the
+   squares are the eight diffractons of Figure 5 and the circles are the four larger
+   diffractons obtained by scaling. arXiv v1 only.
+
+1. Section 4.6, arXiv p. 13, caption of Figure 11: the solvers are swapped; the solid blue
+   line is Clawpack and the dashed red line is SharpClaw (on the grid with $N_x = 32$,
+   $N_y = 128$), as in the figure legend. Also, "dotted greed line" should read "dotted green
+   line". arXiv v1 only.
+
+1. Section 5.2, p. 452 (arXiv p. 14), Eq. (22): this should read
+   $\sigma = K(y)\epsilon + K(y)^2\epsilon^2$, since the medium varies only in $y$.
+
+1. Section 5.3, p. 453: "Effective dispersion due to reflections is introduced for waves
+   traveling parallel to the y-axis due to diffraction for waves traveling parallel to the
+   x-axis and a combination of both dispersion and diffraction if the wave travels in any
+   other direction." Here "a combination of both dispersion and diffraction" should read "a
+   combination of both reflection and diffraction". Journal version only.
+
+1. Appendix B.2, p. 456 (arXiv p. 19), display after (32): this should read
+   $\bar{u}_1 = \bar{v}_1 = \bar{\sigma}_1 = 0$.
+
+1. Appendix C, p. 457, computed coefficients for the sinusoidal medium: only the first six
+   significant digits of the printed values are correct. To ten significant digits,
+   $\alpha_2 = 0.01320890300$ and $\beta_2 = 0.01103301747$. The difference is far too
+   small to affect Figure 12. Journal version only.
