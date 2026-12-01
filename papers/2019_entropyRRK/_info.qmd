@@ -2,7 +2,7 @@
 
 ```{=html}
 <div class="paper-info">
-<img class="paper-image" src="/assets/paper_images/2019_entropyRRK.png" alt="Relaxation Runge-Kutta Methods: Fully-Discrete Explicit Entropy-Stable Schemes for the Euler and Navier-Stokes Equations" />
+<img class="paper-image" src="/assets/paper_images/2019_entropyRRK.png" alt="Relaxation Runge–Kutta Methods: Fully Discrete Explicit Entropy-Stable Schemes for the Compressible Euler and Navier–Stokes Equations" />
 <p class="paper-venue"><span class="pub-journal">SIAM Journal on Scientific Computing</span>, 42(2):A612--A638 (2020)</p>
 <p class="pub-links"><a href="https://doi.org/10.1137/19M1263480">Published version</a> | <a href="https://arxiv.org/abs/1905.09129">arXiv version</a></p>
 <div style="clear:both"></div>

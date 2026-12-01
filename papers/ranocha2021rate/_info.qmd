@@ -3,7 +3,7 @@
 ```{=html}
 <div class="paper-info">
 <img class="paper-image" src="/assets/paper_images/ranocha2021rate.png" alt="On the Rate of Error Growth in Time for Numerical Solutions of Nonlinear Dispersive Wave Equations" />
-<p class="paper-venue"><span class="pub-journal">Partial Differential Equations and Applications</span>, 2(6):1--26 Accepted. (2021)</p>
+<p class="paper-venue"><span class="pub-journal">Partial Differential Equations and Applications</span>, 2(6):76 (2021)</p>
 <p class="pub-links"><a href="https://doi.org/10.1007/s42985-021-00126-3">Published version</a> | <a href="https://arxiv.org/abs/2102.07376">arXiv version</a></p>
 <div style="clear:both"></div>
 </div>

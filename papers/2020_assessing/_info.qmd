@@ -2,7 +2,7 @@
 
 ```{=html}
 <div class="paper-info">
-<p class="paper-venue"><span class="pub-journal">Wellcome Open Research</span>, 5(117):117 (2020)</p>
+<p class="paper-venue"><span class="pub-journal">Wellcome Open Research</span>, 5 (2020)</p>
 <p class="pub-links"><a href="https://doi.org/10.12688/wellcomeopenres.15996.1">Published version</a></p>
 <div style="clear:both"></div>
 </div>

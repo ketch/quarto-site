@@ -3,7 +3,7 @@
 ```{=html}
 <div class="paper-info">
 <img class="paper-image" src="/assets/paper_images/Duarte2021.03.27.437300.png" alt="Rapid Evolution of SARS-CoV-2 Challenges Human Defenses" />
-<p class="paper-venue"><span class="pub-journal">Scientific Reports</span>, 12(6457) (2022)</p>
+<p class="paper-venue"><span class="pub-journal">Scientific Reports</span>, 12(1):6457 (2022)</p>
 <p class="pub-links"><a href="https://doi.org/10.1038/s41598-022-10097-z">Published version</a></p>
 <div style="clear:both"></div>
 </div>

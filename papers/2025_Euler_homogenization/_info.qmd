@@ -3,7 +3,7 @@
 ```{=html}
 <div class="paper-info">
 <img class="paper-image" src="/assets/paper_images/2025_Euler_homogenization.png" alt="Solitary wave formation in the compressible Euler equations" />
-<p class="paper-venue"><span class="pub-journal">Multiscale Modeling & Simulation</span>, 24(1):187--213 (2025)</p>
+<p class="paper-venue"><span class="pub-journal">Multiscale Modeling & Simulation</span>, 24(1):187--213 (2026)</p>
 <p class="pub-links"><a href="https://doi.org/10.1137/24M1712527">Published version</a> | <a href="https://arxiv.org/abs/2412.11086">arXiv version</a></p>
 <div style="clear:both"></div>
 </div>

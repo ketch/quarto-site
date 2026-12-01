@@ -110,8 +110,17 @@ include-after-body:
 <a href="/papers/busaleh2024homogenized/"><img src="/assets/paper_images/busaleh2024homogenized.png" alt="Homogenized equations for isentropic gas in a pipe with periodically-varying cross-section" /></a>
 <a href="/papers/busaleh2024homogenized/"><span class="pub-title">Homogenized equations for isentropic gas in a pipe with periodically-varying cross-section</span></a><br>
 <span class="pub-authors">Laila S Busaleh  and David I Ketcheson</span>,
-<span class="pub-journal">Communications in Mathematical Sciences</span> (2026)<br>
+<span class="pub-journal">Communications in Mathematical Sciences</span>, 24(4):1053--1071 (2026)<br>
 <span class="pub-links"><a href="/papers/busaleh2024homogenized/">More information</a> | <a href="https://doi.org/10.4310/cms.260326190256">Published version</a> | <a href="https://arxiv.org/abs/2410.05176">arXiv version</a> | <a href="https://github.com/laila-16/Homogenization_of_Isentropic_Gas_Equations">Reproducibility repository</a></span><div style="clear:both"></div>
+
+</div>
+
+<div class="pub filterable periodic-media hyperbolic">
+<a href="/papers/2025_Euler_homogenization/"><img src="/assets/paper_images/2025_Euler_homogenization.png" alt="Solitary wave formation in the compressible Euler equations" /></a>
+<a href="/papers/2025_Euler_homogenization/"><span class="pub-title">Solitary wave formation in the compressible Euler equations</span></a><br>
+<span class="pub-authors">David I Ketcheson  and Giovanni Russo</span>,
+<span class="pub-journal">Multiscale Modeling & Simulation</span>, 24(1):187--213 (2026)<br>
+<span class="pub-links"><a href="/papers/2025_Euler_homogenization/">More information</a> | <a href="https://doi.org/10.1137/24M1712527">Published version</a> | <a href="https://arxiv.org/abs/2412.11086">arXiv version</a> | <a href="https://github.com/ketch/Euler_1D_homogenization_RR">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
 
@@ -165,15 +174,6 @@ include-after-body:
 <span class="pub-authors">David I Ketcheson  and Giovanni Russo</span>,
 <span class="pub-journal">Journal of Nonlinear Waves</span>, 1 (2025)<br>
 <span class="pub-links"><a href="/papers/2025_sw2d_homogenization/">More information</a> | <a href="https://doi.org/10.1017/jnw.2025.1">Published version</a> | <a href="https://arxiv.org/abs/2409.00076">arXiv version</a> | <a href="https://github.com/ketch/Shallow_water_2D_homogenization_RR">Reproducibility repository</a></span><div style="clear:both"></div>
-
-</div>
-
-<div class="pub filterable periodic-media hyperbolic">
-<a href="/papers/2025_Euler_homogenization/"><img src="/assets/paper_images/2025_Euler_homogenization.png" alt="Solitary wave formation in the compressible Euler equations" /></a>
-<a href="/papers/2025_Euler_homogenization/"><span class="pub-title">Solitary wave formation in the compressible Euler equations</span></a><br>
-<span class="pub-authors">David I Ketcheson  and Giovanni Russo</span>,
-<span class="pub-journal">Multiscale Modeling & Simulation</span>, 24(1):187--213 (2025)<br>
-<span class="pub-links"><a href="/papers/2025_Euler_homogenization/">More information</a> | <a href="https://doi.org/10.1137/24M1712527">Published version</a> | <a href="https://arxiv.org/abs/2412.11086">arXiv version</a> | <a href="https://github.com/ketch/Euler_1D_homogenization_RR">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
 
@@ -265,10 +265,10 @@ include-after-body:
 </div>
 
 <div class="pub filterable hyperbolic runge-kutta ssp">
-<a href="/papers/kuzmin2020bound/"><img src="/assets/paper_images/kuzmin2020bound.png" alt="Bound-preserving convex limiting for high-order Runge-Kutta time discretizations of hyperbolic conservation laws" /></a>
-<a href="/papers/kuzmin2020bound/"><span class="pub-title">Bound-preserving convex limiting for high-order Runge-Kutta time discretizations of hyperbolic conservation laws</span></a><br>
+<a href="/papers/kuzmin2020bound/"><img src="/assets/paper_images/kuzmin2020bound.png" alt="Bound-preserving Flux Limiting for High-Order Explicit Runge–Kutta Time Discretizations of Hyperbolic Conservation Laws" /></a>
+<a href="/papers/kuzmin2020bound/"><span class="pub-title">Bound-preserving Flux Limiting for High-Order Explicit Runge–Kutta Time Discretizations of Hyperbolic Conservation Laws</span></a><br>
 <span class="pub-authors">Dmitri Kuzmin, Manuel Luna, David I Ketcheson,  and Johanna Grüll</span>,
-<span class="pub-journal">Journal of Scientific Computing</span>, 91(21) (2022)<br>
+<span class="pub-journal">Journal of Scientific Computing</span>, 91(1):21 (2022)<br>
 <span class="pub-links"><a href="/papers/kuzmin2020bound/">More information</a> | <a href="https://doi.org/10.1007/s10915-022-01784-0">Published version</a> | <a href="https://arxiv.org/abs/2009.01133">arXiv version</a></span><div style="clear:both"></div>
 
 </div>
@@ -277,7 +277,7 @@ include-after-body:
 <a href="/papers/quezada2021maximum/"><img src="/assets/paper_images/quezada2021maximum.png" alt="Maximum principle preserving space and time flux limiting for Diagonally Implicit Runge-Kutta discretizations of scalar convection-diffusion equations" /></a>
 <a href="/papers/quezada2021maximum/"><span class="pub-title">Maximum principle preserving space and time flux limiting for Diagonally Implicit Runge-Kutta discretizations of scalar convection-diffusion equations</span></a><br>
 <span class="pub-authors">Manuel Quezada Luna  and David I. Ketcheson</span>,
-<span class="pub-journal">Journal of Scientific Computing</span>, 92(102) (2022)<br>
+<span class="pub-journal">Journal of Scientific Computing</span>, 92(3):102 (2022)<br>
 <span class="pub-links"><a href="/papers/quezada2021maximum/">More information</a> | <a href="https://doi.org/10.1007/s10915-022-01922-8">Published version</a> | <a href="https://arxiv.org/abs/2109.08272">arXiv version</a> | <a href="https://github.com/manuel-quezada/BP_Lim_for_imp_RK_Methods">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
@@ -304,7 +304,7 @@ include-after-body:
 <a href="/papers/Duarte2021.03.27.437300/"><img src="/assets/paper_images/Duarte2021.03.27.437300.png" alt="Rapid Evolution of SARS-CoV-2 Challenges Human Defenses" /></a>
 <a href="/papers/Duarte2021.03.27.437300/"><span class="pub-title">Rapid Evolution of SARS-CoV-2 Challenges Human Defenses</span></a><br>
 <span class="pub-authors">Carlos M. Duarte, David I. Ketcheson, Víctor M. Eguíluz, Susana Agustí, Juan Fernández-Gracia, Tahira Jamil, Elisa Laiolo, Takashi Gojobori,  and Intikhab Alam</span>,
-<span class="pub-journal">Scientific Reports</span>, 12(6457) (2022)<br>
+<span class="pub-journal">Scientific Reports</span>, 12(1):6457 (2022)<br>
 <span class="pub-links"><a href="/papers/Duarte2021.03.27.437300/">More information</a> | <a href="https://doi.org/10.1038/s41598-022-10097-z">Published version</a></span><div style="clear:both"></div>
 
 </div>
@@ -340,7 +340,7 @@ include-after-body:
 <a href="/papers/ranocha2021rate/"><img src="/assets/paper_images/ranocha2021rate.png" alt="On the Rate of Error Growth in Time for Numerical Solutions of Nonlinear Dispersive Wave Equations" /></a>
 <a href="/papers/ranocha2021rate/"><span class="pub-title">On the Rate of Error Growth in Time for Numerical Solutions of Nonlinear Dispersive Wave Equations</span></a><br>
 <span class="pub-authors">Hendrik Ranocha, Manuel Quezada Luna,  and David I. Ketcheson</span>,
-<span class="pub-journal">Partial Differential Equations and Applications</span>, 2(6):1--26 Accepted. (2021)<br>
+<span class="pub-journal">Partial Differential Equations and Applications</span>, 2(6):76 (2021)<br>
 <span class="pub-links"><a href="/papers/ranocha2021rate/">More information</a> | <a href="https://doi.org/10.1007/s42985-021-00126-3">Published version</a> | <a href="https://arxiv.org/abs/2102.07376">arXiv version</a> | <a href="https://github.com/ranocha/Dispersive-wave-error-growth-notebooks">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
@@ -373,9 +373,9 @@ include-after-body:
 </div>
 
 <div class="pub filterable epidemiology">
-<a href="/papers/2020_assessing/"><span class="pub-title">Assessing the age-and gender-dependence of the severity and case fatality rates of COVID-19 disease in Spain</span></a><br>
+<a href="/papers/2020_assessing/"><span class="pub-title">Assessing the age- and gender-dependence of the severity and case fatality rates of COVID-19 disease in Spain</span></a><br>
 <span class="pub-authors">Paula Moraga, David I Ketcheson, Hernando C Ombao,  and Carlos M Duarte</span>,
-<span class="pub-journal">Wellcome Open Research</span>, 5(117):117 (2020)<br>
+<span class="pub-journal">Wellcome Open Research</span>, 5 (2020)<br>
 <span class="pub-links"><a href="/papers/2020_assessing/">More information</a> | <a href="https://doi.org/10.12688/wellcomeopenres.15996.1">Published version</a></span><div style="clear:both"></div>
 
 </div>
@@ -402,7 +402,7 @@ include-after-body:
 <a href="/papers/2020_relaxation/"><img src="/assets/paper_images/2020_relaxation.png" alt="General Relaxation Methods for Initial-Value Problems with Application to Multistep Schemes" /></a>
 <a href="/papers/2020_relaxation/"><span class="pub-title">General Relaxation Methods for Initial-Value Problems with Application to Multistep Schemes</span></a><br>
 <span class="pub-authors">Hendrik Ranocha, Lajos Lóczi,  and David I Ketcheson</span>,
-<span class="pub-journal">Numerische Mathematik</span>, 146 (2020)<br>
+<span class="pub-journal">Numerische Mathematik</span>, 146(4):875--906 (2020)<br>
 <span class="pub-links"><a href="/papers/2020_relaxation/">More information</a> | <a href="https://doi.org/10.1007/s00211-020-01158-4">Published version</a> | <a href="https://arxiv.org/abs/2003.03012">arXiv version</a> | <a href="https://github.com/ranocha/Relaxation-LMM-notebooks">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
@@ -434,8 +434,8 @@ include-after-body:
 </div>
 
 <div class="pub filterable runge-kutta time-integration hyperbolic">
-<a href="/papers/2019_entropyRRK/"><img src="/assets/paper_images/2019_entropyRRK.png" alt="Relaxation Runge-Kutta Methods: Fully-Discrete Explicit Entropy-Stable Schemes for the Euler and Navier-Stokes Equations" /></a>
-<a href="/papers/2019_entropyRRK/"><span class="pub-title">Relaxation Runge-Kutta Methods: Fully-Discrete Explicit Entropy-Stable Schemes for the Euler and Navier-Stokes Equations</span></a><br>
+<a href="/papers/2019_entropyRRK/"><img src="/assets/paper_images/2019_entropyRRK.png" alt="Relaxation Runge–Kutta Methods: Fully Discrete Explicit Entropy-Stable Schemes for the Compressible Euler and Navier–Stokes Equations" /></a>
+<a href="/papers/2019_entropyRRK/"><span class="pub-title">Relaxation Runge–Kutta Methods: Fully Discrete Explicit Entropy-Stable Schemes for the Compressible Euler and Navier–Stokes Equations</span></a><br>
 <span class="pub-authors">Hendrik Ranocha, Mohammed Sayyari, Lisandro Dalcin, Matteo Parsani,  and David I Ketcheson</span>,
 <span class="pub-journal">SIAM Journal on Scientific Computing</span>, 42(2):A612--A638 (2020)<br>
 <span class="pub-links"><a href="/papers/2019_entropyRRK/">More information</a> | <a href="https://doi.org/10.1137/19M1263480">Published version</a> | <a href="https://arxiv.org/abs/1905.09129">arXiv version</a> | <a href="https://github.com/ranocha/ConvexRelaxationRungeKutta">Reproducibility repository</a></span><div style="clear:both"></div>
@@ -454,7 +454,7 @@ include-after-body:
 <a href="/papers/2019_shoaling/"><img src="/assets/paper_images/2019_shoaling.png" alt="Shoaling on Steep Continental Slopes: Relating Transmission and Reflection Coefficients to Green&#x27;s Law" /></a>
 <a href="/papers/2019_shoaling/"><span class="pub-title">Shoaling on Steep Continental Slopes: Relating Transmission and Reflection Coefficients to Green's Law</span></a><br>
 <span class="pub-authors">Jithin George, David I. Ketcheson,  and Randall J. LeVeque</span>,
-<span class="pub-journal">Pure and Applied Geophysics</span> (2019)<br>
+<span class="pub-journal">Pure and Applied Geophysics</span>, 177(3):1659--1674 (2020)<br>
 <span class="pub-links"><a href="/papers/2019_shoaling/">More information</a> | <a href="https://doi.org/10.1007/s00024-019-02316-y">Published version</a> | <a href="https://arxiv.org/abs/1901.04148">arXiv version</a> | <a href="https://github.com/rjleveque/shoaling_paper_figures">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
@@ -526,7 +526,7 @@ include-after-body:
 <a href="/papers/2017_msrk/"><img src="/assets/paper_images/2017_msrk.png" alt="Explicit Strong Stability Preserving Multistep Runge-Kutta Methods" /></a>
 <a href="/papers/2017_msrk/"><span class="pub-title">Explicit Strong Stability Preserving Multistep Runge-Kutta Methods</span></a><br>
 <span class="pub-authors">Christopher Bresten, Sigal Gottlieb, Zachary Grant, Daniel Higgs, David I. Ketcheson,  and Adrian Németh</span>,
-<span class="pub-journal">Math. of Comp.</span>, 86 (2017)<br>
+<span class="pub-journal">Math. of Comp.</span>, 86(304):747--769 (2017)<br>
 <span class="pub-links"><a href="/papers/2017_msrk/">More information</a> | <a href="https://doi.org/10.1090/mcom/3115">Published version</a> | <a href="https://arxiv.org/abs/1307.8058">arXiv version</a></span><div style="clear:both"></div>
 
 </div>
@@ -714,7 +714,7 @@ include-after-body:
 <a href="/papers/2011_dwssp/"><img src="/assets/paper_images/2011_dwssp.png" alt="Step Sizes for Strong Stability Preservation with Downwind-Biased Operators" /></a>
 <a href="/papers/2011_dwssp/"><span class="pub-title">Step Sizes for Strong Stability Preservation with Downwind-Biased Operators</span></a><br>
 <span class="pub-authors">David I. Ketcheson</span>,
-<span class="pub-journal">SIAM Journal on Numerical Analysis</span>, 49(4):1649 (2011)<br>
+<span class="pub-journal">SIAM Journal on Numerical Analysis</span>, 49(4):1649--1660 (2011)<br>
 <span class="pub-links"><a href="/papers/2011_dwssp/">More information</a> | <a href="https://numerics.kaust.edu.sa/papers/dwrk2011/downwind_ssp.html">Paper</a> | <a href="https://doi.org/10.1137/100818674">Published version</a> | <a href="https://arxiv.org/abs/1105.5798">arXiv version</a> | <a href="https://github.com/ketch/downwind_IRK_RR">Reproducibility repository</a></span><div style="clear:both"></div>
 
 </div>
@@ -753,20 +753,20 @@ include-after-body:
 
 </div>
 
+<div class="pub filterable radiation-transport">
+<a href="/papers/Favorite2008/"><span class="pub-title">Surface and Volume Integrals of Uncollided Adjoint Fluxes and Forward-Adjoint Flux Products</span></a><br>
+<span class="pub-authors">Jeffrey A. Favorite, Keith C. Bledsoe,  and David I. Ketcheson</span>,
+<span class="pub-journal">Nuclear Science and Engineering</span>, 163(1):73--84 (2009)<br>
+<span class="pub-links"><a href="/papers/Favorite2008/">More information</a> | <a href="http://www.new.ans.org/pubs/journals/nse/a_9070">Paper</a> | <a href="https://doi.org/10.13182/nse163-73">Published version</a></span><div style="clear:both"></div>
+
+</div>
+
 <div class="pub filterable ode-solver runge-kutta ssp low-storage optimization strong-stability-preservation time-integration">
 <a href="/papers/2008_explicit_ssp/"><img src="/assets/paper_images/2008_explicit_ssp.png" alt="Highly Efficient Strong Stability Preserving Runge-Kutta Methods with Low-Storage Implementations" /></a>
 <a href="/papers/2008_explicit_ssp/"><span class="pub-title">Highly Efficient Strong Stability Preserving Runge-Kutta Methods with Low-Storage Implementations</span></a><br>
 <span class="pub-authors">David I. Ketcheson</span>,
 <span class="pub-journal">SIAM Journal on Scientific Computing</span>, 30(4):2113--2136 (2008)<br>
 <span class="pub-links"><a href="/papers/2008_explicit_ssp/">More information</a> | <a href="/assets/papers/2008_explicit_ssp.pdf">Free PDF</a> | <a href="https://doi.org/10.1137/07070485X">Published version</a></span><div style="clear:both"></div>
-
-</div>
-
-<div class="pub filterable radiation-transport">
-<a href="/papers/Favorite2008/"><span class="pub-title">Surface and Volume Integrals of Uncollided Adjoint Fluxes and Forward-Adjoint Flux Products</span></a><br>
-<span class="pub-authors">Jeffrey A. Favorite, Keith C. Bledsoe,  and David I. Ketcheson</span>,
-<span class="pub-journal">Nuclear Science and Engineering</span> (2008)<br>
-<span class="pub-links"><a href="/papers/Favorite2008/">More information</a> | <a href="http://www.new.ans.org/pubs/journals/nse/a_9070">Paper</a> | <a href="https://doi.org/10.13182/nse163-73">Published version</a></span><div style="clear:both"></div>
 
 </div>
 
@@ -818,7 +818,7 @@ in Spectral and High Order Methods for Partial Differential Equations ICOSAHOM 2
 <a href="/papers/2014scipy/"><img src="/assets/paper_images/2014scipy.png" alt="Teaching numerical methods with IPython notebooks and inquiry-based learning" /></a>
 <a href="/papers/2014scipy/"><span class="pub-title">Teaching numerical methods with IPython notebooks and inquiry-based learning</span></a><br>
 <span class="pub-authors">David I. Ketcheson</span>,
- Available from http://conference.scipy.org/proceedings/scipy2014/ketcheson.htmlin {P}roceedings of the 13th {P}ython in {S}cience {C}onference. (2014)<br>
+in Proceedings of the 13th Python in Science Conference. (2014)<br>
 <span class="pub-links"><a href="/papers/2014scipy/">More information</a> | <a href="https://doi.org/10.25080/majora-14bd3278-004">Published version</a></span><div style="clear:both"></div>
 
 </div>

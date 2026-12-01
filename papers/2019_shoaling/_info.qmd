@@ -3,7 +3,7 @@
 ```{=html}
 <div class="paper-info">
 <img class="paper-image" src="/assets/paper_images/2019_shoaling.png" alt="Shoaling on Steep Continental Slopes: Relating Transmission and Reflection Coefficients to Green&#x27;s Law" />
-<p class="paper-venue"><span class="pub-journal">Pure and Applied Geophysics</span> (2019)</p>
+<p class="paper-venue"><span class="pub-journal">Pure and Applied Geophysics</span>, 177(3):1659--1674 (2020)</p>
 <p class="pub-links"><a href="https://doi.org/10.1007/s00024-019-02316-y">Published version</a> | <a href="https://arxiv.org/abs/1901.04148">arXiv version</a></p>
 <div style="clear:both"></div>
 </div>

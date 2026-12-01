@@ -2,8 +2,8 @@
 
 ```{=html}
 <div class="paper-info">
-<img class="paper-image" src="/assets/paper_images/kuzmin2020bound.png" alt="Bound-preserving convex limiting for high-order Runge-Kutta time discretizations of hyperbolic conservation laws" />
-<p class="paper-venue"><span class="pub-journal">Journal of Scientific Computing</span>, 91(21) (2022)</p>
+<img class="paper-image" src="/assets/paper_images/kuzmin2020bound.png" alt="Bound-preserving Flux Limiting for High-Order Explicit Runge–Kutta Time Discretizations of Hyperbolic Conservation Laws" />
+<p class="paper-venue"><span class="pub-journal">Journal of Scientific Computing</span>, 91(1):21 (2022)</p>
 <p class="pub-links"><a href="https://doi.org/10.1007/s10915-022-01784-0">Published version</a> | <a href="https://arxiv.org/abs/2009.01133">arXiv version</a></p>
 <div style="clear:both"></div>
 </div>

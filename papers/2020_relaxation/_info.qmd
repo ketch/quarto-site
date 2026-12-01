@@ -3,7 +3,7 @@
 ```{=html}
 <div class="paper-info">
 <img class="paper-image" src="/assets/paper_images/2020_relaxation.png" alt="General Relaxation Methods for Initial-Value Problems with Application to Multistep Schemes" />
-<p class="paper-venue"><span class="pub-journal">Numerische Mathematik</span>, 146 (2020)</p>
+<p class="paper-venue"><span class="pub-journal">Numerische Mathematik</span>, 146(4):875--906 (2020)</p>
 <p class="pub-links"><a href="https://doi.org/10.1007/s00211-020-01158-4">Published version</a> | <a href="https://arxiv.org/abs/2003.03012">arXiv version</a></p>
 <div style="clear:both"></div>
 </div>

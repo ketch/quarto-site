@@ -3,7 +3,7 @@
 ```{=html}
 <div class="paper-info">
 <img class="paper-image" src="/assets/paper_images/busaleh2024homogenized.png" alt="Homogenized equations for isentropic gas in a pipe with periodically-varying cross-section" />
-<p class="paper-venue"><span class="pub-journal">Communications in Mathematical Sciences</span> (2026)</p>
+<p class="paper-venue"><span class="pub-journal">Communications in Mathematical Sciences</span>, 24(4):1053--1071 (2026)</p>
 <p class="pub-links"><a href="https://doi.org/10.4310/cms.260326190256">Published version</a> | <a href="https://arxiv.org/abs/2410.05176">arXiv version</a></p>
 <div style="clear:both"></div>
 </div>
