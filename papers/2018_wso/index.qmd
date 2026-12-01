@@ -14,7 +14,7 @@ for Partial Differential Equations ICOSAHOM 2018*, pp. 453–463) and for
 [arXiv v2](https://arxiv.org/abs/1811.01285v2). Section, equation, theorem, and
 figure numbers are the same in both. Each error is in both versions.
 
-- Section 1, p. 453 (arXiv p. 1): "The true solution $y(t) = \phi(t)$ evolves on an
+- Section 1, p. 454 (arXiv p. 1): "The true solution $y(t) = \phi(t)$ evolves on an
   $O(1)$ time scale." This should read $u(t) = \phi(t)$.
 - Section 1, p. 455 (arXiv p. 2), sentence after Eq. (3): "In the non-stiff limit
   ($\zeta \ll 1$), a Neumann expansion yields
@@ -27,8 +27,9 @@ figure numbers are the same in both. Each error is in both versions.
 - Section 1, p. 455 (arXiv p. 2), proof of Theorem 1: "The conditions
   $\tau_2^{(2)} = \tau_2^{(3)} = 0$ then imply $a_{21} = a_{22} = c_2 = 0$, which
   would render the scheme reducible." These conditions imply only
-  $c_2 = a_{21} + a_{22} = 0$. The theorem still holds: with $c_1 = c_2 = 0$, the
-  second stage equals the first, so the scheme is reducible.
+  $c_2 = a_{21} + a_{22} = 0$; for example, $a_{21} = -1$, $a_{22} = 1$ satisfies
+  them. Applying the same argument to each later row shows that every $c_i = 0$,
+  which contradicts the quadrature condition $b^T c = 1/2$. The theorem still holds.
 - Section 2, p. 456 (arXiv p. 3), Theorem 2: "for all $\zeta > 0$" (in the title,
   the statement, and the proof) should read "for all $\zeta > 0$ for which
   $I - \zeta A$ is invertible".
