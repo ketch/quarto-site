@@ -28,8 +28,8 @@ is in both versions unless noted.
 - Section 4, p. 1444: "can be exactly be represented" should read "can be exactly
   represented". Journal version only.
 - Section 4, p. 1446 (arXiv p. 23), list of the local extrema of (4.5) at the end of the
-  section: the extrema of $x^{\min}_{100}$ are approximately $-7\cdot10^{-20}$,
-  $-1\cdot10^{-32}$, $-1\cdot10^{-50}$, $-3\cdot10^{-81}$, $5\cdot10^{-112}$,
-  $3\cdot10^{-63}$, $1\cdot10^{-40}$, and $8\cdot10^{-26}$.
+  section: the extrema of $x^{\min}_{100}$ are approximately $-6.6\cdot10^{-20}$,
+  $-1.2\cdot10^{-32}$, $-1.3\cdot10^{-50}$, $-2.7\cdot10^{-81}$, $5.3\cdot10^{-112}$,
+  $2.4\cdot10^{-63}$, $1.0\cdot10^{-40}$, and $8.1\cdot10^{-26}$.
 - References, p. 1455 (arXiv p. 35), Szegő (1924): "Eigenshaft" should read
   "Eigenschaft".
