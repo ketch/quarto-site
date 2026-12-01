@@ -38,9 +38,8 @@ Locations are given for the journal version (Journal of Computational Physics
    parameters".
 
 1. Section 4, p. 1767, sentence: "Clearly this class includes the 2N and 2R methods as
-   well as new methods." The class of Algorithm 3 includes the 2R methods but not the 2N
-   methods in general; for example, a three-stage 2N method with $A_3$, $A_4$ and all
-   $B_i$ nonzero cannot be written in the form of Algorithm 3. The same applies to the
+   well as new methods." The class of Algorithm 3 includes the 2R methods but not, in general,
+   the 2N methods. The same applies to the
    statement in Section 1 (p. 1764) that the general algorithm "includes the 2N and 2R
    algorithms as special cases". The new methods and their properties are unaffected.
 
