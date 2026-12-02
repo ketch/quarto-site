@@ -6,3 +6,93 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit avram2021review in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Mathematics 9(13):1513) and for
+[arXiv v1](https://arxiv.org/abs/2106.00384v1). Page numbers for the journal version
+are the printed "N of 14" numbers. Section and example numbers are the same in both.
+Equations, propositions, lemmas and remarks are numbered consecutively in the journal
+version and by section in arXiv (e.g., Eq. (29) is arXiv (3.21)). Each error is in both
+versions unless noted.
+
+1. Affiliations, p. 1: "david.ketcheson@kaust.edu.ma" should read
+   "david.ketcheson@kaust.edu.sa". Journal version only.
+
+1. Section 1, arXiv p. 2, sentence: "Like most papers nowadays, they do not recognize the
+   matrix-SIR particular case, and continue to reprove it (by the Jacobian,
+   next-generation matrix, ot Chavez-Feng-Huang methods for $\mathcal R$ [Mar15], or by
+   direct computations for the Feng formula), which have become superfluous once the
+   matrix-SIR particular case is recognized." Here "ot" should read "or". arXiv v1 only.
+
+1. Section 2, p. 2 (arXiv p. 4), item 2 of the list after Eq. (2), sentence: "the
+   equilibrium set of stable points is $(s, 0, 1-s)$, $s \in [0,1]$." These points are
+   all equilibria, but those with $s > 1/\mathcal R$ are not stable, since $i$ grows from
+   small positive values there (compare Proposition 1).
+
+1. Section 2, p. 3 (arXiv p. 5), item 4, sentence after Eq. (9): "accomodating" should
+   read "accommodating".
+
+1. Section 3, arXiv p. 6, Definition 3.1, item 6: $\widetilde V = (A\;\, W) \in
+   \mathbb R^{m+n}\times\mathbb R^n$ should read $\widetilde V \in \mathbb R^{n}\times
+   \mathbb R^{n+p}$ (an $n\times(n+p)$ matrix). arXiv v1 only.
+
+1. Section 3, p. 5 (arXiv p. 8), sentence: "The “epidemic dwell strucure” $(\vec\alpha,
+   A, \boldsymbol\beta)$ of examples with more complicated network structures for the
+   diseased may be constructed using Kronecker sums of the matrices defining each
+   component." Here "strucure" should read "structure".
+
+1. Section 3, p. 6 (arXiv p. 8), Example 1, Eq. (15) (arXiv (3.6)): this should read
+   $\mu(s,i) := \beta(s+i) - \gamma_i\ln(s) + \gamma_s\ln(i)$, and in the next line
+   $\tilde\gamma$ should be $\gamma_i/\gamma_s$. Eq. (16) is correct with these
+   definitions.
+
+1. Section 3, p. 6 (arXiv p. 9), Proposition 2 (arXiv: Proposition 3.4), item 1,
+   Eq. (20) (arXiv (3.11)): with the principal branch $L_0$, this formula holds only
+   while $s(t) \le 1/\mathcal R$; while $s(t) > 1/\mathcal R$ (before $Y$ reaches its
+   maximum) the branch $L_{-1}$ must be used. Eq. (24) is unaffected, since
+   $s_\infty < 1/\mathcal R$.
+
+1. Section 3, p. 7 (arXiv p. 9), Proposition 2 (arXiv: Proposition 3.4), item 3,
+   sentence: "The maximum value of $Y$ occurs for $s = \min[1/\mathcal R, 1]$." This
+   should read $s = \min[1/\mathcal R, s_0]$, since $s(t) \le s_0$ along a solution.
+   Accordingly, (22) requires $s_0\mathcal R > 1$, not just $\mathcal R > 1$.
+
+1. Section 3, p. 7 (arXiv p. 9), Proposition 2 (arXiv: Proposition 3.4), item 5,
+   Eq. (25) (arXiv (3.16)): the definition should read
+   $\vec J_s := \vec i(s) + \mathsf s(s)\,\vec\alpha$, where $\mathsf s(s)$ is the
+   susceptible fraction at time $s$. Eq. (26) is correct.
+
+1. Section 3, p. 7 (arXiv p. 10), Proposition 2 (arXiv: Proposition 3.4), item 7,
+   Eq. (28) (arXiv (3.20)): $i_0$ in the last expression should be $Y_0$, so that it
+   reads $Y_0 + \frac{H(s_0\mathcal R)}{\mathcal R}$.
+
+1. Section 3, p. 7 (arXiv p. 10), Proposition 2 (arXiv: Proposition 3.4), item 8,
+   Eq. (29) (arXiv (3.21)): the term $\mathcal R\,Y(t) = \vec i(t)V^{-1}\boldsymbol\beta$
+   in the numerator should be $\vec i(t)V\boldsymbol\beta$, so that the formula reads
+   $s(t) = \frac{y^2 + \vec i(t)V\boldsymbol\beta}{\vec\alpha\boldsymbol\beta\, y}$ with
+   $y = \vec i\boldsymbol\beta$. For the SIR model the printed formula gives
+   $s = i + 1/(\beta\gamma)$ instead of $s = i + \gamma/\beta$ from (9). When
+   $\vec\alpha\boldsymbol\beta = 0$, as in Examples 2, 4 and 5, the formula is undefined.
+
+1. Section 3, p. 8 (arXiv p. 10), Example 2, display after "so that": the vector printed
+   as $\boldsymbol b$ is the transmission vector $\boldsymbol\beta = (0, \beta)^\top$,
+   and $W$ should be the column vector $(0, \gamma)^\top$, since $W$ is $n\times p =
+   2\times 1$.
+
+1. Section 4, p. 8 (arXiv p. 11), Figure 2 caption: "the remaining yellow dashed flows"
+   should read "the remaining purple dashed flows"; the flows of $W$ are drawn as purple
+   dashed arrows.
+
+1. Section 5, p. 11 (arXiv: Section 5.1, p. 15), Eq. (36) (arXiv (5.6)), second line:
+   $\sum_{k=1}^n y_k$ should read $\sum_{k=1}^n i_k$, the sum of the components of
+   $\vec i$.
+
+1. Section 5, p. 12 (arXiv: Section 5.1, p. 16), proof of Lemma 2(a) (arXiv: Lemma 5.2
+   a)), Eq. (43) (arXiv (5.13)): the factor $1/\bar\beta$ should be removed, so that
+   $\frac{da}{dt} = -\frac{\vec i(t)\boldsymbol\beta}{s(t)^2}\left(\sum_k s_k(t)\sum_k
+   \beta_k^2 s_k(t) - \left(\sum_k \beta_k s_k(t)\right)^2\right)$. The conclusion that
+   $a$ is non-increasing is unaffected.
+
+1. References, p. 13 (arXiv p. 18), Ref. [23] (arXiv: [Ivo17]): the authors are
+   D. Ngom, B. Ivorra, and Á. M. Ramos.
