@@ -6,3 +6,28 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2020_assessing in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Wellcome Open Research 5:117). Page numbers
+are those printed on the article PDF ("Page N of 15").
+
+1. Methods, Data, p. 3, Figure 1: the horizontal axis label should read "Population
+   (millions)", not "Population (thousands)".
+
+1. Methods, Sensitivity analysis, p. 6: "coefficient of variation 0.45 days" should read
+   "coefficient of variation 0.45"; a coefficient of variation has no unit. The same
+   correction applies to the captions of Figure 9 (p. 9) and Table 2 (p. 11).
+
+1. Results, pp. 6 and 10: "We observe the adjusted CFRs obtained with the data from Spain
+   are smaller than the CFRs obtained by Verity et al. for all except the oldest two
+   groups, and the confidence intervals for the CFRs of Spain are much smaller due to the
+   use of a larger dataset." According to Table 1, the adjusted CFRs are smaller than
+   those of Verity et al. for all groups except males 70–79 and both sexes 80+; females
+   70–79 (4.41 and 5.03, versus 8.61) are also smaller.
+
+1. Data availability, Underlying data, p. 12: in the descriptions of
+   ccaa_covid19_casos2020-05-14.csv and ccaa_covid19_fallecidos2020-05-14.csv, "17
+   regions of Spain" should read "19 regions of Spain" (the 17 autonomous communities and
+   the autonomous cities of Ceuta and Melilla). Both files have 19 rows, and all of them
+   are summed to obtain the national totals.
