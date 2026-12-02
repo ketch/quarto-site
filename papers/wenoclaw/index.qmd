@@ -6,3 +6,37 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit wenoclaw in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Hyperbolic Problems: Theory, Numerics,
+Applications, Springer, 2008, pp. 609–616).
+
+1. Section 2.1, p. 610: in the sentence "If the Godunov flux at $x_{i+\frac12}$ is then
+   obtained by solving a Riemann problem with left and right states $q^-_{i-\frac12}$
+   and $q^+_{i-\frac12}$, respectively, the resulting semidiscrete approximation (4) is
+   accurate to order p.", $x_{i+\frac12}$ should read $x_{i-\frac12}$.
+
+1. Section 2.1, p. 611, Eqs. (11)–(12): the upper limit of the sums should be $M_w$, the
+   number of waves defined in (7), not $m$.
+
+1. Section 2.2, p. 612, Eq. (20): the factor $\frac12$ should be $\frac14$, so that the
+   minmod reconstruction reads
+   $\phi^\pm = \mp\frac14\left(1+\mathrm{sgn}(\theta_{I-\frac12})\right)\min(1,|\theta_{I-\frac12}|)$.
+   As printed, for linear data ($\theta_{I-\frac12}=1$) the formula gives
+   $q^+_{i-\frac12} = Q_{i-1}$ and $q^-_{i-\frac12} = Q_i$ instead of the interface value.
+
+1. Section 2.2, p. 613, Eq. (21): $\phi^\pm$ should read $\phi^+$.
+
+1. Section 2.2 (Transmission-Based Reconstruction), p. 614: in the sentence "In the case
+   of acoustics, this has the interpretation of taking waves approaching the interface
+   $i+\frac12$ and comparing the part of each that would be transmitted through that
+   interface.", $i+\frac12$ should read $i-\frac12$.
+
+1. References, p. 616, Ref. [1]: the author field "C.-W.S.B. Cockburn, C. Johnson and
+   E. Tadmor" is garbled. The cited chapter (pp. 325–432) is by C.-W. Shu, in the volume
+   by B. Cockburn, C. Johnson, C.-W. Shu and E. Tadmor.
+
+1. References, p. 616, Refs. [2] and [9]: "SIAM Journal of Scientific Computing" and
+   "SIAM Journal of Numerical Analysis" should read "SIAM Journal on Scientific
+   Computing" and "SIAM Journal on Numerical Analysis".
