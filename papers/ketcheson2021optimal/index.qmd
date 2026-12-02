@@ -6,3 +6,88 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit ketcheson2021optimal in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Math. Biol. 83:7, 2021), using its printed
+page numbers ("Page N of 21"), and for [arXiv v3](https://arxiv.org/abs/2004.08848v3).
+arXiv page numbers are given only where they differ. Section, equation, lemma, theorem, and
+figure numbers are the same in both. Each error is in both versions unless noted.
+
+1. Section 1, p. 2, and Section 5, p. 17: the citation "Ying et al. (2020)" should read
+   "Liu et al. (2020)". Journal version only.
+
+1. Section 1.1, p. 4: the citation "Lenhart and Feng (2002)" should read "Jung et al.
+   (2002)". Journal version only.
+
+1. Section 1.1, p. 4, and Section 4, p. 14: "Hamilton-Jacobi-Belmman" and
+   "Hamiltion-Jacobi-Bellman" should read "Hamilton-Jacobi-Bellman".
+
+1. Section 2.2, p. 6, proof of Lemma 1: "Dividing (1b) by (1a)" should read "Dividing (2b)
+   by (2a)".
+
+1. Section 2.3, p. 7 (arXiv p. 6), Eqs. (11c) and (11d): a closing parenthesis is missing;
+   $(-x_\infty(x(T),y(T),\sigma_0)$ should read $(-x_\infty(x(T),y(T),\sigma_0))$.
+
+1. Section 2.4, p. 8, definition of the bang-bang control: the second case, $0$ for
+   $x = \sigma_0$, should read $0$ for $x = 1/\sigma_0$.
+
+1. Section 3, p. 10 (arXiv p. 9), proof of Lemma 3, Eq. (18): this should read
+   $\lambda_2'(t) = (\lambda_1-\lambda_2)\gamma\sigma x + \lambda_2\gamma = \lambda_2\gamma$.
+   Together with $\lambda_1' = \lambda_2'$ on the interval, this gives
+   $\lambda_1 = \lambda_2 = 0$ there. That $\lambda_1 = \lambda_2$ (indeed
+   $\lambda_1 = \lambda_2 = 0$) on all of $[0,T]$ then follows from uniqueness of solutions
+   of the linear equations (11a)–(11b) with $L=0$, not from continuity, and contradicts
+   $\lambda_2(T) \ne 0$. Lemma 3 still holds.
+
+1. Section 3, p. 10 (arXiv p. 9), statement of Lemma 4: the hypothesis should read
+   $x_\infty(x_0,y_0,\sigma_0) \le x_\infty(x_1,y_1,\sigma_0)$. By Lemma 1, $(x_1,y_1)$
+   cannot be reached otherwise (except with equality).
+
+1. Section 3, p. 10 (proof of Lemma 4), pp. 12 and 14, and the captions of Figs. 4–9
+   (pp. 12–17): the symbol $\beta$ is not defined. It denotes the contact rate
+   $\beta = \gamma\sigma_0$, so that $\beta = 0.3$, $\gamma = 0.1$ means $\sigma_0 = 3$.
+
+1. Section 3, p. 12, sentence: "Suppose that in place of (3) we impose
+   $\sigma_\textup{min} \le \sigma(t) \le \sigma_0$." The constraint replaced is
+   $0 \le \sigma(t) \le \sigma_0$ in (4) and (6), not (3), which still holds.
+
+1. Section 4, pp. 14–15: the text says that the solutions in this section were computed
+   from the HJB equations (26) and (28) with PyClaw, and "checked in each case against
+   solutions of the BVP given in Sect. 2.3" (see also Section 1.1, p. 4: "Here the results
+   are based on solutions of the relevant Hamilton-Jacobi-Bellman equation"). In the
+   reproducibility repository (Ketcheson 2021), Figs. 7–9 are instead plotted from
+   numerical solutions of the BVP of Section 2.3 (function `solve_pmp`). The notebook runs
+   the HJB solver only for the parameters of Figs. 6–8, does not use its output in any
+   figure, and has no HJB run for Fig. 9. For Figs. 8 and 9 the BVP solved by the code also
+   differs from that of Section 2.3 (next item).
+
+1. Sections 4.2 and 5, pp. 16–19 (arXiv pp. 16–20), Figs. 8–12: in the code that produced
+   these figures (function `solve_pmp` in `code/SIR_control.py` of the reproducibility
+   repository), the adjoint equation (11b) contains the term $-c_3\, g(y-y_{max})$ instead
+   of $-\partial L/\partial y = -c_3\, g'(y-y_{max})$. The computed solutions therefore do
+   not satisfy the necessary conditions (11)–(14) for the stated running cost
+   $L = c_2(1-\sigma/\sigma_0)^2 + c_3 g(y-y_{max})$, and Figs. 8–12 and their
+   descriptions need to be recomputed. Figs. 1–7 ($c_3 = 0$) and the results of
+   Sections 2 and 3 are unaffected.
+
+1. Section 5, p. 17, sentences: "The value of $c_3/N$ should be equal to the increase in
+   probability of a given infected person dying because of the lack of medical care. We
+   take $c_3 = N\eta$, where the fatality ratio in the absence of medical care is
+   $\alpha + \eta$." The running cost is integrated over time in days, so with
+   $c_3 = N\eta$ the term $\int_0^T c_3 g(y-y_{max})\,dt$ counts each infected person in
+   excess of $y_{max}$ once per day of infection (about $1/\gamma = 10$ days). To match the
+   stated rationale (and like $c_2 = N\epsilon/d$, a cost per day), $c_3$ should be
+   $N\eta\gamma$. The examples in Figs. 10–12 therefore weight hospital overflow 10 times
+   more than this rationale gives.
+
+1. Section 5, p. 19 (arXiv p. 18), sentence: "In this case a more mild control is applied,
+   peaking at about 35% contact reduction and concentrated around the time of the
+   infection peak." Fig. 12(a) shows a minimum of $\sigma/\sigma_0$ of about 0.45, i.e.,
+   about 55% contact reduction.
+
+1. Section 5, p. 19 (arXiv p. 20), caption of Fig. 12: $\epsilon = 0.5$ should read
+   $\epsilon = 1$, as in the text and in the code that produced the figure.
+
+1. References, p. 20: the entry "Fister KR, Suzanne L, Scott MJ (1998)" should read
+   "Fister KR, Lenhart S, McNally JS (1998)". Journal version only.
