@@ -6,3 +6,61 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit ranocha2021optimized in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Appl. Math. Comput.
+4(4):1191–1228) and for [arXiv v2](https://arxiv.org/abs/2104.06836v2). Section,
+algorithm, and main-text table numbers are the same in both. Equations are numbered
+consecutively in the journal version and by section in arXiv, and the appendix
+Tables B1–B6 are Tables 12–17 in arXiv. Each error is in both versions.
+
+1. Section 2, p. 1193 (arXiv p. 3), Eq. (3) (arXiv: Eq. (2.3)), last line: the final
+   term is missing the factor $\Delta t_n$; it should read
+   $\Delta t_n \widehat{b}_{s+1} f(t_{n+1}, u^{n+1})$, as in Algorithms 1 and 2.
+
+1. Section 2.1, p. 1195 (arXiv p. 4), Algorithm 1, line computing $\widehat{u}^{n+1}$:
+   since $\delta_1, \dots, \delta_s$ are already used in the loop, this line should read
+   $\widehat{u}^{n+1} \gets (S_2 + \delta_{s+1} S_1 + \delta_{s+2} S_3) / \bigl(\sum_{i=1}^{s+2} \delta_i\bigr)$.
+
+1. Section 2.1, p. 1195 (arXiv p. 4), Algorithm 2, loop body: the update of $S_4$ must
+   use $f(t_n + c_i \Delta t_n, S_1)$ evaluated with the value of $S_1$ before the
+   update of $S_1$ in the preceding line (for example, by swapping these two lines).
+
+1. Section 4, p. 1200 (arXiv p. 9), Eq. (11) (arXiv: Eq. (4.2)): the entries
+   $\frac{zR'(z)}{R(z)}$ and $\frac{zE'(z)}{E(z)}$ of the Jacobian $J(z)$ should be
+   their real parts, $\mathrm{Re}\,\frac{zR'(z)}{R(z)}$ and
+   $\mathrm{Re}\,\frac{zE'(z)}{E(z)}$, since the recursion is for the real quantities
+   $\log|u^n|$ and $\log \Delta t_n$. The stability results reported in the paper
+   agree with the corrected formula.
+
+1. Section 7.1, p. 1212 (arXiv p. 19), Eq. (19) (arXiv: Eq. (7.2)): $\mathcal{V}(x_1)$
+   should read $\mathcal{V}(x)$ throughout.
+
+1. Section 7.2, p. 1213 (arXiv p. 20), sentence: "The model crank chord is
+   $\ell = 557.1$ mm, the wing span is $77.89\ell$, and the fuselage length is
+   $f = 8.69\ell$." The wing span should read $6.10\ell$ (nominally 3397.2 mm).
+
+1. Section 7.2, p. 1215 (arXiv p. 21), sentence: "However, it was significantly less
+   efficient than the error-based controller with a conservative tolerance of
+   $10^{-8}$; the CFL controller used ca. 50% more RHS evaluations and wall-clock
+   time." According to Table 8, the CFL controller used about twice as many RHS
+   evaluations and twice the wall-clock time (ca. 100% more).
+
+1. Appendix B, pp. 1221–1224 (arXiv pp. 27–29), Tables B1–B6 (arXiv: Tables 12–17),
+   column $\beta_i$: this column contains the Butcher weights $b_i$, not the
+   low-storage coefficients $\beta_i$ of Algorithms 1 and 2. With the printed values,
+   Algorithm 2 does not give a consistent method. The correct $\beta_i$ are the
+   subdiagonal entries $\beta_{i+1,i}$ of the matrices `beta` in the coefficient files
+   of the [accompanying repository](https://github.com/ranocha/Optimized-RK-CFD). For
+   example, for Table B1 they are 2.3002850628781543e-01, 3.0214578924541696e-01,
+   8.0256010394727040e-01, 4.3621589976376296e-01, 1.1292684944702953e-01. The
+   numerical results are unaffected.
+
+1. Appendix B, pp. 1221–1224 (arXiv pp. 27–29), Tables B2, B4, and B6 (arXiv: Tables
+   13, 15, and 17), FSAL methods: the weight $\widehat{b}_{s+1}$ used in Algorithm 2 is
+   missing. It is $1 - \sum_{i=1}^{s} \widehat{b}_i$, namely 1.020760551185952e-01
+   (Table B2), 4.955424859358438e-02 (Table B4), and 4.529095628204897e-02 (Table B6).
+
+1. References, p. 1225 (arXiv p. 30), ref. [16]: the author "Christopher, L.R." (arXiv:
+   "L. R. Christopher") should read "Rumsey, C.L.".
