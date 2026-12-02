@@ -26,9 +26,7 @@ Locations are given for the journal version (Nucl. Sci. Eng. 163(1):73–84).
 
 1. Section VI.B, p. 83, Table VII, row $k = 10$, $\langle\psi^*,\psi\rangle_{S_k}$: the
    stochastic value $8.04507\times10^{-11}$ and the Difference $-0.008\%$ are inconsistent
-   by Eq. (45), which gives $-0.015\%$ from the printed values. The ratio
-   $\langle\psi^*,\psi\rangle/\langle\psi^*\rangle$ in the other columns of Tables VI and
-   VII suggests that the stochastic value should be about $8.0457\times10^{-11}$.
+   by Eq. (45), which gives $-0.015\%$ from the printed values.
 
 1. References, p. 84, Ref. 1: the year of *Principles of Radiation Shielding* should be
    1984.
