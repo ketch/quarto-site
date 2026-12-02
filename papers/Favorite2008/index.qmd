@@ -6,3 +6,29 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit Favorite2008 in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Nucl. Sci. Eng. 163(1):73–84).
+
+1. Section II, p. 74, Eq. (11): the attenuation factor in both integrands should run from
+   the source point $r'$ to the exit point $r_+$, toward the detector:
+   $e^{-\alpha(r', r_+, \hat\Omega)}$ and $e^{-\Sigma_{t,n}(r' - r_+)}$. The final
+   expression $q_n(1-e^{-\Sigma_{t,n}d_n})/\Sigma_{t,n}$ is unaffected.
+
+1. Section III.B, p. 77, Eq. (26), third line: the exponent in the first term should read
+   $-\Sigma_{t,k}(r_{k-}-r)$.
+
+1. Section III.B, p. 77, Eq. (27): the quantity defined there is $4\pi$ times the angular
+   flux at $r_{k-}$ (compare Eq. (12), which has the factor $1/(4\pi)$), not the angular
+   flux as stated after the equation. Eqs. (26), (29), (32), and (33) are correct with
+   $\psi(r_{k-},\hat\Omega)$ as defined in Eq. (27), and the results are unaffected.
+
+1. Section VI.B, p. 83, Table VII, row $k = 10$, $\langle\psi^*,\psi\rangle_{S_k}$: the
+   stochastic value $8.04507\times10^{-11}$ and the Difference $-0.008\%$ are inconsistent
+   by Eq. (45), which gives $-0.015\%$ from the printed values. The ratio
+   $\langle\psi^*,\psi\rangle/\langle\psi^*\rangle$ in the other columns of Tables VI and
+   VII suggests that the stochastic value should be about $8.0457\times10^{-11}$.
+
+1. References, p. 84, Ref. 1: the year of *Principles of Radiation Shielding* should be
+   1984.
