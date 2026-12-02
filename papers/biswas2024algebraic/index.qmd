@@ -6,3 +6,101 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit biswas2024algebraic in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Numer. Anal. 62(1):48–72) and for
+[arXiv v2](https://arxiv.org/abs/2204.03603v2). Section, theorem, lemma, corollary,
+remark, example, and footnote numbers are the same in both. Equations are numbered by
+section in the journal version and consecutively on arXiv, and the reference numbers
+differ; both are given where needed. Each error is in both versions.
+
+1. Section 1.1, p. 49 (arXiv p. 2): in "Conditions (1.4) were first introduced in the
+   context of Rosenbrock W- (ROW) methods, and referred to as parabolic order conditions
+   [27, 28]; see section 2.4." (arXiv: "see §8"), the cross-reference should be to
+   section 2.3.
+
+1. Section 2.2, p. 51 (arXiv p. 4), Eq. (2.5) (arXiv: Eq. (9)): the sign in front of the
+   sum should be $+$, so that the local error reads
+   $\vec{\delta}_{\Delta t}(t_n) = \sum_{k \geq 1} \frac{(\Delta t)^{k}}{(k-1)!} W_k(z) \phi^{(k)}(t_n) + \mathcal{O}(\Delta t^{p+1})$.
+   Nothing later depends on the sign.
+
+1. Section 2.3, p. 53 (arXiv p. 5): in the sentence "By expanding terms like
+   $z\vec{b}^T(I - zA)\vec{\tau}^{(k)}$ in the variable $H = z/(1-z\gamma)$ (which is
+   possible only for SDIRK methods), Scholz developed B-convergence order barriers (up to
+   order 4) for ROW methods and demonstrated that the weaker conditions are compatible
+   with ROW (SDIRK) structures by constructing schemes with up to $p = q = 4$ in (2.7)."
+   (arXiv: "in (11)"), the expression should read $z\vec{b}^T(I - zA)^{-1}\vec{\tau}^{(k)}$.
+
+1. Section 3, p. 53 (arXiv p. 6), Remark 3.3: "When $p = s + 1 - \sigma$" should read
+   "When $p = s - \sigma$". With $p = s + 1 - \sigma$, Theorem 3.2 gives $q \le 1$
+   ($q \le 2$ for GEDIRK schemes), not the stated limits $q \le 3$ and $q \le 4$. The
+   sharp examples cited from section 7 have $p = s - \sigma$.
+
+1. Section 3.3, p. 56 (arXiv p. 9), proof of Lemma 3.10: "a linear combination of
+   $A\vec{c}^{\,k} \in \mathcal{K}(V)$ and $\vec{c}^{\,k+1} \in \mathcal{K}(V)$" should
+   read "a linear combination of $A\vec{c}^{\,k-1} \in \mathcal{K}(V)$ and
+   $\vec{c}^{\,k} \in \mathcal{K}(V)$".
+
+1. Section 3.3, p. 58 (arXiv p. 10), proof of Theorem 3.11(c): the definition should read
+   $\alpha(x) := \gamma(x) + \beta'(x)$; only with the plus sign does
+   $\alpha(x)P_C(x) = \frac{d}{dx}(\beta(x)P_C(x)) + 1$ follow from
+   $\gamma(x)P_C(x) = \beta(x)P_C'(x) + 1$.
+
+1. Section 3.3, p. 58 (arXiv p. 11), heading and first sentence of the proof of the main
+   result: both occurrences of "Theorem 3.2" should read "Theorem 3.1" (parts (1)–(3)
+   proved there belong to Theorem 3.1; Theorem 3.2 is proved in section 3.4).
+
+1. Section 3.4, p. 58 (arXiv p. 11), definition of the truncation map
+   $[\cdot]_j : \mathbb{R}^s \to \mathbb{R}^j$: "to isolate the top $s$ components of
+   $\vec{c}$" should read "to isolate the top $j$ components of $\vec{c}$".
+
+1. Section 3.4, p. 59 (arXiv p. 12), proof of Theorem 3.2: "When $q \geq 2n_c - 1$"
+   should read "When $q \leq 2n_c - 1$", the hypothesis of Theorem 3.2.
+
+1. Section 4, p. 61 (arXiv p. 14), Corollary 4.5: the bound for diagonally implicit
+   schemes should read $\deg(P) \le \dim(K_q) \le s - p + 1 - \sigma$, which follows
+   from (3.3) and (3.7) (arXiv: (14) and (18)). As printed, the bound fails
+   for $\sigma = 0$; for example, for the implicit midpoint rule it would give
+   $0 \le -2$.
+
+1. Section 5, p. 62 (arXiv p. 15): "the basis $\{Q_1, \dots, Q_d\}$" should read "the
+   basis $\{Q_0, \dots, Q_d\}$".
+
+1. Section 6, p. 65 (arXiv p. 18), footnote 7: the reduced scheme should read
+   $a_{ij}^* = \sum_{k \in S_j} a_{\ell k}$ for any $\ell \in S_i$, and
+   $b_j^* = \sum_{k \in S_j} b_k$.
+
+1. Section 6, p. 66 (arXiv p. 19), proof of Lemma 6.5(c), case (ii): "if $c_j = 0$"
+   should read "if all $c_j \neq 0$"; case (iii) treats $c_j = 0$.
+
+1. Section 7, p. 67 (arXiv p. 20), Example 7.3: "The bound in Theorem 3.1 can be sharp
+   for both stiffly accurate schemes and EDIRKs." should refer to Theorem 3.2.
+
+1. Section 7, p. 67 (arXiv p. 20), Example 7.4: "$q = p$" should read "$q = s$". The
+   weak stage order of the $s$-stage Gauss–Legendre method is $s$ (by Theorem 3.1(1),
+   $q \le 2s - 1 < p$). With $q = s$ the bound of Theorem 3.1 still holds with equality,
+   so the conclusion of the example is unaffected.
+
+1. Section 8, p. 68 (arXiv p. 21): "the fewest stages $s \sim \frac{2}{3}p$" should
+   read "the fewest stages $s \sim \frac{3}{2}p$".
+
+1. Appendix A, p. 68 (arXiv p. 22), end of the proof of Theorem 4.2:
+   $\mathrm{char}_{A_{WW}}(x)\,\mathrm{char}_{A_{VV}}(x)$ should read
+   $\mathrm{char}_{A_{UU}}(x)\,\mathrm{char}_{A_{VV}}(x)$, since $p(x)$ is the minimal
+   polynomial of $A_{UU}$.
+
+1. Appendix B, p. 70 (arXiv p. 23): the linear system for the coefficients is misstated.
+   Writing $Q_n(x) = x^n + \theta_{n-1}x^{n-1} + \dots + \theta_0$, orthogonality gives
+   $\mathbf{H}_n(m)(\theta_0, \dots, \theta_{n-1})^T = \vec{h}_n$ with
+   $\vec{h}_n = -(1/(m+n)!, \dots, 1/(m+2n-1)!)^T$, and $\lambda_n(m) = \theta_{n-1}$.
+   The printed unknown vector $(\lambda_0(m), \dots, \lambda_n(m))^T$ and right-hand side
+   ending in $1/(m+2n+1)!$ do not match the $n \times n$ matrix
+   $\mathbf{H}_n(m)$. The resulting formulas for $\lambda_n(m)$ are correct.
+
+1. References, p. 71, [10] (arXiv p. 24, [11]): the book *Numerical Methods for Ordinary
+   Differential Equations* (2nd ed., Wiley, 2008) is by J. C. Butcher alone; "and
+   N. Goodwin" should be removed (arXiv also: "volume 2" should read "2nd ed.").
+
+1. References, p. 71, [30] (arXiv p. 25, [32]): Petersen's *Linear Algebra*
+   (Undergraduate Texts in Mathematics, Springer) was published in 2012, not 2021.
