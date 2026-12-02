@@ -6,3 +6,113 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit busaleh2024homogenized in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Math. Sci. 24(4):1053–1071) and for
+[arXiv v2](https://arxiv.org/abs/2410.05176v2). Section and equation numbers are the same
+in both. Figures 3.1 and 4.1–4.4 of the journal version are Figures 2 and 3–6 of arXiv v2,
+and the Appendix is Appendix A in arXiv v2. Each error is in both versions unless noted.
+
+1. Section 1, arXiv p. 2: "Santosa & and Symes" should read "Santosa and Symes". arXiv v2
+   only.
+
+1. Section 2.1, p. 1056 (arXiv p. 3), sentence: "The functions $q^{(i)}$ and $\rho^{(i)}$
+   are assumed to be sufficiently regular and periodic with respect to $y$, with period
+   $\delta$, in order to avoid the appearance of secular terms in what follows." Since
+   $y = x/\delta$, the period in $y$ is 1. Similarly, in Section 2.3.3, p. 1058 (arXiv
+   p. 5), $\int_\delta a^{-3}a_y\,dy = 0$ should read $\int_0^1 a^{-3}a_y\,dy = 0$.
+
+1. Section 2.3.4, p. 1058 (arXiv p. 6), Eq. (2.17b), and p. 1059 (arXiv p. 7), Eq. (2.20b):
+   a closing parenthesis is missing in the denominator $\rho^{(0)}(P'(\rho^{(0)})^2$, which
+   should read $\rho^{(0)}(P'(\rho^{(0)}))^2$.
+
+1. Section 2.3.4, p. 1059 (arXiv p. 6), Eq. (2.19a): both terms inside the $\delta$
+   bracket should have a plus sign, so that it reads
+   $\delta\left(\frac{2\langle a[\![a^{-3}a_y]\!]\rangle}{\langle a^{-1}\rangle\rho^{(0)}\langle a\rangle}\underline{q}\,\underline{\rho}_x + \frac{\langle a[\![a^{-1}]\!]\rangle}{\langle a^{-1}\rangle\langle a\rangle^2}\underline{q}_{xx}\right)$.
+   Equation (2.21a) has the correct signs.
+
+1. Section 2.3.5, p. 1060 (arXiv p. 8), Eq. (2.21b): the $\delta^2$ bracket is missing the
+   term $-\frac{P'''(\rho^{(0)})}{2\langle a^{-1}\rangle}\underline{\rho}^2\underline{\rho}_x$,
+   which comes from the $P'''$ term of the Taylor expansion (2.6). (For constant $a$, it
+   is the term obtained by expanding $P'(\rho^{(0)}+\delta\underline{\rho})\underline{\rho}_x$
+   to second order in $\delta$.) The same term is missing from (2.22b) (p. 1060, arXiv
+   p. 8) and from (3.2b) (p. 1061, arXiv p. 9).
+
+1. Section 2.3.5, p. 1060 (arXiv p. 8), Eq. (2.22), and Section 3, p. 1061 (arXiv p. 9),
+   Eq. (3.2): these leave out three terms of (2.21), namely $\delta\alpha_2\underline{q}_{xx}$
+   in the first equation and $\delta\beta_4\underline{\rho}_{xx}$ and
+   $\delta^2\beta_{10}\underline{\rho}\,\underline{\rho}_{xx}$ in the second, with
+   $\alpha_2$, $\beta_4$, $\beta_{10}$ as defined in the Appendix. All three are
+   proportional to $C_1$, so they vanish for the cross-sections used in Section 4.
+
+1. Section 2.3.5, p. 1061 (arXiv p. 8): "We conclude this session" should read "We conclude
+   this section".
+
+1. Section 3, p. 1061 (arXiv p. 9), Eq. (3.1): by (2.13), $\underline{\rho}$ is the
+   averaged perturbation of the density from $\rho^{(0)}$, so linearizing about the state
+   $(\rho^{(0)},0)$ means $\underline{\rho} = \epsilon\overline{\rho}$, not
+   $\underline{\rho} = \rho^{(0)} + \epsilon\overline{\rho}$. The terms
+   $\delta\beta_3\rho^{(0)}$ should then be removed from (3.3b), (3.5b), the matrix $M$,
+   (3.6), (3.8b), (3.9), and the Taylor expansion of $\omega(k)$ on p. 1063 (arXiv p. 10).
+   The stability conclusion is unaffected.
+
+1. Section 3, p. 1062 (arXiv p. 10), sentence: "Recall that in Section 2.3.5 we modified
+   the original homogenized Equations (2.20) by exchanging t-derivatives for
+   x-derivatives, for instance replacing a $q_{ttt}$ term by one involving $\rho_{xxx}$."
+   Equations (2.20) give the correctors $q^{(3)}$ and $\rho^{(3)}$; the equations that were
+   modified are the $\mathcal{O}(\delta^3)$ averaged equations of Section 2.3.5, which are
+   not displayed.
+
+1. Section 3, p. 1062 (arXiv p. 10), sentence: "Specifically, $-\frac{1}{\langle a\rangle}$,
+   $-\frac{P'}{\langle a^{-1}\rangle}$, and $\beta_3$ depend only on $\langle a\rangle$ and
+   the derivatives of the pressure, all of which are positive." The last two depend on
+   $\langle a^{-1}\rangle$, and all three quantities are negative ($\beta_3 =
+   -P''/\langle a^{-1}\rangle$). Since $-\frac{1}{\langle a\rangle}$ and
+   $-\frac{P'}{\langle a^{-1}\rangle} + \delta\beta_3\rho^{(0)}$ are both negative, their
+   product is positive, as claimed.
+
+1. Section 3, p. 1062 (arXiv p. 10), sentence: "For the numerator, we can show that both
+   $C_9$ and $C_{11}$ are negative." This should read "For the denominator", since $C_9$
+   and $C_{11}$ enter (3.9) only through $\alpha_5$ and $\beta_{11}$.
+
+1. Section 4.1, p. 1063 (arXiv p. 11), Eq. (4.1): $\alpha_{5b}$ and $\beta_{11b}$ are not
+   defined. By (2.22), $\alpha_{5b} = -\langle a\rangle\delta^2\alpha_5$ and
+   $\beta_{11b} = -\frac{\langle a^{-1}\rangle}{P'}\delta^2\beta_{11}$.
+
+1. Section 4.2, p. 1064 (arXiv p. 12), update formula: with capacity-form differencing for
+   (4.3), this should read
+   $V^{n+1}_i = V^n_i - \frac{\Delta t}{a_i\Delta x}\left(\mathcal{A}^+\Delta V_{i-1/2} + \mathcal{A}^-\Delta V_{i+1/2}\right)$.
+
+1. Section 4.2, p. 1064 (arXiv p. 12), Eq. (4.5b): the sum should be over
+   $p: s^p_{i+1/2} < 0$.
+
+1. Section 4.2, p. 1065 (arXiv p. 12), sentence: "The terms $\mathcal{A}^-\Delta V_{i+1/2}$
+   and $\mathcal{A}^+\Delta V_{i-1/2}$ represent the contributions to the cell average
+   $V_i$ due to right-going waves from $x_{i-1/2}$ and left-going waves from $x_{i+1/2}$,
+   respectively." The two terms are in the wrong order: $\mathcal{A}^-\Delta V_{i+1/2}$
+   comes from left-going waves from $x_{i+1/2}$, and $\mathcal{A}^+\Delta V_{i-1/2}$ from
+   right-going waves from $x_{i-1/2}$.
+
+1. Section 4.2, p. 1065 (arXiv pp. 12–13), sentence: "In order to determine which wave(s)
+   contribute to each fluctuation in (4.5), we also need approximate speeds, for which we
+   use the corresponding eigenvalues of $A_{i-1/2}$:" The speeds displayed after this
+   sentence are not the eigenvalues of $A_{i-1/2}$, which are
+   $\tilde{a}\left(\tilde{m}/\tilde{\rho} \mp \sqrt{P'(\tilde{\rho})}\right)$; they are the
+   minimum and maximum of the characteristic speeds of the left and right states.
+
+1. Section 4.3.1, p. 1067 (arXiv: Figure 4, p. 15), caption of Fig. 4.2: the initial data
+   of the second experiment are given by (4.9), not (4.8); the cross-section is (4.8a).
+   Similarly, in Section 4.3.2, p. 1068 (arXiv: Figure 6, p. 17), caption of Fig. 4.4: the
+   initial data are given by (4.11), and the cross-section is (4.10a).
+
+1. Section 4.3.2, p. 1068 (arXiv p. 14): "smaller variations relative to the average fluid
+   depth" should read "smaller variations relative to the average cross-sectional area".
+
+1. Appendix, p. 1069 (arXiv: Appendix A, p. 16), definition of $C_{13}$: this should read
+   $C_{13} = \rho^{(0)}C_3$, as follows from comparing (2.19a) with (2.21a). As printed, the
+   coefficients that involve $C_{13}$ are wrong when $\rho^{(0)} \ne 1$.
+
+1. References, arXiv p. 19: in reference [8], "R. J. LeVeque and H. Yong Darryl" should
+   read "R. J. LeVeque and D. H. Yong", and in reference [12], "M. Q. de Luna" should read
+   "M. Quezada de Luna". arXiv v2 only.
