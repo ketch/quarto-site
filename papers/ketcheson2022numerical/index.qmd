@@ -6,3 +6,71 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit ketcheson2022numerical in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Int. J. Numer. Meth. Fluids 94(6):655–677)
+and for [arXiv v1](https://arxiv.org/abs/2103.09664v1). Section numbers are the same in
+both. Equation and figure numbers differ, because the journal version adds equations
+and figures; for example, journal Eq. (33) is arXiv Eq. (30), and journal Figure 7 is
+arXiv Figure 5. Each error is in both versions unless noted.
+
+1. Section 2.2, p. 658 (arXiv p. 4), sentence after Eq. (9): the intermediate state
+   should be $Q_{i-1/2}$, not $u_{i-1/2}$.
+
+1. Section 3.1, p. 660 (arXiv p. 6), definition of the entropy flux: the energy flux
+   should read $g(q) = \frac{\eta(q) + \frac{1}{2}gh^2}{h}[hu, hv]^T$; the printed
+   formula is missing the term $\frac{1}{2}gh^2$. Only with this flux does
+   $\eta'(q)^T f'(q) = g'(q)$ hold, so that $R_i \approx 0$ for smooth $q$.
+
+1. Section 3.1, p. 661 (arXiv p. 7), Eq. (21b) (arXiv: Eq. (19b)): the second sum
+   should run over $\mathcal{F}_{ij} \in \partial S_i$, not $\mathcal{F}_i$.
+
+1. Section 3.3, p. 662 (arXiv p. 8): the entropy potential at cell $i$ should be
+   denoted $\psi_i = \eta'(Q_i)\cdot f(Q_i) - g(Q_i)$, as it is used in (26)–(28)
+   (arXiv: (24)–(26)).
+
+1. Section 4.2, p. 665 (arXiv p. 12), exact solution of the dam break problem: the
+   condition in the last case should read "if $x > x_C(t)$".
+
+1. Section 4.2, p. 665 (arXiv p. 12), sentence: "We solve the problem up to the final
+   time $t = 5$ using the second-order method (3) with Roe's, Rusanov's, and the blended
+   solvers." The final time should be $t = 10$, as in the caption of Figure 2 and as
+   the wave positions in Figure 2 show.
+
+1. Section 4.3, p. 667 (arXiv p. 13), sentence: "In that case, Rusanov's and the
+   blended solvers give carbuncle-free results similar to Figure 7, but HLLEMCC exhibits
+   a carbuncle." "Figure 7" (arXiv: "Figure 5") should read "Figure 3". In arXiv v1,
+   "Figure 5" in the earlier sentence "In Figure 5, we show results at $t = 80$, after
+   the flow has reached a steady state." should also read "Figure 3".
+
+1. Section 5.1, arXiv p. 14, Eq. (29b): $\beta^2$ in the denominator should read $C^2$,
+   where $C$ is the constant in (29a). arXiv v1 only.
+
+1. Section 5.2, arXiv p. 14, inner boundary condition: $hu(0.1, t) = 0.75$ should read
+   $u(0.1, t) = 0.75$, as in the journal version. arXiv v1 only.
+
+1. Section 5.3, p. 670 (arXiv p. 16), sentence after Eq. (33) (arXiv: Eq. (30)): the
+   subscripts are reversed; it should read "where the subscripts $-$, $+$ denote states
+   just inside or outside the jump radius, respectively." Eq. (33) gives
+   $h_+ > h_-$ only when $F_- > 1$, so the $-$ state is the supercritical state inside
+   the jump.
+
+1. Section 5.4.1, p. 672, sentence: "Then for all cells away from the shock (i.e.,
+   those with $r_i \notin [0.3 + \Delta r]$) we use the exact solution averaged over
+   the grid:" The interval should be $[0.3, 0.3 + \Delta r]$. Journal version only.
+
+1. Section 5.4.1, p. 672, initial depth in the perturbed layer: this should read
+   $h_i = \delta h_L + (1 - \delta) h_R$. Journal version only.
+
+1. Section 5.4.1, p. 672, sentence: "In Figure 10A, we plot representative results of
+   these experiments, showing the initial data in the first column and solutions at
+   $t = 3$ in the second and third columns." "Figure 10A" should read "Figure 10".
+   Journal version only.
+
+1. Section 5.4.2, p. 673 (arXiv p. 19), sentence: "Again the solution develops carbuncle
+   instabilities, which are clearly seen in the inset figure at $t = 3$." The inset is
+   at $t = 0.11$ (Figure 11A; arXiv: Figure 8a).
+
+1. References, p. 676, Ref. 9: the author should read "Zaide DW", not "Daniel WMZ".
+   Journal version only.
