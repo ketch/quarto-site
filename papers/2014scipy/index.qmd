@@ -6,3 +6,35 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2014scipy in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Proceedings of the 13th Python in
+Science Conference, pp. 19–24).
+
+1. Section "Teaching numerical methods", p. 19, second item of the list of course
+   repositories: "2013 course: https://github.com/ketch/AMCS252" should read "2014 course:
+   https://github.com/ketch/AMCS252".
+
+1. Section "The IPython notebook as a textbook medium", p. 21: "The second point above was
+   especially important when I decided to switch from using Sage worksheets to IPython
+   notebooks." The second point in the list is "It allows the use of multiple programming
+   languages", which is unrelated to the explanation that follows (both formats are stored
+   as text, so they could be converted by a script). The intended reference is to the
+   first point (free software) or the fourth (open source).
+
+1. Section "Gradually build up complexity", p. 23: "copmutational grids" should read
+   "computational grids".
+
+1. Section "Lengthy programs and code reuse", p. 23: "since functions from one notebook
+   cannot be used in another with copying" should read "since functions from one notebook
+   cannot be used in another without copying".
+
+1. Section "More resources", p. 24: "To find course actual course materials" should read
+   "To find actual course materials".
+
+1. References, p. 24, [Hal75]: the title should read "The problem of learning to teach".
+
+1. References, p. 24, [Ern14a]: the date should read "May 2013".
+
+1. References, p. 24, [Ern14b]: the date should read "January 2014".
