@@ -6,3 +6,90 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit alamri2024very in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 100:84), using the page
+numbers printed on its pages ("Page N of 26"), and for
+[arXiv v2](https://arxiv.org/abs/2211.14574v2). Section, equation, table, and figure
+numbers are the same in both; reference numbers differ. Each error is in both versions
+unless noted.
+
+1. Section 1, p. 3 (arXiv p. 2), Eq. (5b): this should read $0 = g(Y_{n,i}, Z_{n,i})$.
+
+1. Section 2.1, p. 6 (arXiv p. 5), Eq. (12): this should read $E(y) \ge 0$ for all
+   $y \in \mathbb{R}$.
+
+1. Section 2.2, p. 7 (arXiv p. 6), Eq. (15): since
+   $I - z\tilde A = (I - zA) - z(\tilde A - A)$, each factor
+   $\|\tilde A - A\|$ should be multiplied by $|z|$, so that the bound reads
+   $\|\tilde U - U\| \le \frac{|z|\,\|(I-zA)^{-1}\|\,\|\tilde A - A\|}{1-|z|\,\|(I-zA)^{-1}\|\,\|\tilde A - A\|}\,\|U\|$.
+   The conclusion (19) still holds, because $z(I-zA)^{-1}$ is also uniformly bounded in
+   the closed left half-plane, as stated in the text.
+
+1. Section 2.3, p. 7 (arXiv p. 7): "Note also that if the RK method is stiffly accurate,
+   then (5) reduces to $y_{n+1} = Y_{n,i}$ and $z_{n+1} = Z_{n,i}$." This should read
+   $y_{n+1} = Y_{n,s}$ and $z_{n+1} = Z_{n,s}$.
+
+1. Section 4, p. 12 (arXiv p. 11): "abessecia" should read "abscissae".
+
+1. Section 4.1, p. 13 (arXiv p. 12), Table 3, row ESDIRK(8,6)[2]SA-[(8,4)]: the value of
+   $|R(\pm\infty)|$ should be 0.08 (for the published coefficients, $R(\infty) = -0.0847$),
+   not 4.77. A value above 1 would contradict the A-stability of the method, which holds.
+
+1. Section 4.1, p. 13 (arXiv p. 12), Table 3, row DIRK(10,7)[1]SAL-[(10,5)A]: the value of
+   $\max_{j,y}|\theta_j(iy)|$ for the embedded method should be 0.95, not 0.39. At $y = 0$,
+   $\theta(0) = \hat{b}^T$, and $\hat{b}_3 = 0.9507$.
+
+1. Section 4.1.1, p. 13 (arXiv p. 12): "Additionally, the first column of Table 3 lists
+   the magnitude of the stability function at $z=\pm\infty$ for each method and its
+   embedded error estimator, confirming L-stability of all methods for which condition
+   (20) was imposed." The method ESDIRK(16,8)[2]SAL-[(16,5)], listed in Section 1 (p. 5;
+   arXiv p. 4) as L-stable, has $R(\infty) = -1.36\times 10^{-4}$ for the published
+   coefficients, so it is stiffly accurate and A-stable but not L-stable; the entry 0.00
+   in Table 3 is this value rounded. The nonzero value is not caused by rounding the
+   coefficients to 16 digits. Since $|R(\infty)|$ is small, the method damps very stiff
+   components almost as strongly as an L-stable method would.
+
+1. Section 4.2, p. 14 (arXiv p. 13), Eqs. (30)–(31), and Table 4, p. 15 (arXiv p. 13): the
+   values of $E_\infty^{(p+1)}$ and $E_\infty^{(p+2)}$ in Table 4 are the maxima over
+   rooted trees $t$ of $|\tau(t)|/\sigma(t)$, where $\tau(t)$ is the residual of the order
+   condition (22) for $t$ and $\sigma(t)$ is the symmetry of $t$ (the usual error
+   coefficients). Eqs. (30)–(31) omit the factor $1/\sigma(t)$. With the definition as
+   printed, for example, the entries for ESDIRK(16,8)[2]SAL-[(16,5)] would be
+   $2.92\times 10^{-5}$ and $1.07\times 10^{-4}$ instead of $3.12\times 10^{-6}$ and
+   $3.67\times 10^{-6}$.
+
+1. Section 4.2, p. 15 (arXiv p. 13), Table 4, row ESDIRK(10,7)[2]SA-[(10,5)]: the value of
+   $D$ should be 1.14e+0 [1.14e+0], not 1.00e+0 [1.00e+0], since $c_8 = 1.138$ for this
+   method and $D$ in (32) includes $|c_i|$.
+
+1. Section 4.3, p. 16 (arXiv p. 14), Eq. (33): the range should be $k = 0, 1, \dots, p-1$.
+   The condition with $k = p$ is an order-$(p+1)$ condition.
+
+1. Section 5.2, p. 19 (arXiv p. 16): "No exact solution for the VdP system is available;
+   hence, the reference solution we employ is obtained by integrating with the MATLAB's
+   ode89 solver (based on an 8th-order explicit RK method) where the maximum stepsize was
+   set to $\Delta t = 10^{-7}$ and the relative and absolute tolerances were set to
+   $10^{-14}$ and $10^{-16}$, respectively." MATLAB's ode89 uses Verner's 9(8) pair and
+   advances the solution with the 9th-order result.
+
+1. Section 5.3, p. 19 (arXiv p. 17), Eq. (42a), and p. 20 (arXiv p. 18): Eq. (42a) gives
+   $y(0) = 2$, but the text gives "(consistent) chosen initial conditions"
+   $(y(0), z(0)) = (1, 2.1)$. The values in the text are also only approximately
+   consistent with (42b): with $y(0) = 1$, (42b) requires $z(0) = 2.1038\ldots$
+
+1. Section 5.3, p. 21 (arXiv p. 18), caption of Fig. 4: "by solving the nonlinear
+   constraint (5d) (NLN) (42)" should read "by solving the nonlinear constraint (42b)
+   (NLN)".
+
+1. References, p. 24, ref. [17]: the author should be "Drud, A.S." Journal version only.
+
+1. References, p. 25, ref. [34] (arXiv p. 37, ref. [31]): the editor "Spencer et. al.
+   Sherwin" should read "Sherwin, S.J., et al. (eds.)".
+
+1. References, p. 25, ref. [37]: the author should be "Petzold, L.R." Journal version only.
+
+1. References, p. 25, ref. [48] (arXiv p. 37, ref. [41]): this should read "Hairer, E.,
+   Wanner, G.: Solving Ordinary Differential Equations II", and the book is vol. 14 of the
+   Springer Series in Computational Mathematics, not vol. 375.
