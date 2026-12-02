@@ -6,3 +6,56 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit biswas2025traveling in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 103(3), article 90; pages
+cited by their printed numbers, "Page N of 37") and for
+[arXiv v2](https://arxiv.org/abs/2412.17117v2). Section, equation, figure, table, and
+reference numbers are the same in both. Each error is in both versions.
+
+1. Section 2.1, p. 5 (arXiv p. 3): "Choosing the domain $[-30\pi, 30\pi]$ with $2^9$
+   spatial grid points, we compute the solitary waves of the KdVH system for three
+   different values of the relaxation parameter: $\tau = 1.0, 0.5, 0.1$ using the
+   Petviashvili algorithm." The code that produced Fig. 2 uses the domain $[-40, 40]$
+   with $2^8$ grid points.
+
+1. Section 2.2, p. 6 (arXiv p. 5), Eq. (10): this should read
+   $w_x = (1+\alpha)\left(I + \alpha(1+\alpha)\partial_x^2\right)^{-1} u_{xxx}$. The
+   equation that follows and (11) are correct.
+
+1. Section 3.2, p. 16 (arXiv p. 13), Eq. (46c): for the KdV equation in the form (1),
+   the third invariant is $\int \left(\eta^3 - 3\eta_x^2\right) dx$. The printed
+   $\int \left(2\eta^3 - \eta_x^2\right) dx$ is the invariant for the scaling
+   $u_t + 6uu_x + u_{xxx} = 0$. This invariant is not used elsewhere in the paper.
+
+1. Section 3.2, p. 18 (arXiv p. 14), Example 1, Eq. (50), matrix $D$: the last entry
+   shown in the third row (column $N$) should be $0$, not $1$.
+
+1. Section 3.3, p. 20 (arXiv p. 16), relaxation update before (61): this should read
+   $q(t_n+\gamma_n\Delta t) \approx q^{n+1}_{\gamma_n} = q^n + \gamma_n\left(q^{n+1}-q^n\right)$,
+   without the factor $\Delta t$.
+
+1. Section 4.1.3, p. 25 (arXiv p. 21): "Specifically, we select
+   $\tau \in \{10^{-5}, 10^{-9}\}$ and demonstrate error convergence for each $\tau$
+   using five methods: AGSA(3,4,2), SSP3-ImEx(3,4,3), ARS(2,2,2), ARS(4,4,3), and
+   ARK3(2)4L[2]SA." This should read $\tau \in \{10^{-5}, 10^{-10}\}$, as in the panel
+   titles of Fig. 6 and in the code.
+
+1. Section 4.1.3, p. 27 (arXiv p. 22), caption of Fig. 6: SSP3-ImEx(3,4,3) should be
+   removed from the list of methods that "exhibit the expected AA property for all
+   components". As stated in the text (p. 26; arXiv p. 21) and shown in the $v$ and $w$
+   panels, it exhibits the AA property for the $u$-component only.
+
+1. Section 4.2, p. 28 (arXiv p. 24), parameters of the 2-soliton solution (63): the
+   computations use $\beta_1 = 0.25$, $\beta_2 = 0.5$ (soliton speeds 0.5 and 1), not
+   the printed $\beta_1 = 0.5$, $\beta_2 = 1$.
+
+1. Appendix A.3, p. 32 (arXiv p. 29), coefficients of AGSA(3,4,2): "$c_2 = \tilde{a}_{21}$"
+   should read $\tilde{c}_2 = \tilde{a}_{21} = \frac{-139833537}{38613965}$.
+
+1. Appendix A.3, p. 32 (arXiv p. 29), coefficients of AGSA(3,4,2): the second value
+   labeled $\tilde{a}_{32}$ should read $a_{32} = \frac{-748951821}{1043823139}$.
+
+1. References, p. 37 (arXiv p. 28), Ref. [48]: the title of the book by Richtmyer and
+   Morton is "Difference Methods for Initial-Value Problems".
