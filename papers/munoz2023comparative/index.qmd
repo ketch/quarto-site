@@ -6,3 +6,137 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit munoz2023comparative in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Appl. Math. Comput. Sci.
+18(1):107–134) and for [arXiv v2](https://arxiv.org/abs/2209.12235v2). Equation numbers
+and Lemmas 2.1–2.2 are the same in both, except that Eqs. (33) and (41) are (33a) and
+(41a) in arXiv. Journal Section 2D1 is arXiv Section 2.4.1 (and so on), journal
+Corollary 2.3 is arXiv Corollary 2.2.1, and journal Tables 5 and 6 are arXiv Tables 5–6
+and 7–8. Each error is in both versions unless noted.
+
+1. Section 2D1, p. 115 (arXiv Section 2.4.1, p. 8), Lemma 2.2: the hypotheses do not
+   imply that $\psi$ has a root; for example, $\psi(x) = -e^{-x}$ satisfies all of them
+   and has no root. The monotonicity of $\psi$ gives only uniqueness. A hypothesis such
+   as $\lim_{x\to\infty}\psi(x) > 0$ is needed. Corollary 2.3 is unaffected, since the
+   depth function satisfies $\lim_{h\to\infty}\phi(h) = +\infty$.
+
+1. Section 2D1, p. 115 (arXiv pp. 8–9), Lemma 2.2 and its proof: $x^{[k]} \in [x_0, x_*)$
+   should read $x^{[k]} \in [x^{[0]}, x_*)$, and this requires $x^{[0]} < x_*$ (if
+   $x^{[0]} = x_*$, every iterate equals $x_*$). In the proof, "the continuity of $\phi$"
+   should read "the continuity of $\psi$". The convergence result still holds.
+
+1. Section 2D1, p. 115 (arXiv: Corollary 2.2.1, p. 9), Corollary 2.3: the condition
+   $0 \le h^{[0]} \le h_*$ should read $0 < h^{[0]} \le h_*$ when $h_* > 0$. Lemma 2.2 is
+   stated on $(0,\infty)$, and $\phi'(h) \to \infty$ as $h \to 0$, so the Newton step from
+   $h^{[0]} = 0$ is not defined. The positive Newton method is unaffected, since
+   $\tilde{h}^{[0]} \ge h_{\min} > 0$.
+
+1. Section 2D2, p. 116 (arXiv p. 9), line before Eq. (30): "for $k > 1$" should read
+   "for $k \ge 1$".
+
+1. Section 2D3, p. 116 (arXiv p. 9): "Ostrowski's method is cubically convergent" should
+   read "Ostrowski's method is fourth-order convergent".
+
+1. Section 2D5, p. 117 (arXiv p. 10): "It can be shown that $P_-(x) \le \psi(x) \le
+   P_+(x)$ for $x \in [x_-^k, x_+^k]$." The inequalities are reversed: since
+   $\psi''' > 0$, it should read $P_+(x) \le \psi(x) \le P_-(x)$. This is the ordering
+   that gives $x_-^{[k+1]} < x_* < x_+^{[k+1]}$, as stated after Eq. (33).
+
+1. Section 2D5, p. 117 (arXiv p. 10), Eq. (33): the denominator is missing the term
+   $\psi'(x_\pm^{[k]})$; it should read
+   $\psi'(x_\pm^{[k]}) + \sqrt{\psi'(x_\pm^{[k]})^2 - 4\psi(x_\pm^{[k]})\psi[x_-^{[k]}, x_\pm^{[k]}, x_+^{[k]}]}$.
+   The code in the reproducibility repository uses the correct formula.
+
+1. Section 2D6, p. 118 (arXiv p. 11): "This polynomial is constructed as in (32a), but
+   the lower bound is fixed as $h_-^{[k]} = h_-^{[0]}$." The reference should be to
+   (32b), the polynomial that approximates $\phi$ from below.
+
+1. Section 2E, p. 118 (arXiv p. 11), Eqs. (38)–(39): the estimate from [18] applies to a
+   fixed-point iteration $x^{[k]} = \Phi(x^{[k-1]})$, and the derivative in the
+   denominator is that of the iteration function $\Phi$, not of the depth function
+   $\phi$. For Newton-type methods $\Phi'(h_*) = 0$, so the increment
+   $|h^{[k]} - h^{[k-1]}|$ approximates the error, and the conclusion drawn in the
+   following sentence about $|\phi'(h_*) - 1| \ll 1$ or $\gg 1$ does not follow. The
+   results are unaffected, since they use the residual criterion (35).
+
+1. Section 2F, p. 119 (arXiv Section 2.6, p. 12): "the velocities are taken as
+   $u_\ell = 10^k$ and $u_r = -10^k$, with $k \sim \mathcal{U}([-2,2])$." In the code used
+   for the results, the two exponents are drawn independently:
+   $u_\ell = 10^{k_1}$ and $u_r = -10^{k_2}$ with $k_1, k_2 \sim \mathcal{U}([-2,2])$.
+
+1. Sections 2D5–2E, pp. 117–119 (arXiv pp. 10–11), and Section 3D2, p. 128 (arXiv
+   p. 20): the code used for Tables 2 and 4 differs from the description of the
+   polynomial-based methods. In all three methods (bounding quadratic polynomials,
+   single quadratic polynomial, single linear polynomial), the initial lower bound is
+   replaced by $\max(x_-^{[0]}, x_+^{[0]} - \psi(x_+^{[0]})/\psi'(x_+^{[0]}))$ (one
+   Newton step from the upper bound) before iterating. Also, the single quadratic and
+   single linear polynomial methods stop when $|x_+^{[k]} - x_-^{[0]}|$ is below the
+   tolerance, in addition to the residual criterion (35), whereas Section 2E says that
+   the results were obtained with (35) and that the absolute error criterion is suitable
+   only for the bounding quadratic polynomials.
+
+1. Section 3A, p. 122 (arXiv pp. 14–15), Eq. (41): $\partial_x \mathbf{q}$ should read
+   $\partial_t \mathbf{q}$. In the sentence "If $p > p_\ell$ the 1-wave is a shock, so
+   $w_\ell$ $w_{*\ell}$ are related by the Rankine–Hugoniot conditions.", $p > p_\ell$
+   should read $p_* > p_\ell$.
+
+1. Section 3A, p. 122 (arXiv p. 15), Eq. (46), and Section 3B1, p. 124 (arXiv p. 16),
+   Eq. (53): in the rarefaction terms, $2C_{\ell/r}$ should read $2a_{\ell/r}$ (and
+   $2C_\ell$, $2C_r$ in (53) should read $2a_\ell$, $2a_r$). Also, (53) is missing the term
+   $+\,u_r - u_\ell$ at the end. The root (54) is correct.
+
+1. Section 3A, p. 123 (arXiv p. 15), Eq. (48): this should read
+   $u_* = \frac{1}{2}(u_\ell + u_r) + \frac{1}{2}[f(p_*; \mathbf{w}_r) - f(p_*; \mathbf{w}_\ell)]$.
+
+1. Section 3A1, p. 123 (arXiv Section 3.1.1, p. 16), Eq. (52), shock branch: the
+   numerator $4B_{\ell/r} + 3p + p_{\ell/r}$ should read $4B_{\ell/r} + p + 3p_{\ell/r}$.
+   The conclusion $\phi'' < 0$ is unaffected.
+
+1. Section 3B3, p. 125 (arXiv p. 17), Eqs. (56) and (58): the second term
+   $(p - p_\ell)g_r$ should read $(p - p_r)g_r$.
+
+1. Section 3C1, pp. 125–126 (arXiv p. 18), Eqs. (61)–(63): in (61)–(62), $C_{\ell/r}$ is
+   not the quantity defined in (47) but $C_{\ell/r} = \gamma p_{\ell/r}/a_{\ell/r} =
+   \rho_{\ell/r} a_{\ell/r}$. In (63), the first term $u^{[k]} - u_\ell$ should read
+   $u^{[k]} - u_{\ell/r}$. The conditions "with $u^{[k]} \le u_{\ell/r}$" (shock) and
+   "with $u^{[k]} > u_{\ell/r}$" (rarefaction) are correct for the left wave only; for the
+   right wave they should read $u^{[k]} \ge u_r$ and $u^{[k]} < u_r$.
+
+1. Section 3C2, p. 126 (arXiv p. 19), Eqs. (69)–(70): in (69), $p^{[k]} - p_\ell$ should
+   read $p^{[k]} - p_{\ell/r}$, and in (70), $\gamma p_k \rho_k$ should read
+   $\gamma p_{\ell/r} \rho_{\ell/r}$.
+
+1. Section 3D, p. 127 (arXiv Section 3.4, p. 19), description of the Euler test
+   problems: in the code used for Tables 3 and 4, the strong-wave pressures are
+   $p_\ell, p_r = 10^k$ with $k \sim \mathcal{U}([-2,2])$ (not $[-4,4]$), the velocities
+   are $u_\ell = 10^{k_1}$ and $u_r = -10^{k_2}$ with independent
+   $k_1, k_2 \sim \mathcal{U}([-1,1])$ (not a single $k \sim \mathcal{U}([-2,2])$), and
+   the weak-wave densities are $\rho_\ell, \rho_r \sim \mathcal{U}([0.01, 0.9])$ (not
+   $[0.1, 0.9]$).
+
+1. Section 3D1, p. 127 (arXiv Section 3.4.1, p. 20): "weak weaves" should read "weak
+   waves".
+
+1. Section 3D2, p. 129 (arXiv Section 3.4.2, p. 20): "Also, in contrast with the results
+   obtained for the shallow water equations, we have that the Ostrowski and
+   Ostrowski–Newton methods are faster than the positive Newton method at this tighter
+   tolerance." This is not a contrast: Table 2 shows the same for the shallow water
+   equations at tolerance $10^{-12}$ (0.860 s and 0.780 s vs. 0.874 s).
+
+1. Section 4, p. 129 (arXiv p. 21): "Woodward–Collela" should read "Woodward–Colella".
+
+1. Section 4, p. 130 (arXiv p. 22): "The results can be seen in Table 6, where a grid
+   function norm is used to compute the relative $L^2$ error in $h$." The reference
+   should be to Table 5 (arXiv: "Table 7" should read "Table 5").
+
+1. Section 4, p. 130 (arXiv p. 22), Euler test: in the code used for the Euler accuracy
+   results in Table 5 (arXiv Table 6), the initial data are $\rho = 1$ and
+   $E = 0.01/(\gamma-1)$ for $0.1 \le x \le 0.9$, not (74); only the timing runs use
+   (74). The second-order Euler timing run uses 4500 cells, not 4050.
+
+1. Section 2D1 (arXiv p. 8): "Newton-Rhapson" should read "Newton–Raphson"; Section 2D4
+   (arXiv p. 10): "Ostrowki's" should read "Ostrowski's"; Appendix (arXiv Appendix A,
+   p. 23): "an adaptive solver for the EEs in 2" should read "an adaptive solver for the
+   EEs in Algorithm 2". arXiv v2 only.
