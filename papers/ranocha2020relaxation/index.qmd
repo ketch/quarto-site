@@ -6,3 +6,96 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit ranocha2020relaxation in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 84:17 (2020); page numbers
+are those printed on the article pages, "Page N of 27") and for
+[arXiv v2](https://arxiv.org/abs/2001.04826v2). Section and figure numbers are the same in
+both. The journal version numbers equations consecutively, while arXiv numbers them by
+section; Theorem 1 is arXiv Theorem 4.1, and Theorem 2 is arXiv Theorem A.1. Each error is
+in both versions unless noted.
+
+1. Section 1, p. 2 (arXiv p. 2): "Hamiltionian" should read "Hamiltonian".
+
+1. Section 3.2, p. 5 (arXiv p. 4), Eq. (10) (arXiv: Eq. (3.5)): the initial condition
+   should read $q_1(0) = q_2(0) = p_2(0) = 0$, $p_1(0) = \sqrt{2}\sqrt{0.15925}$, so that
+   $H = 0.15925$. This is the initial condition used for Fig. 3. With the printed values,
+   $H \approx 0.182$, which exceeds the escape energy $1/6$ of the Hénon–Heiles potential.
+
+1. Section 3.3, p. 6 (arXiv p. 5), sentence: "The initial condition $(q, p) = (1.4142, 0)$
+   is inside, but very near to, the separatrix (which crosses $(q, p) = (\sqrt{2}, 0)$)
+   dividing the parts of phase space that give bounded or unbounded solutions [9]." All
+   solutions of (11) are bounded, since $H(q,p) \to \infty$ as $|(q,p)| \to \infty$. The
+   separatrix $H = 0$ divides the orbits that stay in one half plane ($q > 0$ or $q < 0$)
+   from those that encircle both equilibria $(\pm 1, 0)$, as the following sentences use.
+
+1. Section 3.4, p. 7 (arXiv p. 6), sentence: "To measure the change of phase space volume,
+   200 initial conditions are uniformly randomly chosen in a circle of radius 0.001 around
+   (1, 0)." The computations for the harmonic oscillator (Fig. 5a) use 400 initial
+   conditions.
+
+1. Section 3.4, p. 7 (arXiv p. 6), sentence: "Additionally, they conserve quadratic
+   Hamiltonians such as the energy of the harmonic oscillator." This holds for symplectic
+   Runge–Kutta methods, but not for the symplectic Euler method used here as the
+   reference: it does not conserve the energy $(q^2 + p^2)/2$ of the harmonic oscillator.
+
+1. Section 3.4, p. 7, slope for the two uncoupled harmonic oscillators: $2.13 \times 10^{13}$
+   should read $2.13 \times 10^{-13}$. Journal version only.
+
+1. Section 3.4, p. 7 (arXiv p. 6): "phas space volume" should read "phase space volume".
+
+1. Section 4.1.1, p. 9 (arXiv p. 8), sentence: "The numerical results shown in Fig. 7
+   confirm this theory for the third order method of Heun [23], the fourth order method of
+   Fehlberg [14, Table III], and the fifth order method of Bogacki and Shampine [3]." The
+   computations advance the solution with the fifth-order weights of Fehlberg's embedded
+   pair, so "fourth order method of Fehlberg" should read "fifth order method of Fehlberg",
+   here and in the caption of Fig. 7(b), p. 10 (arXiv p. 9). The conclusion about linear and
+   quadratic error growth is unaffected.
+
+1. Section 4.1.2, p. 9 (arXiv p. 9), Eq. (16) (arXiv: Eq. (4.3)): the initial momentum
+   should read $p_2(0) = \sqrt{(1+e)/(1-e)}$, which gives the orbit with eccentricity $e$
+   and $H = -1/2$ used in the computations.
+
+1. Section 4.1.2, p. 12 (arXiv p. 9), caption of Fig. 8(a): "$\Delta t = 0.001$" should
+   read "$\Delta t = 0.01$".
+
+1. Section 4.1.3, p. 11 (arXiv p. 10), sentence: "To study the behavior of relaxation
+   Runge–Kutta methods for the KdV equation, the domain $[-20, 60]$ is discretized using a
+   pseudospectral Fourier collocation method (21) with $N = 256$ nodes." The computations
+   use the domain $[0, 80]$ (with $\mu = 40$, the soliton starts in the middle of the
+   domain). Since the problem is periodic, the results are the same up to a shift.
+
+1. Section 4.2, p. 13 (arXiv p. 12): "implemetation" should read "implementation".
+
+1. Section 6, p. 19 (arXiv p. 16): "competetive" should read "competitive".
+
+1. Acknowledgements, p. 20 (arXiv p. 16): "authours" should read "authors".
+
+1. Appendix A, p. 20 (arXiv p. 17), first sentence: "the general result 1" (arXiv: "the
+   general result 4.1") should read "the general result, Theorem 1" (arXiv: Theorem 4.1).
+
+1. Appendix A, p. 21 (arXiv p. 17), Eq. (31) (arXiv: Eq. (A.5)): the term $\|u_0\|^2$
+   should be added, not multiplied, and $h$ should be $\Delta t$, so that the equation reads
+   $\|u_+^\gamma\|^2 = \|u_0\|^2 + 2\gamma \sum_{l=1}^{\lfloor s/2\rfloor} (-1)^l \alpha_{2l}
+   \Delta t^{2l}\|L^l u_0\|^2 + \gamma^2 \sum_{j+k \text{ even}} (-1)^{(j-k)/2} \alpha_j
+   \alpha_k \Delta t^{j+k} \|L^{(j+k)/2} u_0\|^2$. Eq. (33) is correct (with the correction
+   in the next item).
+
+1. Appendix A, pp. 21–22 (arXiv pp. 17–18), Eqs. (32), (33), and (36) (arXiv: Eqs. (A.6),
+   (A.7), and (A.10)): in (32), $h^{j+k}$ should be $\Delta t^{j+k}$, and each term
+   $\|L^m u_0\|^2$ in the sum over $m$ on the right-hand side of (32), in the denominator
+   of (33), and in the first sum of (36) should be multiplied by $\Delta t^{2m}$. Eq. (37)
+   is correct.
+
+1. Appendix A, proof of Lemma 2, p. 23 (arXiv p. 19), Eq. (44) (arXiv: Eq. (A.18)), first
+   line: this should read $(\partial_j h_{m,n} f^i) u^j = h_{m,n}' \|u\|^2 f^i + h_{m,n}
+   (g' \|u\|^2 + g) (p, -q)^i$, using (42). The result is still parallel to $f$, so the
+   proof is unaffected.
+
+1. Appendix A, proof of Theorem 1, p. 24 (arXiv: proof of Theorem 4.1, p. 20), Eq. (51)
+   (arXiv: Eq. (A.25)), first line: $F(t)(u_0)$ should read $\langle F(t)(u_0), u_0
+   \rangle$.
+
+1. References, p. 27 (arXiv p. 24), Ref. [44]: "Vand erPlas, J." should read
+   "VanderPlas, J.".
