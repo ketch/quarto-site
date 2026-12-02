@@ -6,3 +6,142 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2019_characteristics in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Appl. Math. 79(6):2615–2638) and
+for [arXiv v2](https://arxiv.org/abs/1901.04158v2). Section and figure numbers are the
+same in both. The journal version numbers equations and results by section (e.g. (1.8),
+Lemma 4.6); arXiv v2 numbers them consecutively (e.g. (8), Lemma 2). Each error is in
+both versions unless noted.
+
+1. Section 1.2, p. 2617 (arXiv p. 3), Eq. (1.6) (arXiv: (6)): this should read
+   $p_0 v_2^- + p_R v_1^- = p_T v_2^+$ (the incident and reflected waves are on the left
+   of the interface). The printed system gives $p_R = 0$. Eq. (1.7) is correct.
+
+1. Section 1.3, p. 2617 (arXiv p. 3), Eq. (1.8) (arXiv: (8)): the right-hand side should
+   be multiplied on the left by $\Lambda(x)$, so that the system reads
+   $w_t + \Lambda(x) w_x = \Lambda(x)(V^{-1})' q = \Lambda(x)(V^{-1})' V w$, i.e.,
+   $(w_1)_t - c\,(w_1)_x = c\,r\,(w_2 - w_1)$ and $(w_2)_t + c\,(w_2)_x = c\,r\,(w_2 - w_1)$
+   with $r$ as in (1.10). Green's law (2.5)–(2.6) and the path integrals of Section 3,
+   which are written in terms of $r(x)\,dx$, are unaffected.
+
+1. Section 1.3, p. 2618 (arXiv p. 4), sentence: "The infinitesimal reflection ceofficient
+   $r(x)$ is related to the traditional reflection coefficient $R(Z_-, Z_+)$; if we take
+   $Z(x)$ to be a continuous function with value $Z_-$ at $x$ and value $Z_+$ at
+   $x + \Delta x$, the ratio $R/\Delta x$ approaches $r(x)$ as $\Delta x$ tends to zero:"
+   "ceofficient" should read "coefficient".
+
+1. Section 3.3, p. 2624 (arXiv p. 11), Eqs. (3.8)–(3.9) (arXiv: (27)–(28)): for general
+   $x$ the conditions should read $t \ge \tau(\mathbf{x}) - \tau(x)$ and
+   $t \ge \tau(\mathbf{x}) + \tau(x)$, respectively (see (3.5)–(3.6)). The printed
+   conditions are the cases $x = 0$ and $x = x_+$, which are the ones used in (3.10).
+
+1. Section 3.3, p. 2625 (arXiv p. 12), Eqs. (3.10a)–(3.10b) (arXiv: (29a)–(29b)) and the
+   definitions of $\hat{x}_{2m}$, $\hat{x}_{2m+1}$ that follow them: the limits of the
+   innermost integrals are wrong. The formulas should read
+   $R_{2m+1}(t) = (-1)^m \int\cdots\int_{\mathcal{P}_{2m}^{[0,x_+]}} \int_{x_{2m}}^{\max(x_{2m},\hat{x}_{2m+1})} \prod_{j=1}^{2m+1} r(x_j)\,dx_j$
+   and
+   $T_{2m}(t) = (-1)^m C_G \int\cdots\int_{\mathcal{P}_{2m-1}^{[0,x_+]}} \int_{\min(x_{2m-1},\hat{x}_{2m})}^{x_{2m-1}} \prod_{j=1}^{2m} r(x_j)\,dx_j$,
+   with $\hat{x}_{2m+1} = X((t - \tau(x_1,\dots,x_{2m}))/2)$ and
+   $\hat{x}_{2m} = X((\tau(x_1,\dots,x_{2m-1}) + t_+ - t)/2)$. As printed, (3.10a) with
+   $m = 0$ contradicts the formula for $R_1(t)$ on p. 2622 (arXiv p. 9), and (3.10b)
+   gives $T_{2m}(t) = 0$ for all $t > t_+$. For the reflected terms the condition is that
+   the path reach $x = 0$ (not $x_+$) by time $t$. Accordingly, at the start of Section 4
+   (p. 2625; arXiv p. 12), $\hat{x}_{2m}(t;\mathbf{x})$ tends to $0$, not $x_+$. The
+   authors' code uses the correct limits, so the figures are unaffected.
+
+1. Section 3.4, p. 2625 (arXiv p. 12), Eqs. (3.11a)–(3.11b) (arXiv: (30a)–(30b)): each
+   integrand is missing the factor $c(\hat{x})/(2c_-)$, where $\hat{x}$ is
+   $\hat{x}_{2m+1}$ or $\hat{x}_{2m}$ (as defined in the corrected (3.10)), and should be
+   zero unless $x_{2m} < \hat{x}_{2m+1} < x_+$ or $0 < \hat{x}_{2m} < x_{2m-1}$,
+   respectively. For example, $R_1(t) = r(X(t/2))\,c(X(t/2))/(2c_-)$. Also,
+   "differentiating (3.10b)" should read "differentiating (3.10)".
+
+1. Section 4, p. 2625 (arXiv p. 12), sentence before (4.1) (arXiv: (31)):
+   "$m = 1, 2, 3, \dots$" should read "$m = 0, 1, 2, \dots$".
+
+1. Section 4, p. 2625 (arXiv p. 12), Eq. (4.2) (arXiv: (32)): the right-hand side should
+   read $(-1)^m\,\mathrm{Vol}(\mathcal{P}_{2m}^{[y_-,y_+]})$.
+
+1. Section 4, p. 2626 (arXiv p. 13), Theorem 4.2 (arXiv: Theorem 1), Eq. (4.5b) (arXiv:
+   (35b)): this should read $R_n^\infty = -i\,b_n(i\log(C_G))$; for example,
+   $R_1^\infty = \int_0^{x_+} r(x)\,dx = \log(C_G)$. Correspondingly, in (4.6) (p. 2627;
+   arXiv (36), p. 14) the first sum should start at $n = 0$ and the last term should be
+   $-i\tan(i\log(C_G))$. Corollary 4.4 is stated with the correct sign.
+
+1. Section 4, p. 2626 (arXiv p. 14), recurrence for $a_{2m+1}$: the upper limit of the
+   sum should be $m+1$. As printed, it gives $a_3 = 1/2$ instead of $1/3$.
+
+1. Section 4, p. 2627 (arXiv p. 14), Theorem 4.3 (arXiv: Theorem 2): the sum should read
+   $\sum_{n=0}^\infty b_n(z)$.
+
+1. Section 4, p. 2627 (arXiv p. 14), Corollary 4.4 (arXiv: Corollary 1), Eqs.
+   (4.7a)–(4.7b) (arXiv: (37a)–(37b)) and its proof: $C_T(Z_+, Z_-)$ and
+   $C_R(Z_+, Z_-)$ should read $C_T(Z_-, Z_+)$ and $C_R(Z_-, Z_+)$, matching the
+   definition (1.7).
+
+1. Section 4.1, pp. 2628–2629 (arXiv p. 16), Lemma 4.6 (arXiv: Lemma 2), Eqs.
+   (4.9a)–(4.9b) (arXiv: (39a)–(39b)): the right-hand sides should read
+   $c(x) r(x)\left(w^2_{2m} - w^1_{2m+1}\right)$ and
+   $c(x) r(x)\left(w^2_{2m} - w^1_{2m-1}\right)$, consistent with the corrected (1.8). As
+   printed, the lemma is false (even for $c \equiv 1$, because of the sign in (4.9a)). In
+   the proof, $\tau'(x) = 1/c(x)$; the last terms of $(w^2_0)_x$ and $(w^1_1)_x$ should
+   be $+\frac{c_-}{c(x)} C_G(x) p_0'(\cdot)$ and $-\frac{c_-}{c(x)} C_G(x)\int\cdots$; and the
+   two resulting identities should read $(w^2_0)_t + c(x)(w^2_0)_x = c(x) r(x) w^2_0$ and
+   $(w^1_1)_t - c(x)(w^1_1)_x = c(x) r(x)\left(w^2_0 - w^1_1\right)$. The two formal
+   equations after (4.10) (arXiv: (40)) change in the same way. Theorem 4.10 still holds.
+
+1. Section 4.1, p. 2629 (arXiv p. 17), Lemma 4.7 (arXiv: Lemma 3): the bound is false
+   for even $n$. For example, with $c \equiv 1$, $x_+ = 1$, $n = 2$ and $t = 0.1$, the set
+   $\mathcal{P}_2^{[0,x_+]}(t)$ has volume $0.04875$, while the bound is $t^2/2 = 0.005$.
+   The error is in the proof (Appendix A, p. 2637; arXiv p. 25): for even $n$,
+   $\|f(\mathbf{x})\|_1 = \tau(\mathbf{x}) + x_n$, not $\tau(\mathbf{x}) - x_n$. Theorem
+   4.10 still holds.
+
+1. Section 4.1, p. 2630 (arXiv p. 17), Lemma 4.8 (arXiv: Lemma 4), both error bounds:
+   the sums should be over $m$ from $N+1$, not over $n$.
+
+1. Section 4.1, p. 2630 (arXiv pp. 17–18), Lemma 4.8 (arXiv: Lemma 4): the second error
+   bound (for $\sum w^2_{2m}$) and the bound
+   $\sum_m |w^2_{2m}(x,t)| \le M C_G(x)\cosh(\zeta C(t - \tau(x)))$ in the proof are false
+   as printed, because they apply Lemma 4.7 with even $n$. For example, with
+   $c \equiv 1$, $r = \zeta = 0.1$ on $[0.01, 0.59]$ (and $r$ continuous, $x_+ = 0.6$),
+   step-like $C^1$ data with $M = 1$, $x = 0.5$, $t = 0.6$ and $N = 0$, the sum is about
+   $2.5 \times 10^{-4} C_G(x)$, while the bound is about $5 \times 10^{-5} C_G(x)$.
+   Theorem 4.10 still holds.
+
+1. Section 4.1, p. 2631 (arXiv p. 18), Remark 4.9 (arXiv: Remark 3): "Using (4.1)"
+   (arXiv: "Using (1)") should read "Using Lemma 4.1" (arXiv: "Using Lemma 1").
+
+1. Section 4.1, p. 2631 (arXiv pp. 18–19), Theorem 4.11 (arXiv: Theorem 4), Eqs.
+   (4.16)–(4.17) (arXiv: (46)–(47)), the note after the theorem, and the end of the proof
+   (p. 2632; arXiv p. 20): $C_G^2/2$ should be $(\log C_G)^2/2$ throughout. The last
+   integral in the proof equals $\frac12\left(\int_0^{x_+} r\,dx\right)^2 = \frac12(\log C_G)^2$,
+   and the hypothesis $e^{-2\sqrt2} < Z_+/Z_- < e^{2\sqrt2}$ is exactly the condition
+   $(\log C_G)^2/2 < 1$; this factor tends to $0$, not $1/2$, as $Z_+/Z_- \to 1$. As
+   printed, the bounds are false for decreasing $Z$: for $Z_+/Z_- = e^{-2}$ and
+   $t \ge 3t_+$, Theorem 4.2 gives $|T_2(t)|/|T_0(t)| = 1/2$, while
+   $C_G^2/2 \approx 0.068$.
+
+1. Section 4.1, pp. 2631–2632 (arXiv pp. 19–20), proof of Theorem 4.11 (arXiv: Theorem
+   4): $\mathcal{P}_{2m}(t + t_+)$ and "implicitly $t + t_+$" should read
+   $\mathcal{P}_{2m}(t - t_+)$ and $t - t_+$; "$0 \le x_{2m+1} \le x_{2m+2} \le x_+$"
+   should read "$0 \le x_{2m+2} \le x_{2m+1} \le x_+$"; and the lower limit $x_{m+2}$ of
+   the inner integral should be $x_{2m+2}$.
+
+1. Section 4.2, p. 2632, Eq. (4.18): the first case should read $x < 0$, and the middle
+   case should read $((1-x)c_- + x c_+,\ (1-x)Z_- + x Z_+)$. Journal version only.
+
+1. Section 4.2, p. 2634 (arXiv p. 23), caption of Figure 10: "$Z_- = 1$, and
+   $Z_+ = 1/4$" should read "$Z_- = 1/4$, and $Z_+ = 1$", as given by the formula for
+   $Z(x)$ in the same caption.
+
+1. Section 4.2, p. 2635 (arXiv p. 24), caption of Figure 11: $t = 2t_r$ should read
+   $t = 2t_+$.
+
+1. References, p. 2637 (arXiv p. 26), [1]: the volume is 7 (third series): J. Math. Pures
+   Appl. (3), 7 (1881), pp. 167–184.
+
+1. References, p. 2637 (arXiv p. 26), [4]: the year should be 2018 (the release year of
+   Clawpack 5.5.0).
