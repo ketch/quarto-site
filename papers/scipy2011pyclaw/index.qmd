@@ -6,3 +6,21 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit scipy2011pyclaw in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Proceedings of the 10th Python in Science
+Conference (SciPy 2011), pp. 70–75).
+
+1. Section "Introduction", p. 70, right column: "inuitive syntax" should read "intuitive
+   syntax".
+
+1. Section "PetClaw", p. 72, left column: "Figre 4 shows how serial and parallel
+   functionality ..." should read "Figure 4 shows how serial and parallel functionality
+   ...".
+
+1. Section "On-Core Performance", p. 72, right column: "a PowerPC 450d binray code"
+   should read "a PowerPC 450d binary code".
+
+1. Section "Walla's Approach", p. 74, left column: "While the the handle is sufficient"
+   should read "While the handle is sufficient".
