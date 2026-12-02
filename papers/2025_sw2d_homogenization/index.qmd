@@ -6,3 +6,75 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2025_sw2d_homogenization in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Journal of Nonlinear Waves 1:e1, 1–17) and
+for [arXiv v3](https://arxiv.org/abs/2409.00076v3). Section, equation, figure, and
+reference numbers are the same in both; the journal version prints no number on some
+displays (for example (20), (21), (25)), but its numbering skips them. Each error is in
+both versions unless noted.
+
+1. Section 1, p. 1 (arXiv p. 1), text after Eq. (1), "$g = 9.81$ is the gravitational
+   acceleration": in the authors' code, the finite volume (Clawpack) computations use
+   $g = 9.8$, while the homogenized solver and the 2D pseudospectral code use $g = 9.81$.
+   This changes the finite volume wave speeds by a factor $\sqrt{9.8/9.81}$, a relative
+   difference of about $5\times 10^{-4}$.
+
+1. Section 1, p. 3 (arXiv p. 2): "In Section (4)" should read "In Section 4".
+
+1. Section 2.2, p. 5 (arXiv p. 4), Eq. (6c): the second term should contain $H'$ in place
+   of $H$, so that the equation reads $p^1_t - \frac{(p^1)^2}{H^2} H' + g H \eta^2_y = 0$.
+
+1. Section 2.4, p. 7 (arXiv p. 5), Eq. (18b): the last term $g\eta^3_x$ should be
+   $g\langle\eta^3\rangle_x$. The dispersive term comes from substituting (15) into
+   $g\eta^3_x$, so as printed it is counted twice. The averaged equation that follows and
+   Eqs. (22) and (23) are correct.
+
+1. Section 2.4, p. 7 (arXiv p. 6), "Averaging (18c), after a number of tedious
+   calculations, yields $\langle p^3\rangle = 0$.": this needs the additional condition
+   $\langle H^{-2}[\![H]\!]\rangle = 0$, which does not follow from the assumption
+   $\langle H^{-1}[\![H]\!]\rangle = 0$ made in Section 2.3. Averaging (18c) gives
+   $\langle H^{-1}\rangle\langle p^3\rangle_t = \langle H^{-2}[\![H]\!]\rangle\left(\langle H\rangle (u^1_x)^2 - \eta^1 u^1_{xt}\right)$.
+   The condition holds for the bathymetries (29a) and (30) used in the paper. The
+   homogenized system (23) does not involve $\langle p^3\rangle$.
+
+1. Section 2.6, p. 8 (arXiv p. 6), Eq. (24): the right side should be multiplied by
+   $\delta$, since $y$ is the rescaled variable (as in (26)):
+   $p(x,y,t) \approx -\delta[\![H]\!]\langle u_x\rangle$. All experiments use $\delta = 1$,
+   so Figures 10(b) and 11(b) are unaffected.
+
+1. Section 3.1, p. 9 (arXiv p. 7), "We solve the homogenized equations (23) with a Fourier
+   pseudospectral discretization in space and explicit 3-stage 3rd-order SSP Runge–Kutta
+   integration in time.": the authors' code uses the 8-stage fifth-order Bogacki–Shampine
+   method, not the 3-stage SSP method.
+
+1. Section 3.2, p. 9 (arXiv p. 7), end of the first paragraph: the stray fragment "applied
+   at $x = 0$." after "a problem in two space dimensions." should be deleted.
+
+1. Section 3.2, p. 9 (arXiv p. 7), "For piecewise-constant (discontinuous) bathymetry, we
+   use the finite volume code Clawpack [8, 10], employing the SharpClaw algorithm, based on
+   5th-order WENO reconstruction in space and 4th-order Runge–Kutta integration in time
+   [7].": in the authors' code, all finite volume computations (for both bathymetries) use
+   Clawpack's classic second-order wave-propagation method with the minmod limiter and
+   dimensional splitting, not SharpClaw.
+
+1. Section 3.2, p. 9 (arXiv p. 7), and Figure 2, p. 10 (arXiv p. 8): the 2D pseudospectral
+   code used for the curve "Variable-bathymetry solution (PS averaged)" in Figure 2 has the
+   term $u v_y$ in place of $u v_x$ in the equation for $v$, so it does not solve system (1)
+   exactly.
+
+1. Section 4.3, p. 14 (arXiv p. 13), Eq. (35): a closing parenthesis is missing; it should
+   read $\langle\eta\rangle(x,t) \approx A\,\mathrm{sech}^2\left(\alpha\sqrt{A}(x-Vt)\right)$.
+
+1. Section 4.3, p. 16 (arXiv p. 15), caption of Figure 11(a), "Computed FV surface height
+   (in black) versus y compared to (36) (dashed blue line), for x = 65.1375.": "(36)"
+   should read "(26)". The dashed curve is computed from (26), using the $y$-average of the
+   finite volume solution and its second difference in $x$, not from the
+   $\mathrm{sech}^2$ profile in (36).
+
+1. References, p. 17, ref. [15]: "Teng MH and Theodore YW" should read "Teng MH and Wu TY".
+   Journal version only.
+
+1. References, arXiv p. 15, ref. [2]: "Jean-Claud Saut" should read "Jean-Claude Saut".
+   arXiv v3 only.
