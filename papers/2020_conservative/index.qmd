@@ -6,3 +6,93 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2020_conservative in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Sci. Comput. 43(2):B508–B537) and
+for [arXiv v2](https://arxiv.org/abs/2009.09641v2). Section, equation, table, and figure
+numbers are the same in both. Each error is in both versions unless noted.
+
+1. Section 1, p. B509 (arXiv p. 2), Hamiltonian form
+   $\partial_t(\eta,u)^T = J\nabla\mathcal{E}$: both off-diagonal entries of $J$ should
+   have a minus sign, $-(I-D^2/6\,\partial_x^2)^{-1}\partial_x$.
+
+1. Section 1, p. B510 (arXiv p. 2), Eq. (8): the second line should read
+   $u_{\pm}(x,t) = \pm\frac{15}{2}\operatorname{sech}^2\left(\frac{3}{\sqrt{10}}\left(x\mp\frac{5}{2}t\right)\right)$.
+   As printed, the left-moving wave $(\eta_-,u_-)$ does not satisfy (1).
+
+1. Section 2.2, p. B513 (arXiv p. 5), Eq. (13): the condition on $\eta$ should read
+   $\partial_x^i\eta(a,t)=\partial_x^i\eta(b,t)$.
+
+1. Section 2.3, p. B515 (arXiv p. 6), Remark 2.1: "The projection in the first (mass)
+   equation of (19) does not need to be onto $\mathcal{P}^r_0$ but may instead be taken
+   onto $\mathcal{P}^r$ without any complications." With projection onto $\mathcal{P}^r$,
+   the semidiscretization still conserves mass but in general no longer conserves energy;
+   the proof of Proposition 2.1(ii) uses that $P^r_0[R]$ vanishes at $a$ and $b$. The
+   method used in the paper, (19), is unaffected.
+
+1. Section 2.4, p. B515 (arXiv p. 7), sentence: "Now we state a modified Galerkin
+   semidiscretization for the initial-periodic boundary value problem (11)–(13)."
+   "(11)–(13)" should read "(11), (13)".
+
+1. Section 3, p. B517 (arXiv p. 8), sentence: "We consider a timestep $0<\Delta t<1$ and a
+   uniform grid $0=t_0<t_1<\cdots<t_K=T$ with $t_{i+1}=t_i+(i+1)\Delta t$ for
+   $i=0,1,\ldots,K-1$." This should read $t_{i+1}=t_i+\Delta t$.
+
+1. Section 4.1, p. B520 (arXiv p. 11), sentence: "This particular solution satisfies a
+   nonhomogenous initial-boundary value problem of the form (11)–(13) with appropriate
+   right-hand sides in both the mass and momentum conservation equations." "(11)–(13)"
+   should read "(11), (12)": this test uses the reflecting boundary conditions (12), and
+   the solution (40) does not satisfy (13).
+
+1. Section 4.1, p. B520 (arXiv p. 11), Eq. (43): $\Delta x_5$ should read $\Delta x_4$;
+   there are five grid sizes.
+
+1. Section 4.1, p. B521 (arXiv pp. 11–12), sentence: "It is also noted that when $r=4$
+   the numerical method with $\Delta t=0.01$ reaches its limits with errors of the order
+   of $10^{-12}$." The value $\Delta t=0.01$ is wrong: all runs in Table 5 use
+   $\Delta t=\Delta x/10$, so $\Delta t=0.01$ is the coarsest grid, $\Delta x=0.1$, where
+   the errors in Table 5 are $2\times10^{-7}$ or larger.
+
+1. Section 4.2, p. B521 (arXiv p. 13), Eq. (45): the second line is missing a closing
+   parenthesis; it should read $u(x,t)=\mathrm{e}^{t/2}\sin(2\pi(x-t/2))$.
+
+1. Section 4.2, pp. B521–B522 (arXiv p. 13), sentence: "In the case of piecewise linear
+   elements in $\mathcal{P}^1$ the rates in the $H^1$-norm are improved, presumably because
+   of the replacement of the Dirichlet boundary conditions with periodic boundary
+   conditions." The tables do not show an improvement: for $r=1$ the $H^1$ rates are the
+   same for the two problems, $R_1\approx 1$ (Tables 2 and 7) and $\tilde{R}_1\approx 2$
+   (Tables 6 and 11).
+
+1. Section 4.3, p. B526 (arXiv p. 16), sentence: "The amplitude of the generated solitary
+   wave is $A\approx 0.5919$." This should read $A\approx 0.582$, the height of the wave
+   in Fig. 3.
+
+1. Section 4.3, arXiv p. 21: "conserning" should read "concerning", and "loosing" should
+   read "losing". arXiv v2 only.
+
+1. Section 5.1, p. B531 (arXiv p. 22), sentence: "The two solitary waves, generated using
+   the Petviashvili method as is described in Appendix A, have phase speeds $c_s=1.6$ and
+   $1.4$, respectively." Here and in the caption of Fig. 7 (p. B532; arXiv p. 23), $1.4$
+   should read $1.2$, as in the caption of Table 15. The smaller wave in Fig. 7(a) is lower
+   than the wave with $c_s=\sqrt{1.6}$ in Fig. 3, so its speed is below $\sqrt{1.6}$.
+
+1. Section 5.2, arXiv p. 24: "the values of $\gamma^n$ where very similar" should read
+   "were very similar". arXiv v2 only.
+
+1. Appendix A, p. B534 (arXiv p. 25), Eq. (50): the second line should read
+   $-c_s\left(u-\frac{1}{6}u_{\xi\xi}\right)+\eta+\frac{1}{2}u^2=0$.
+
+1. Appendix A, p. B534 (arXiv p. 25), Eq. (52): both off-diagonal entries of
+   $\mathcal{L}$ should be $-1$.
+
+1. Appendix A, p. B535 (arXiv p. 26), Eq. (54): $w$ should be $u$, so that the formula
+   reads
+   $\mathcal{L}_h(\mathbf{w},\boldsymbol{\chi}):=c_s(\eta,\phi)+\frac{1}{6}c_s(\eta_\xi,\phi_\xi)-(u,\phi)+c_s(u,\chi)+\frac{1}{6}c_s(u_\xi,\chi_\xi)-(\eta,\chi)$,
+   with $\boldsymbol{\chi}=(\phi,\chi)^T$.
+
+1. Appendix A, p. B535 (arXiv p. 26), sentence: "The exponent $\gamma$ can be any number
+   in the interval $[1,3]$." The interval should be open, $(1,3)$. Since $\mathcal{N}$ is
+   homogeneous of degree 2, the iteration maps $a\mathbf{w}_h$ to $a^{2-\gamma}\mathbf{w}_h$
+   when $\mathbf{w}_h$ solves (53), so for $\gamma=1$ or $\gamma=3$ it does not converge
+   from a multiple of the solution. The computations use $\gamma=2$.
