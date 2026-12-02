@@ -6,3 +6,80 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit barrios2025pseudo in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (ESAIM: Math. Model. Numer. Anal.
+59:729–748) and for [arXiv v2](https://arxiv.org/abs/2407.15365v2). Section, equation,
+theorem, figure, and table numbers are the same in both, except in the appendix:
+Eq. (A.1) and Tables A.1–A.4 of the journal version are Eq. (31) and Tables 9–12 in
+arXiv. Each error is in both versions. Below, $\bullet$ is the tree with one node and
+$[\tau_1,\dots,\tau_k]$ is the tree whose root has the children $\tau_1,\dots,\tau_k$.
+
+1. Section 2.1, p. 732 (arXiv p. 4): "The signed linear combinations of each tree with
+   each of its energy-preserving conjugates form a basis for the space of
+   energy-preserving B-series." These combinations span that space but are not linearly
+   independent; for example, those for bushy trees are zero (Example 1).
+
+1. Section 2.1, p. 733 (arXiv p. 5), Eqs. (6) and (7): a closing parenthesis is
+   missing; the left-hand side should read
+   $F_f(\tau) + (-1)^{m_j(\tau)} F_f(\tau^*(\ell_j))$.
+
+1. Section 2.1, p. 733 (arXiv p. 5): "One algebraic condition is obtained for each of
+   these sets." No condition is obtained for a set whose coefficient is free, such as a
+   tall tree with an odd number of nodes (Example 2). For example, at order 3 there are
+   two sets, $\{[[\bullet]]\}$ and $\{[\bullet,\bullet]\}$, but only one condition.
+
+1. Section 2.2, p. 734 (arXiv p. 6), PEP order six conditions, third row, right: the
+   first tree is drawn with five leaves (a tree of order 7). The condition should read
+   $\frac{1}{24}v([[\bullet,\bullet,\bullet,\bullet]]) - \frac{1}{6}v([\bullet,\bullet,\bullet,[\bullet]]) = 0$.
+
+1. Section 2.3, p. 735 (arXiv p. 7), Eq. (9): the constant term in the relation for
+   $u([[\bullet,\bullet]])$ should be $\frac{1}{12}$ (not $\frac{7}{12}$), and the
+   constant term in the relation for $u([\bullet,[\bullet]])$ should be $\frac{1}{8}$
+   (not $\frac{1}{6}$). The conditions (11) and (15) derived from them are correct.
+
+1. Section 2.4, p. 736 (arXiv p. 8), Eq. (13): in the second condition, the term
+   $72u([[[\bullet]],[\bullet]])$ should be $72u([\bullet,\bullet,[[\bullet]]])$. In the
+   tenth condition (the one spanning two lines), the term
+   $24u([[\bullet,\bullet],\bullet,\bullet])$ on the right-hand side should be
+   $24u([[\bullet],[\bullet,\bullet]])$. As printed, neither condition is satisfied by
+   the exact solution. The PEP methods of order 6 given in the paper satisfy the
+   corrected conditions.
+
+1. Section 2.4, p. 736 (arXiv p. 8): "Finally, using the standard expressions for the
+   elementary differentials, we obtain the following conditions on the Butcher
+   coefficients." Here "elementary differentials" should read "elementary weights".
+
+1. Section 2.4, p. 737 (arXiv p. 9), Eq. (16), second line: the term
+   $\sum_{i,j} b_i (a_{ij}c_j)^2$ should read $\sum_i b_i \left(\sum_j a_{ij}c_j\right)^2$.
+
+1. Section 4.1.1, p. 739 (arXiv p. 12), Eq. (21): the last expression should be
+   $\log(e_i/e_{i+1})/\log 2$, since $h_{i+1}/h_i = 1/2$.
+
+1. Section 4.1.2, p. 740 (arXiv p. 13): "This initial value lies on a periodic orbit just
+   inside a homoclinic connection, and the correct solution is shown in red in Figure
+   6a." "Figure 6a" (arXiv: "Figure 6(a)") should read "Figure 1a".
+
+1. Section 4.1.3, p. 740 (arXiv p. 13): "ilustrative" should read "illustrative".
+
+1. Section 4.1.3, p. 740 (arXiv p. 13), Eq. (24): the term $(x^2+y^2)$ should be
+   $\frac{1}{2}(x^2+y^2)$, so that
+   $H = \frac{1}{2}(p_x^2+p_y^2) + \frac{1}{2}(x^2+y^2) + \lambda\left(x^2y - \frac{y^3}{3}\right)$.
+   This is the Hamiltonian used in the paper's code, so the numerical results are
+   unaffected.
+
+1. Section 4.2.2, p. 743 (arXiv p. 16): the system (30) "is a model for the populations
+   of two competing biological species." It is a predator–prey model: $u_1$ is the
+   prey and $u_2$ the predator.
+
+1. References, p. 746 (arXiv p. 23), ref. [20] (Hairer, "Energy-preserving variant of
+   collocation methods"): the volume should be 5, not 2.
+
+1. Appendix A, p. 747 (arXiv p. 19), Eq. (A.1) (arXiv: Eq. (31)), PEP(4,2,5): the
+   abscissas $c_3$ and $c_4$ are swapped; they should be $c_3 = \frac{37}{63}$ and
+   $c_4 = \frac{19}{20}$ (the row sums of $A$). The numerical experiments are
+   autonomous, so they are unaffected.
+
+1. Appendix A, p. 748 (arXiv p. 21), Table A.4 (arXiv: Table 12), PEP(7,5,6): $c_3$
+   should read $0.29430105666234846$ $(= a_{31} + a_{32})$.
