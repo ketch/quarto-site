@@ -6,3 +6,24 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit mcnamara2004luminosities in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Variable Stars in the Local Group, ASP
+Conference Series 310:525–529).
+
+1. P. 525, two sentences: "Reddening corrections according to Schlegal et al. (1998) were
+   applied to the observed $(B-V)^{TO}$ values of the clusters." and "For small
+   reddening, $E(B-V) \le 0.25$ mag, the Schlegal et al. values are 0.01 mag larger on
+   average than the color excess values given in the Harris (1996) catalog."; and p. 528,
+   References, third entry: "Schlegal" should read "Schlegel", and the reference entry
+   should read "Schlegel, D.J., Finkbeiner, D.P., Davis, M. 1998, ApJ, 500, 525".
+
+1. P. 527, sentence: "Another way of presenting the data is to plot the $M_V$ values of
+   the HBs verses the HB types as in Fig. 3."; and p. 528, caption of Figure 3: "verses"
+   should read "versus".
+
+1. P. 527, sentence: "In Fig. 4 we plot the absolute magnitudes, $M_V$, of HBs as a
+   function of [HBR] for clusters that contain pulsating blue stragglers ($\delta$ Sct
+   stars)." Here "[HBR]" should read "HBR" (the horizontal-branch type, not a
+   logarithmic abundance ratio).
