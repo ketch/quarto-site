@@ -6,3 +6,110 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2019_shoaling in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Pure and Applied Geophysics
+177:1659–1674) and for [arXiv v1](https://arxiv.org/abs/1901.04148v1). The journal
+version was reorganized, so section, equation, and figure numbers differ; arXiv
+locations are given in parentheses. Each error is in both versions unless noted.
+
+1. Section 2, p. 1662, captions of Figs. 2 and 3: "a square pulse of width 10 km" and
+   "The initial pulse width is again 10 km" should say 30 km, which is the width shown
+   in the figures and used in the authors' code. Journal version only.
+
+1. Section 2, p. 1663 (arXiv: Section 1.2, p. 3), and Section 3, p. 1663, Eq. (7)
+   (arXiv: Section 2, p. 6, Eq. (2.1)): the initial velocity in the pulse should be
+   $u = A\sqrt{g/h_\ell}$, not $u = \sqrt{g/h_\ell}$; only then is the wave purely
+   right-going for any amplitude $A$.
+
+1. Section 3, p. 1663 (arXiv: Section 2, p. 6), paragraph after Eq. (7) (arXiv: (2.1)):
+   "Similarly, the Riemann solution must have a single intermediate state $u_m$." This
+   is not true: at the jump in bathymetry, $\eta$ and the discharge $hu$ are
+   continuous, but $u$ is not. There are two intermediate velocities $u_m^-$ and
+   $u_m^+$ with $h_\ell u_m^- = h_r u_m^+$, and the jump conditions should read
+   $(u_m^- - u_\ell) = -\sqrt{g/h_\ell}\,(\eta_m-\eta_\ell)$ and
+   $(u_r - u_m^+) = \sqrt{g/h_r}\,(\eta_r-\eta_m)$. With a single $u_m$, the printed
+   conditions give $\eta_m = 2\sqrt{h_r}A/(\sqrt{h_\ell}+\sqrt{h_r})$; the stated
+   results $\eta_m = C_TA$ and $\eta_m-\eta_\ell = C_RA$ are correct.
+
+1. Sections 3–5 and Appendix B, pp. 1664 (twice), 1665–1666, 1666, 1670, and 1672:
+   the references to "Appendix 1" should be to Appendix B ("We will show in Appendix 1
+   that the first wave departing to the right ..."), Appendix C ("This is shown
+   analytically in Appendix 1"), Appendix C ("this follows from the result in
+   Appendix 1"), Appendix A ("summarized in Appendix 1"), Appendix B ("the first two
+   expressions in (11) of Appendix 1"), and Appendix C ("the value found in Appendix 1
+   for a smooth transition"), respectively. Journal version only.
+
+1. Section 4, p. 1666 (arXiv: Section 2, p. 6): "The square pulse initial data
+   considered in Sect. 3 can be viewed as a jump discontinuity from $\eta=0$ up to
+   $\eta=A$ initially located at $x=\epsilon$, followed by another jump discontinuity
+   from $\eta=A$ back down to $\eta=0$ initially located at $x=\epsilon-w$, where $w$
+   is the width of the square wave." The jumps are located at $x=-\epsilon$ and
+   $x=-\epsilon-w$. Also, "Sect. 3" should read "Sect. 2" (journal version only; arXiv
+   v1 correctly refers to Section 1).
+
+1. Section 5, p. 1669 (arXiv: Section 4, p. 13), caption of Fig. 7 (arXiv: Fig. 4.1):
+   the contour levels "$0.025, 0.5, \ldots, 0.5$ m" are not an increasing sequence; in
+   the authors' code the contours are at $0.025, 0.05, \ldots, 0.575$ m.
+
+1. Section 5, p. 1669: "As in Fig. fig:japan1, the dashed green and blue lines show the
+   values of $C_G$ and $C_T$ as x varies." The reference should be to Fig. 8. Journal
+   version only.
+
+1. Section 6, p. 1670: "In Sect. 3 we showed that for a wave consisting of a
+   right-going jump discontinuity approaching a linear slope, there is a solution that
+   varies in a self-similar manner as the width of the continental slope is varied."
+   "Sect. 3" should read "Sect. 4". Journal version only.
+
+1. Appendix A, p. 1671 (arXiv: Section 1.3, p. 5): in "the amplitude of the
+   transmitted wave is close to $C_GA$ rather than $\bar C_TA$", $\bar C_TA$ should
+   read $C_TA$, the amplitude of a pulse of width $w\sqrt{h_r/h_\ell}$ that carries
+   the transmitted volume $\bar C_T wA$ (with $w$ the width of the initial pulse). The
+   volume of the negative trailing wave, given as "$(\bar C_T - C_G)A<0$", should be
+   $(\bar C_T - C_G\sqrt{h_r/h_\ell})\,wA<0$. The explanation of the trailing wave is
+   otherwise unaffected.
+
+1. Appendix A, p. 1672 (arXiv: Section 1.3, p. 5): the potential energy is
+   $\frac{1}{2}\rho g\int_{-\infty}^\infty \eta^2\,dx$; the quantity
+   $E = \rho g\int_{-\infty}^\infty \eta^2\,dx$ called "the potential energy" is the
+   total (potential plus kinetic) energy of a purely left- or right-going wave. The
+   energy balances that follow are unaffected.
+
+1. Appendix B, p. 1672 (arXiv: Section 3.1, p. 10), Eq. (15) (arXiv: (3.5)): the sum
+   omits the wave reflected directly at the first interface. The equation should read
+   $C_R^{\ell m}A + \sum_{n=0}^\infty C_T^{\ell m}C_R^{mr}(C_R^{m\ell}C_R^{mr})^n C_T^{m\ell}A = C_RA$,
+   with $C_R^{\ell m} = (\sqrt{h_\ell}-\sqrt{h_m})/(\sqrt{h_\ell}+\sqrt{h_m})$.
+
+1. Appendix C, p. 1673 (arXiv: Section 3.2, p. 10): the step should be
+   $\Delta h = (h_r-h_\ell)/(N+1)$, not $(h_r-h_\ell)/N$; as printed, $h_N = h_r =
+   h_{N+1}$. The factor $(h_r-h_\ell)/N$ in Eq. (21) (arXiv: (3.11), p. 11) changes in
+   the same way. The limit (23) is unaffected.
+
+1. Appendix C, p. 1673 (arXiv: Section 3.2, p. 11), Eq. (20) (arXiv: (3.10)): the
+   second-order term $\frac{\Delta h^2}{16h_i^2}$ should be
+   $\frac{3\Delta h^2}{32h_i^2}$. The result is unaffected, since these terms vanish in
+   the limit.
+
+1. References, p. 1674, Grezio et al. (2017): "lobal applications" should read "global
+   applications". Journal version only.
+
+1. Section 1.2, p. 3: in "by roughly the expected factor of $C_g = 2$", $C_g$ should
+   read $C_G$. arXiv v1 only.
+
+1. Section 1.3, p. 5, Eqs. (1.7)–(1.8): the first line of (1.7) should read
+   $\bar\eta^R + \bar\eta^T = \bar\eta$, and (1.8) should read
+   $\bar\eta^R = \frac{\sqrt{h_\ell}-\sqrt{h_r}}{\sqrt{h_\ell}+\sqrt{h_r}}\bar\eta \equiv \bar C_R\bar\eta$
+   and
+   $\bar\eta^T = \frac{2\sqrt{h_r}}{\sqrt{h_\ell}+\sqrt{h_r}}\bar\eta \equiv \bar C_T\bar\eta$.
+   arXiv v1 only.
+
+1. Section 2, p. 6: the Green's Law amplitudes "$(h(x)/h_\ell)^{1/4}A$" and
+   "$C_GA = (h_r/h_\ell)^{1/4}A$" should read $(h_\ell/h(x))^{1/4}A$ and
+   $C_GA = (h_\ell/h_r)^{1/4}A$. arXiv v1 only.
+
+1. Spelling: "discontiuities" and "intermiate" (caption of Fig. 3.1, p. 9), "latutude"
+   (Section 4, p. 12), "topograph" (caption of Fig. 4.1, p. 13), and "can very
+   independently" and "transmitted an reflected" (Section 5, p. 15) should read
+   "discontinuities", "intermediate", "latitude", "topography", "vary", and "and".
+   arXiv v1 only.
