@@ -6,3 +6,50 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2019_periodic in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Math. Sci. 18(4):1023–1040) and for
+[arXiv v2](https://arxiv.org/abs/1909.04937v2). Section and reference numbers are the
+same in both. The journal version numbers equations and figures by section ((1.1)–(4.4),
+Figs. 1.1–4.2); arXiv numbers them consecutively ((1)–(35), Figures 1–12). Each error is
+in both versions unless noted.
+
+1. Section 1, arXiv p. 2: "effecitve" should read "effective". arXiv v2 only.
+
+1. Section 1, arXiv p. 2: "strengh" should read "strength". arXiv v2 only.
+
+1. Section 1.5, p. 1030 (arXiv p. 8), caption of Fig. 1.6 (arXiv: Figure 6): "$Z_B=1$,
+   $Z_A=4$" should read "$Z_A=1$, $Z_B=4$", as in the text. The two assignments differ only
+   by a half-period shift of the medium, so the predicted shock positions in the figure
+   are the same.
+
+1. Section 2, p. 1031 (arXiv p. 10), sentence introducing Eq. (2.6) (arXiv: (16)): "terms
+   of order $\mathcal{O}(\delta)$" should read "terms of order $\mathcal{O}(1)$".
+
+1. Section 2, p. 1032 (arXiv p. 10), after Eq. (2.10) (arXiv: (20)): "Here we assumed
+   $\sigma_{1,\hat{\xi}}$ is periodic with respect to the fast variable $\hat{\xi}$, which is
+   a standard assumption in homogenization theory (see for instance [3,9] and references
+   therein)." The assumption needed (and the standard one) is that $\sigma_1$ is periodic
+   in $\hat\xi$; periodicity of its derivative alone does not make
+   $\langle\sigma_{1,\hat\xi}\rangle$ vanish. Likewise, before Eq. (2.12) (arXiv: (22)),
+   $u_1$ and $v_1$ (not $u_{1,\hat\xi}$ and $v_{1,\hat\xi}$) should be assumed periodic.
+   The homogenized system (2.13) is unaffected.
+
+1. Section 3.1, p. 1035 (arXiv p. 14), Remark 3.1 (arXiv: Remark 3.1.1): "The resolution
+   in all the experiments in this work is characterized by a mesh size of
+   $\Delta x=\Delta y=1/128$." The experiments in Fig. 4.2 (arXiv: Figure 12) also use
+   $\Delta x=1/64$ and $\Delta x=1/256$.
+
+1. Section 4, p. 1037 (arXiv p. 16), Eq. (4.4) (arXiv: (35)): the integrand is missing a
+   square root; this should read
+   $s_{\text{eff}}>c_m(\sigma_r):=\int_0^1\left(\frac{\sigma_r^\prime(x)}{\rho(x)}\right)^{1/2}dx$,
+   the mean sound speed, as stated in Section 5.
+
+1. Section 4, p. 1038 (arXiv p. 17), Fig. 4.2 (arXiv: Figure 12), caption and vertical
+   axis label: the plotted quantity is not the entropy lost but the normalized entropy
+   $\eta(20)/\eta(0)$, with $\eta$ as in (4.3) (arXiv: (34)). The conclusion drawn from the
+   figure is unaffected.
+
+1. References, p. 1040 (arXiv p. 20), reference [35]: the year should be 2018, the release
+   year of Clawpack 5.5.0.
