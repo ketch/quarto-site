@@ -6,3 +6,136 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2025_hyperbolization in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Nonlinearity 38(5):055002) and for
+[arXiv v2](https://arxiv.org/abs/2405.16841v2). Section, theorem, lemma, and figure numbers
+are the same in both, as are equation numbers up to (28). The journal version adds
+equation (29), so journal equation ($n$) is arXiv equation ($n-1$) for $n \ge 30$.
+Reference numbers differ. Each error is in both versions unless noted.
+
+1. Section 1.1, p. 2 (arXiv p. 2): "Benjamin–Bona–Mahoney" should read
+   "Benjamin–Bona–Mahony".
+
+1. Section 1.2, arXiv p. 3, sentence after (7): "Notice that $\omega_-$ has negative real
+   part proportional to $\tau^{-1}$, so there is a spurious mode but it decays quickly if
+   $\tau$ is small." It is $i\omega_-$ that has negative real part; $\omega_-$ is purely
+   imaginary when $4k^2\tau<1$. arXiv v2 only.
+
+1. Section 1.2, p. 5, caption of Figure 1: "at $t = 2$" should read "at $t \approx 0.067$".
+   The code in the paper's repository (`paper_examples.ipynb`) plots the third of 60 frames
+   stored during a run to $t = 2$. Journal version only.
+
+1. Sections 1.2, 1.3, 4.1 and 4.2, pp. 5, 7, 16 and 17, captions of Figures 1–4: "Bat $t$ ="
+   should read "at $t$ =". Journal version only.
+
+1. Section 2.2, p. 10 (arXiv p. 8), proof of Theorem 1: "Since $A$ is symmetric and $B$ is
+   skew-symmetric, $C = kA + iB$ is Hermitian." This holds only for odd $m$. For even $m$,
+   $P$ from (26) has the diagonal entry $p_{m/2,m/2} = -1$, so $B$ is not skew-symmetric
+   and $\omega$ is not real in general (compare (6) for the heat equation). Theorem 1 still
+   holds: $B$ is then a skew-symmetric matrix plus a negative semidefinite diagonal matrix,
+   so $\Lambda^{1/2}C\Lambda^{1/2}$ is a Hermitian matrix plus $i$ times a negative
+   semidefinite matrix, and every $\omega$ has non-positive imaginary part.
+
+1. Section 2.2, p. 10 (arXiv p. 8), Eqs. (27b)–(27c), and Section 2.3, p. 12 (arXiv p. 9),
+   Eqs. (34b)–(34c) (arXiv: (33b)–(33c)): the index ranges should be
+   $j = 1, \dots, \lceil m/2\rceil - 1$ in (27b) and $j = \lceil m/2\rceil, \dots, m-1$ in
+   (27c), and likewise in (34b)–(34c). For odd $m$ the printed ranges give the same system
+   as (26). For even $m$ they give the wrong sign in the equation for $q_{m/2}$, so by
+   Theorem 1 the printed system is unstable. For example, for $m = 2$ the printed (27b)
+   reads $\tau\partial_t q_1 = +(q_1 - \partial_x q_0)$, the opposite of (3b), and for
+   $m = 4$ it gives the opposite sign of (48c). As printed, the sentence after (27), "Note
+   that (27) is stable for $\sigma_0$ satisfying (12c)", and Theorem 3, which refers to
+   (27), are therefore false for even $m$. The proof of Theorem 3 uses $P$ from (26), and
+   the examples in Sections 1 and 4 use the correct signs.
+
+1. Section 2.2, p. 10: closing parentheses are missing in "Returning to the general
+   equation (12, since" and in "reduces to the original PDE (12.". Journal version only.
+
+1. Section 2.2, p. 11, sentence after (29): "zero except for the $((m+1)/2, (m+1)/2)$
+   diagonal entry equal to $-1$ if $m$ is even." This should be the $(m/2+1, m/2+1)$ entry
+   (the one that multiplies $q_{m/2}$); $(m+1)/2$ is not an integer for even $m$. Journal
+   version only.
+
+1. Section 2.2, p. 11, Eq. (29) and the paragraph around it: system (27) has the form
+   $Dq_t + Aq_x = (B_1+B_2)q$ (see (17a)), not $q_t + Aq_x = (B_1+B_2)q$, unless $\tau = 1$.
+   The quantity whose time derivative is zero for odd $m$ and non-positive for even $m$ is
+   therefore $\int q^\top D q\,dx = \int \left(q_0^2 + \tau\sum_{j\ge 1} q_j^2\right)dx$,
+   not $\|q\|^2$; for $\tau \ne 1$, $\|q\|^2$ can increase. In the first sentence of the
+   paragraph, the energy of the original problem (12) should be $\|u\|^2$, not $\|q\|^2$.
+   The conclusion of the paragraph is unaffected. Journal version only.
+
+1. Section 2.3, p. 11 (arXiv p. 8), sentence after (30) (arXiv: (29)): "if $m$ is even
+   then $\mathrm{sign}(\alpha_m) = (-1)^{m/2}$" should read "if $m$ is even then
+   $\sigma_0 = (-1)^{m/2}$"; (30) has no coefficient $\alpha_m$. Likewise, (34a) (arXiv:
+   (33a)) uses $\alpha_m$ for the coefficient that (30) calls $\sigma_0$.
+
+1. Section 2.3, p. 11 (arXiv p. 9), Eq. (32a) (arXiv: (31a)), and p. 12 (arXiv p. 9),
+   Eq. (34a) (arXiv: (33a)): $\partial_x^j q_{j-1}$ should read $\partial_x q_{j-1}$, and
+   in (32a) $\sigma_0\partial_x^m q_{m-1}$ should read $\sigma_0\partial_x q_{m-1}$, so that
+   (32a) reads
+   $\partial_t q_0 + \sum_{j=1}^{m-1}\alpha_j\partial_x q_{j-1} + \sigma_0\partial_x q_{m-1} = -\alpha_0 q_0$.
+
+1. Section 2.3, p. 12 (arXiv p. 9), proof of Theorem 2: "given by (34)" should read
+   "given by (32)" (arXiv: "(33)" should read "(31)"), and "the characteristic polynomial
+   of $A$" should read "the characteristic polynomial of $\hat A$".
+
+1. Section 3, p. 13, Theorem 3: "(12 with initial data $u(x, t = 0) \in \mathcal{F}$"
+   should read "(12) with initial data $u(x, t = 0) \in \mathcal{F}_n$ for some $n$".
+   Journal version only.
+
+1. Section 3.1, p. 13 (arXiv p. 10), Eq. (40) (arXiv: (39)): "$m = 0, 1, \dots, m-1$"
+   should read "$j = 0, 1, \dots, m-1$".
+
+1. Section 3.1, pp. 13–15 (arXiv pp. 10–11), Eq. (41) (arXiv: (40)), Lemma 3 property 4,
+   and proof of Theorem 3: the factor $\sigma_0$ is missing. The top-right entry of
+   $L_\tau$ should be $-ik\tau\sigma_0$ (the explicit matrix in (41) is the one for
+   $\sigma_0 = 1$), the eigenvalue in property 4 is
+   $\omega_0(\tau) = -\sigma_0\tau(ik)^m + \mathcal{O}(\tau^2)$, and $\exp(-t(ik)^m)$ should
+   read $\exp(-\sigma_0 t(ik)^m)$ throughout the proof of Theorem 3. As printed, these
+   formulas hold only for $\sigma_0 = 1$. The conclusion of Theorem 3 is unaffected.
+
+1. Section 3.1, p. 14 (arXiv p. 11), Lemma 3 property 2: "the remaining eigenvectors are
+   orthogonal to $r_0$" should read "the remaining eigenvectors have first component zero"
+   (that is, they are orthogonal to $e_1$); in general they are not orthogonal to $r_0$.
+   The proof of Theorem 3 needs only $R_0^{-1}\hat q(0) = \hat u(0)e_1$, which holds
+   because $r_0$ is the first column of $R_0$.
+
+1. Section 3.1, p. 14 (arXiv p. 11), Lemma 3 property 3 and its proof: "$L_\tau$ is
+   diagonalisable, and all of its eigenvalues have zero real part, for all $\tau > 0$."
+   This holds only for odd $m$. For even $m$, the diagonal entry $-1$ of $P$ means that
+   $\hat L_0$ is not skew-Hermitian and $L_\tau$ is not similar to a skew-Hermitian matrix.
+   For $m = 2$, $L_\tau = \begin{bmatrix} 0 & ik\tau \\ ik & -1 \end{bmatrix}$ has
+   eigenvalues $\left(-1 \pm \sqrt{1-4k^2\tau}\right)/2$, which have negative real part,
+   and it is not diagonalizable when $4k^2\tau = 1$. For even $m$ the eigenvalues of
+   $L_\tau$ have non-positive real part (by Theorem 1), which is what the proof of
+   Theorem 3 uses to bound $\exp(t\tau^{-1}\Omega_\tau)$, but the argument given does not
+   show that $L_\tau$ is diagonalizable. Also, the parenthesis in "(see the proof of
+   theorem 1." is not closed.
+
+1. Section 3.1, p. 14 (arXiv p. 11), proof of Lemma 3 properties 1–2: "Let $\hat L_0$
+   denote the matrix obtained by removing the first row and last column of $L_0$" should
+   read "removing the first row and first column of $L_0$".
+
+1. Section 3.1, p. 14 (arXiv p. 11), proof of Theorem 3: "The solution of (12) can be
+   written as $q_j(x,t) = \hat q_j(t)e^{ikx}$" should read "The solution of the hyperbolized
+   system can be written as ...".
+
+1. Section 4.1, p. 15 (arXiv p. 12), sentence after (43) (arXiv: (42)): the dispersion
+   relation should read $\omega(k) = k^2 - \kappa|u_0|^2$.
+
+1. Section 4.1, p. 16 (arXiv p. 12): "one of the roots is equal to
+   $k^2 + \mathcal{O}(k^4\tau^2)$" should read "$k^2 + \mathcal{O}(k^4\tau)$"; the root is
+   $k^2 - k^4\tau + \mathcal{O}(k^6\tau^2)$. The conclusion is unaffected.
+
+1. Section 4.2, p. 17 (arXiv p. 13), caption of Figure 4: "Cammasa–Holm" should read
+   "Camassa–Holm".
+
+1. References, p. 20 (arXiv p. 16), ref. [6] (arXiv: [5]): the title should read "Sur une
+   forme de l'équation de la chaleur éliminant le paradoxe d'une propagation instantanée"
+   (printed: "la paradoxe" and "instantantee").
+
+1. References, p. 21 (arXiv p. 17), ref. [22] (arXiv: [20]): the chapter "Basic aspects of
+   hyperbolic relaxation systems" is by W.-A. Yong alone; the printed author list, which
+   names Yong twice, is wrong.
