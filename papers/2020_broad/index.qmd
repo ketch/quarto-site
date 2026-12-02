@@ -6,3 +6,145 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2020_broad in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Comput. Phys. 29(4):979–1029) and
+for [arXiv v2](https://arxiv.org/abs/2006.14802v2). Section and equation numbers are the
+same in both. Definitions, theorems, lemmas and remarks are numbered differently (arXiv
+uses one counter per section for all of them); both numbers are given. Each error is in
+both versions unless noted.
+
+1. Section 2.2, p. 984 (arXiv p. 5): in the sentence "Compatibility of first- and
+   second-derivative operators means that for any other choice of $D_2$ we have
+   $-u^T A_2 u \le u^T D_1^T M D_1 u$, i.e. the wide-stencil operator is the least
+   dissipative (for the heat equation) of all compatible operators.", the inequality
+   should read $-u^T A_2 u \le -u^T D_1^T M D_1 u$.
+
+1. Section 2.3, pp. 984–985 (arXiv p. 5), Definitions 2.8 and 2.9 (arXiv: Definitions
+   2.10 and 2.11), Eqs. (2.11) and (2.13): $MD_2$ should read $MD_4$ in both equations.
+
+1. Section 2.5, p. 986 (arXiv p. 7), Remark 2.3 (arXiv: Remark 2.13), Eq. (2.19):
+   $u_+(x_{N_r,r})$ should read $u_+(x_{1,r})$, the value from the right element at the
+   interface $x_{1,r} = x_{N_l,l}$.
+
+1. Section 2.5, p. 987 (arXiv p. 7), proof of Theorem 2.2 (arXiv: Theorem 2.16), Eq.
+   (2.21): $e_{L,r} u_r$ should read $e_{L,r}^T u_r$ (twice), so that the second line reads
+   $-(e_{R,l}^T u_l)^2 + 2(e_{R,l}^T u_l)(e_{L,r}^T u_r) - (e_{L,r}^T u_r)^2 \le 0$.
+
+1. Section 2.6, pp. 988–989 (arXiv pp. 8–9), Theorems 2.3, 2.4 and 2.5 (arXiv: Theorems
+   2.17, 2.22 and 2.23), mass matrix $M$ in Eqs. (2.22), (2.26) and (2.28): $M_-$ and
+   $M_+$ should read $M_l$ and $M_r$; e.g. the middle diagonal entry should read
+   $(M_l)_{N_l,N_l} + (M_r)_{1,1}$.
+
+1. Section 2.6, pp. 988–989 (arXiv pp. 8–9), proofs of Theorems 2.3 and 2.4 (arXiv:
+   Theorems 2.17 and 2.22), Eqs. (2.23) and (2.27): the upper left block should read
+   $-(e_{L,l} e_{L,l}^T)_{1:N_l-1,1:N_l-1}$. The theorems are unaffected.
+
+1. Section 2.6, p. 990 (arXiv p. 10), Remark 2.7 (arXiv: Remark 2.24): "the SBP property
+   (2.6)" (arXiv: "(2.7)") should read "the SBP property (2.8)".
+
+1. Section 3, p. 994 (arXiv p. 13): in the sentence "In general the new solution $u^n$
+   will not be conservative, so we replace the update formula (3.3b) with an update in
+   the same direction but of a (possibly) different length:", $u^n$ should read
+   $u^{n+1}$.
+
+1. Section 4, p. 995 (arXiv p. 14): in the sentence "For some of the equations studied
+   (namely, the Fornberg-Whitham, Camassa-Holm, Hone-Holm, and BBM-BBM equations) we
+   also require that the various discrete derivative operators commute.", "Hone-Holm"
+   should read "Holm-Hone".
+
+1. Section 4.1.3, p. 998 (arXiv p. 16), Eq. (4.9): the solitary wave should read
+   $u(t,x) = A\,\mathrm{sech}^2(K(x-ct))$ instead of $A\cosh(K(x-ct))$.
+
+1. Section 4.2.1, p. 1001 (arXiv p. 18), text after Eq. (4.13) and Theorem 4.2 (arXiv:
+   Theorem 4.4): the parameter $q$ in "for $q = 2$", "For general $q \in \mathbb{N}$" and
+   "with $q = 2$" is never defined. It refers to the generalized nonlinearity
+   $f(u) = u^q/q$, which is not introduced in the paper.
+
+1. Section 4.3.1, p. 1004 (arXiv p. 21), proof of Theorem 4.3 (arXiv: Theorem 4.5), Eq.
+   (4.21), first line: the minus sign should be removed, so that it reads
+   $\mathbf{1}^T M \partial_t u = \mathbf{1}^T M (I - D_{2,a})^{-1}\bigl((I - D_{2,a})\partial_t u\bigr)$.
+
+1. Section 4.3.1, p. 1005 (arXiv p. 22), Remark 4.4 (arXiv: Remark 4.7): in the sentence
+   "Similarly to the FW equation and in contrast to the BBM equation, an additional
+   restriction on the first- and second-derivative operators arises for the CH equation:
+   They need to commute to conserve the quadratic invariant (4.19b) unless the splitting
+   parameter is chosen as α = 1/2.", "the quadratic invariant (4.19b)" should read "the
+   linear invariant (4.19a)". Theorem 4.3 and its proof state this correctly: the
+   quadratic invariant is conserved for any $D_{2,a}$, $D_{2,b}$ and $\alpha$.
+
+1. Section 4.4.1, p. 1008 (arXiv p. 25), Remark 4.6 (arXiv: Remark 4.10), Eq. (4.33):
+   the factor $\frac12$ in the definition (4.28b) of $J_2^{DP}$ is missing; the equation
+   should begin $2J_2^{DP}(u) = v^T M (I - D_2) u$, and the bounds that follow should read
+   $\|u\|_M^2 \le 8 J_2^{DP}(u)$ and $\|u\|_M^2 \ge 2 J_2^{DP}(u)$. The final estimate
+   $\|u(t)\|_M^2 \le 4\|u^0\|_M^2$ is unaffected.
+
+1. Section 4.4.1, p. 1008 (arXiv p. 25): in the sentence "A smooth traveling wave
+   solution with speed c = 1.2 computed numerically using the Petviashvili method in the
+   periodic domain [−40,40] was used to verify the conservation properties of the
+   semidiscretization (4.20).", "(4.20)" should read "(4.29)".
+
+1. Section 4.5.1, p. 1011 (arXiv p. 27), proof of Theorem 4.5 (arXiv: Theorem 4.11):
+   $J_1^{HH}$ in (4.40) and (4.41) should read $J_2^{HH}$, $J_2^{HH}$ in (4.42) should
+   read $J_3^{HH}$, and $D_4$, $D_2$ in (4.41) should read $D_{4,b}$, $D_{2,b}$.
+
+1. Section 4.5.2, p. 1012 (arXiv p. 28): the sentence "As for the BBM equation and in
+   contrast to the FW, CH, and DP equations, nodal continuous Galerkin methods using
+   Lobatto-Legendre bases with wide stencil operator $D_2 = D_1^2$ yield EOC ≈ p + 1 for
+   odd polynomial degrees p and EOC ≈ p for even p." should not contrast the CH equation:
+   Section 4.3.2 and Table 1 report the same orders for it. It should read "As for the
+   BBM and CH equations and in contrast to the FW and DP equations, ...".
+
+1. Section 4.6, p. 1013 (arXiv p. 29), Theorem 4.6 (arXiv: Theorem 4.12), and p. 1015
+   (arXiv p. 30), Theorem 4.7 (arXiv: Theorem 4.13): conservation of the energy (4.47c)
+   also requires the mass matrix $M$ to be diagonal, as in Theorems 4.1–4.5. The proofs
+   use $\frac{d}{dt}\langle u^2, 1+\eta\rangle_M = \langle \partial_t u, 2(1+\eta)u\rangle_M + \langle \partial_t\eta, u^2\rangle_M$,
+   which holds for all $u$, $\eta$ only if $M$ is diagonal; the proof of Theorem 4.7 also
+   uses $M\partial_t u = P_D^T M\partial_t u$. For example, with continuous linear finite
+   elements on a nonuniform periodic grid, the consistent (non-diagonal) mass matrix, and
+   $D_2 = D_1^2$, the semidiscretization (4.48) does not conserve
+   $\langle\eta,\eta\rangle_M + \langle u^2, 1+\eta\rangle_M$. Accordingly, the sentence
+   in Section 4, p. 995 (arXiv p. 14), "Most of the proposed methods (all except for the
+   BBM-BBM system) require that the discrete derivative operators have a diagonal mass
+   matrix." should not exempt the BBM-BBM system. All numerical experiments use diagonal
+   mass matrices, so they are unaffected.
+
+1. Section 4.6, p. 1013 (arXiv p. 29), Theorem 4.6 (arXiv: Theorem 4.12), and p. 1017
+   (arXiv p. 32), caption of Figure 7: "quadratic invariant" should read "cubic
+   invariant", since (4.47c) is cubic.
+
+1. Section 4.6, p. 1013 (arXiv p. 29), proof of Theorem 4.6 (arXiv: Theorem 4.12),
+   second and third lines of the display: every term has the wrong sign; the second line
+   should read
+   $\langle u + \eta u, 2\eta + u^2\rangle_L + 2\langle \eta + \frac12 u^2, (1+\eta)u\rangle_L$,
+   and all signs in the third line should be reversed. The sum is still zero.
+
+1. Section 4.6, p. 1015 (arXiv pp. 30–31), proof of Theorem 4.7 (arXiv: Theorem 4.13),
+   Eqs. (4.56) and (4.57): $2D_1\partial_t\eta$ should read $D_1\partial_t\eta$ (second
+   and third lines of (4.56), and twice in (4.57)). In addition, in (4.57)
+   $D_{2,D}\partial_t u$ should read $2D_{2,D}\partial_t u$, $(u+\eta u) + D_1\partial_t\eta$
+   should read $(u+\eta u) - D_1\partial_t\eta$, and $(2\eta+u^2) - D_1\partial_t u$
+   should read $(2\eta+u^2) - 2D_1\partial_t u$. With these corrections the proof is
+   valid for diagonal $M$.
+
+1. Section 4.6.1, p. 1016 (arXiv p. 31): in the sentence "Again, only the narrow-stencil
+   operators result in energy-conservative methods.", "narrow-stencil" should read
+   "wide-stencil", in agreement with Theorem 4.6, the caption of Figure 7 and Table 1.
+
+1. Section 5, p. 1021 (arXiv p. 36), Table 1, column FW (4.13), rows CG wide and CG
+   narrow, even $p$: the EOC should read $\approx p$ instead of $\approx p+1$, as stated
+   in Section 4.2.2 and shown in Figure 3.
+
+1. References, p. 1022 (arXiv p. 37), [4]: "57(13–30), 1 (2010)" (arXiv: "57.13–30
+   (2010), p. 1") should read "57, 13–30 (2010)".
+
+1. References, p. 1023 (arXiv p. 38), [19]: the title should read "Local discontinuous
+   Galerkin methods for the Boussinesq coupled BBM system"; the printed title repeats
+   part of itself.
+
+1. References, p. 1023, [17]: "Kortewegde Vries" should read "Korteweg–de Vries".
+   Journal version only.
+
+1. References, p. 1028, [100]: the pages "7192" should read "71–92". Journal version
+   only.
