@@ -6,3 +6,122 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2019_energystability in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Numer. Anal. 58(6):3382–3405) and
+for [arXiv v2](https://arxiv.org/abs/1909.13215v2). Section, theorem, proposition,
+example, and figure numbers are the same in both versions. Equations are numbered by
+section in the journal version and consecutively in the arXiv version; arXiv equation
+numbers are given in parentheses. Each error is in both versions unless noted.
+
+1. Section 1, p. 3382 (arXiv p. 1): "Other examples occur in the field of plasma physics
+   when a hybrid method is used and the motion of macroparticles is coupled in an
+   operator splitting approach to the evolution of the magnetic field, which is
+   determind as the solution of a linear hyperbolic PDE with time-dependent coefficients
+   [20, 37]." "determind" should read "determined".
+
+1. Section 1, p. 3383 (arXiv p. 2): "If these modifications are implemented after a full
+   Ruge–Kutta step, they belong to the same general class of projection methods as
+   relaxation and orthogonal projection schemes." "Ruge–Kutta" should read
+   "Runge–Kutta".
+
+1. Section 3.1, p. 3386 (arXiv p. 4), proof of Theorem 3.2, first sentence:
+   $\lambda(c_j) = 0$ should read $\lambda(c_j \Delta t) = 0$.
+
+1. Section 3.1, p. 3388 (arXiv p. 7), proof of Proposition 3.7, after Eq. (3.10)
+   (arXiv: (17)): "The coefficient multiplying $\Delta t^2$ is nonpositive. If this
+   coefficient is negative, the energy is nonincreasing if the time step $\Delta t$ is
+   small enough." The case distinction that follows treats the coefficients of
+   $\Delta t^2$ and $\Delta t^4$ as fixed, but they depend on $\Delta t$ through
+   $L_1 = L(\Delta t)$. For example, if $L$ is Lipschitz continuous, then
+   $\|L_0 u_0 - L_1 u_0\|^2 = \mathcal{O}(\Delta t^2)$, so the $\Delta t^2$ term is of
+   the same order as the $\Delta t^4$ terms. The proof is therefore incomplete; the
+   proposition still holds.
+
+1. Section 3.3, p. 3390 (arXiv p. 9), caption of Figure 1: "operato" should read
+   "operator".
+
+1. Section 4, pp. 3390–3391 (arXiv p. 9), Eqs. (4.2) and (4.3) (arXiv: (25) and (26)):
+   the remainder in (4.2) should be $\mathcal{O}(\Delta t^{n})$, since the first omitted
+   trees have order $n+1$; correspondingly, the remainder in (4.3) should be
+   $\mathcal{O}(\Delta t^{n+2})$.
+
+1. Section 4, p. 3391 (arXiv p. 10), Example 4.2, last sentence:
+   $-\frac{7}{12}\|u\|^{10} + \mathcal{O}(\Delta t^5)$ should read
+   $-\frac{7}{12}\Delta t^4 \|u\|^{10} + \mathcal{O}(\Delta t^5)$.
+
+1. Section 4, p. 3392 (arXiv pp. 10–11), Example 4.3, Eq. (4.8) (arXiv: (31)): four
+   terms are wrong. In the $\Delta t^7$ bracket,
+   $-\frac{45}{22528}\langle f'f, f''(f'f'f, f)\rangle$ should read
+   $-\frac{45}{22528}\langle f'f, f'f'''(f, f, f)\rangle$ (the coefficient of
+   $\langle f'f, f''(f'f'f, f)\rangle$ is zero for this method). In the $\Delta t^8$
+   bracket, $-\frac{-20723}{21626880}$ should read $-\frac{20723}{21626880}$,
+   $\frac{255}{7744}\langle f'f'f, f'''(f'f, f, f)\rangle$ should read
+   $\frac{225}{7744}\langle f'f'f, f'''(f'f, f, f)\rangle$, and
+   $\frac{265}{61952}\langle f''(f,f), f'''(f'f, f, f)\rangle$ should read
+   $\frac{255}{61952}\langle f''(f,f), f'''(f'f, f, f)\rangle$. All four terms vanish
+   when $f'f = 0$, so the conclusions of Example 4.3 are unaffected.
+
+1. Section 4.1, p. 3394 (arXiv p. 12), proof of Theorem 4.6, Eq. (4.13) (arXiv: (36)):
+   the right-hand side is missing the factor $1/(k!)^2$ that comes from the symmetry
+   $\sigma = k!$ of the bushy tree with $k$ leaves; it should read
+   $\frac{\Delta t^{2k+2}}{(k!)^2} \sum_{i,j=1}^s (b_i b_j - b_i a_{ij} - b_j a_{ji}) c_i^k c_j^k \|f^{(k)}(f, \dots, f)\|^2 + \mathcal{O}(\Delta t^{2k+3})$.
+   The sign is unchanged, so Theorem 4.6 still holds.
+
+1. Section 4.1, p. 3395 (arXiv p. 13), proof of Theorem 4.8, Eq. (4.16) (arXiv: (39)):
+   the first term should be $\bigl(b^T c^k / c_{i_{\max}}^k\bigr)^2$ (the exponent $k$
+   on $c_{i_{\max}}$ is missing), and $e_{i_{\max}}^k$ on the right should read
+   $e_{i_{\max}}$.
+
+1. Section 4.2, p. 3396 (arXiv p. 14), proof of Theorem 4.12, paragraph after Eq. (4.20)
+   (arXiv: (43)): $-\frac{1}{16}\Delta t^6 \|f''(f,f)\| < 0$ should read
+   $-\frac{1}{16}\Delta t^6 \|f''(f,f)\|^2 < 0$. Likewise, in the next paragraph, "the
+   one proportional to $\|f^{(k)}(f, \dots, f)\|$" should read "the one proportional to
+   $\|f^{(k)}(f, \dots, f)\|^2$".
+
+1. Section 4.3, pp. 3397–3398 (arXiv p. 15), Eqs. (4.23) and (4.24) (arXiv: (46) and
+   (47)): the first sum $b_j \sum_{i=1}^s c_i$ should read $b_j \sum_{i=1}^s b_i c_i$,
+   so that the constraint is
+   $b_j \sum_{i=1}^s b_i c_i - \sum_{i=1}^s b_i c_i a_{ij} - b_j \sum_{i=1}^s a_{ji} c_i = 0$.
+   With this correction, the sentence after (4.24), "By summing over $j$ and using the
+   order conditions for order 3, it becomes clear that some nodes $c_i$ must be negative
+   if this constraint should be satisfied," is wrong: summing over $j$ gives
+   $\frac12 - \frac13 - \frac16 = 0$ for every third-order method, so nothing follows
+   about the signs of the nodes. For example, the third-order method with
+   $a_{21} = 7/12$, $a_{31} = -3/28$, $a_{32} = 6/7$, $b = (5/21, 3/7, 1/3)$ has nodes
+   $c = (0, 7/12, 3/4)$ and satisfies the constraint. The main point of Section 4.3,
+   that terms such as $\|f'f'f\|^2$ cannot be controlled, is unaffected.
+
+1. Section 5, p. 3398 (arXiv p. 16), proof of Theorem 5.1, case 2: "$Lv \neq 0$ but
+   $L^2 v = 0$" should read "$L u_0 \neq 0$ but $L^2 u_0 = 0$".
+
+1. Section 5.1, p. 3398 (arXiv p. 16), proof of Theorem 5.2, Eq. (5.4) (arXiv: (51)):
+   this should read
+   $\|u_+\|^2 - \|u_0\|^2 = \Delta t^2 \bigl(\langle f(y_2), f(y_2)\rangle - \langle f(u_0), f(y_2)\rangle\bigr) = 0$.
+
+1. Section 5.1, p. 3399 (arXiv p. 16), Eq. (5.5) (arXiv: (52)): $r$ should read $r_0$
+   throughout the formula for $\theta_h$.
+
+1. Section 5.1, p. 3399 (arXiv p. 17), proof of Theorem 5.3(a), Eq. (5.8) (arXiv: (55)):
+   the final "$= 0$" should be removed, so that the equation reads
+   $2b_2 a_{21} r s = b_1^2 r^2 + b_2^2 s^2 (1 + a_{21}^2 \Delta t^2 r^2) + 2 b_1 b_2 r s$.
+
+1. Section 5.1, p. 3399 (arXiv p. 17), proof of Theorem 5.3(a): "Taking $a_{21} = 0$
+   implies (by (5.8)) that the ratio $r/s$ is equal to a constant independent of
+   $\Delta t$ or $u$, which is not possible." If $a_{21} = 0$, then $y_2 = u_0$, so
+   $s = r$ and $r/s = 1$ is constant; this is not a contradiction. Instead, (5.8) then
+   reads $0 = (b_1 r + b_2 s)^2 = r^2$ by consistency, which contradicts $r \neq 0$. The
+   conclusion $a_{21} \neq 0$ still holds.
+
+1. Appendix A, arXiv p. 20: "accompagnying" should read "accompanying". arXiv v2 only.
+
+1. References, p. 3403 (arXiv p. 21), reference [8]: "Departement of Numerical Analysis
+   and Computing Sciences" should read "Department of Numerical Analysis and Computing
+   Sciences".
+
+1. References, p. 3405, reference [40]: "vNotes on Mathematics and Its Applications 4"
+   should read "Notes on Mathematics and Its Applications 4". Journal version only.
+
+1. References, p. 3405, reference [46]: "vol. of Proceedings in Applied Mathematics 109"
+   should read "vol. 109 of Proceedings in Applied Mathematics". Journal version only.
