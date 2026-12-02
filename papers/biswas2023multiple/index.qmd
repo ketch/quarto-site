@@ -6,3 +6,110 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit biswas2023multiple in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 97:4) and for
+[arXiv v1](https://arxiv.org/abs/2302.05235v1). Section, equation, figure, and table numbers
+are the same in both; Lemma 1 and Theorem 1 are Lemma 4.1 and Theorem 4.2 in arXiv. Journal
+page numbers are the printed "Page N of 26" numbers. Each error is in both versions unless
+noted.
+
+1. Section 1, p. 2 (arXiv p. 2): "Only symplectic RK methods preserve quadratic invariants
+   [7], and such methods must be fully implicit." Such methods must be implicit, but not
+   fully implicit: diagonally implicit symplectic methods exist, for example the two-stage
+   method with $a_{11}=a_{22}=1/4$, $a_{21}=1/2$, $a_{12}=0$, $b=(1/2,1/2)$ (two half
+   steps of the implicit midpoint rule).
+
+1. Section 3, arXiv p. 4: "The basic idea to conserve $\ell \ge 1$ invariants is to use a
+   set of $\ell$ linearly-independent embedded RK methods (each of order at least 2) and
+   find a suitable direction in the plane spanned by directions induced by those $\ell$
+   methods so that the invariants are preserved:" The requirement "(each of order at least
+   2)" should be removed: Theorem 4.2 requires only $p_i \ge 1$ for the embedded methods,
+   and SSPRK(2,2) (Table 2) uses a first-order embedded method. arXiv v1 only.
+
+1. Section 4, arXiv p. 5, proof of Lemma 4.1, Eq. (14), first line: $G_i(u(t_n))$ should
+   read $G(u(t_n))$. arXiv v1 only.
+
+1. Section 4, p. 6 (arXiv p. 6), statement of Theorem 1 (arXiv: Theorem 4.2):
+   "generealized" should read "generalized".
+
+1. Section 4, p. 7 (arXiv p. 7), proof of Theorem 1 (arXiv: Theorem 4.2), after (20) and
+   after (21): $\Gamma = \mathcal{O}(\Delta^{p-1})$ should read
+   $\Gamma = \mathcal{O}(\Delta t^{p-1})$ (twice).
+
+1. Section 5.1, p. 9 (arXiv p. 8), Fig. 1, both panels: the reference-slope labels
+   $\mathcal{O}(t^2)$, …, $\mathcal{O}(t^5)$ should read $\mathcal{O}(\Delta t^2)$, …,
+   $\mathcal{O}(\Delta t^5)$; the horizontal axis is $\Delta t$.
+
+1. Section 5.1, arXiv p. 8: "Note that we get better order of accuracy than the
+   theoretically expected orders for all the MRRK methods." Fig. 1(b) shows that each MRRK
+   method converges at the expected order, as the journal version states. arXiv v1 only.
+
+1. Sections 5.1, 5.2, and 5.3.2, Figs. 3 (p. 9), 5 (p. 10), and 10 (p. 14) (arXiv pp. 9,
+   10, 14), vertical-axis labels: "Error in q" should read "Error". In Figs. 3 and 5 the
+   unknown is $u$, and in Fig. 10 the plotted error is the maximum over all four components
+   $(q_1, q_2, p_1, p_2)$.
+
+1. Section 5.2, p. 10 (arXiv p. 9), section heading: "Bi-Hamitonian" should read
+   "Bi-Hamiltonian".
+
+1. Section 5.2, p. 10 (arXiv p. 9): "where λ, μ, ν > 0, abc = −1 and ν = μb − λab." The
+   parameters used in the next sentence, $(\lambda,\mu,\nu) = (0,1,-1)$, violate this
+   condition. The condition is not needed: $H_1$ and $H_2$ in (26) are conserved whenever
+   $abc=-1$ and $\nu = \mu b - \lambda a b$, so "λ, μ, ν > 0" should be dropped.
+
+1. Section 5.3.1, p. 11 (arXiv p. 11), Eq. (28c): "We now study Kepler's Two-Body problem
+   with three invariants to demonstrate that the relaxation process can conserve more than
+   two invariants for a system." The third invariant is a function of the other two:
+   $\|V\|_2^2 = 1 + 2HL^2$. Any method that conserves $H$ and $L$ therefore also conserves
+   $A$, the matrix $B(u^n)$ in Lemma 1 is singular for this choice of invariants, and the
+   example does not show conservation of more than two independent invariants. The
+   computed results in Figs. 6 and 7 are unaffected.
+
+1. Section 5.3.1, p. 11 (arXiv p. 12), and Appendix A, p. 21 (arXiv p. 21), Table 3:
+   "Together with the baseline methods, the relaxation versions of these methods now
+   require two more "independent" embedded methods to solve the system as it has three
+   conserved quantities." For SSPRK(3,3) the three weight vectors in Table 3 all have
+   $b_1 = b_2$, so they are linearly dependent (rank 2), contrary to the requirement in
+   Section 3 that the $\ell$ embedded methods be linearly independent.
+
+1. Section 5.3.2, p. 12 (arXiv p. 12), Eqs. (30c) and (30d): the coefficient $\mu$ of the
+   last term should be $3\mu/2$, so that the system conserves $H$ in (31a):
+   $\dot p_i = -\frac{q_i}{(q_1^2+q_2^2)^{3/2}} - \frac{3\mu}{2}\frac{q_i}{(q_1^2+q_2^2)^{5/2}}$.
+   The computations used the correct system.
+
+1. Section 6, p. 13 (arXiv p. 13): "Kortweg" should read "Korteweg".
+
+1. Section 6, p. 15 (arXiv p. 15), Eq. (35b): this should read
+   $\eta_1 := \frac{\Delta x}{2}\sum_j |U_j|^2$, consistent with the energy (33b). The
+   energy values in Table 1 were computed with this definition.
+
+1. Section 6.2, p. 18 (arXiv p. 18), Eq. (36): the sums are not Simpson's rule (as
+   printed, $U_3, \dots, U_{N-1}$ all get weight 6). With $N$ even and $U_{N+1} = U_1$, the
+   first bracket should read
+   $U_1^3 + 4\sum_{j=2,4,\dots,N} U_j^3 + 2\sum_{j=3,5,\dots,N-1} U_j^3 + U_{N+1}^3$, and
+   the second bracket likewise with $V_j^2$. The computations used the correct rule.
+
+1. Appendix A, p. 22 (arXiv p. 21), Table 4: the weights should read
+   $b^1 = (1/4, 0, 3/4)$.
+
+1. Appendix A, p. 23 (arXiv p. 21), Table 6: the MRRK Fehlberg(6,4) method of Section 5
+   computes $u^{n+1}$ with the fourth-order weights $b^2$ and uses $(A,b^3)$ and
+   $(A,b^4)$ as the embedded methods; the fifth-order weights $b^1$ are not part of it.
+   With the convention of Section 3 that $b^1$ defines $u^{n+1}$, the table instead
+   describes a fifth-order base method.
+
+1. Appendix A, p. 24 (arXiv p. 22), Table 7 caption: $(A,b^3)$ is third order, not fourth
+   order; all four fourth-order conditions fail (e.g. $\sum_j b^3_j c_j^3 - 1/4 \approx
+   -0.020$). The same correction applies to the DP(7,5) entry in the list of methods in
+   Section 5, p. 8 (arXiv p. 7), and to the sentence in Section 5.3.1, p. 11 (arXiv
+   p. 12), "The new embedded methods are provided in the Appendix A each having order of
+   accuracy one less than that of the corresponding baseline method." The results are
+   unaffected, since Theorem 1 requires only $p_i \ge 1$.
+
+1. Appendix B, p. 25 (arXiv p. 22), Eq. (39): in the first fraction of the numerator,
+   $\beta_3\,\mathrm{csch}^2(\xi_3)$ should read $\beta_3\,\mathrm{sech}^2(\xi_3)$, and in
+   the denominator, $\sqrt{2\beta_3}\tanh(\xi_3) - \sqrt{2\beta_1}\coth(\xi_1)$ should read
+   $\sqrt{2\beta_3}\tanh(\xi_3) - \sqrt{2\beta_1}\tanh(\xi_1)$. The computations used the
+   correct solution.
