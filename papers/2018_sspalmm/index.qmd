@@ -6,3 +6,88 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2018_sspalmm in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Math. Comp. 87(313):2295–2320) and for
+[arXiv v2](https://arxiv.org/abs/1601.03637v2). Section numbers are the same in both;
+theorem, lemma, definition, remark, and example numbers differ (arXiv numbers each kind
+separately), and both are given where they differ. The arXiv version writes $y$ for
+$\xi$. Each error is in both versions unless noted.
+
+1. Section 2.1, p. 2301 (arXiv p. 7), proof of Lemma 2.7 (arXiv: Lemma 2.1): the index
+   sets should be $J_1=\{j : \beta_j\ge\tilde\beta_j\}$ and
+   $J_2=\{j : \tilde\beta_j>\beta_j\}$. As printed (with $\tilde\beta_j>0$ and
+   $\beta_j>0$ required), an index where only one of $\beta_j,\tilde\beta_j$ is positive
+   lies in neither set, so both starred coefficients are set to zero and
+   $\beta_j-\tilde\beta_j$ is not preserved. The lemma and Corollary 2.8 still hold.
+
+1. Section 2.1, p. 2306, Theorem 2.13: the set should read
+   $\{\gamma_0,\dots,\gamma_{k-1},\beta_0,\dots,\beta_k,\tilde\beta_0,\dots,\tilde\beta_k\}$.
+   Journal version only.
+
+1. Section 2.1, p. 2306, proof of Theorem 2.13, Case 2b: "the sum of the coefficients in
+   (2.22) divided by $\mathbf{a}_k(1+r\beta_k)$ sum to unity" should read "the
+   coefficients in (2.22), divided by $(1+r\beta_k)$, sum to unity". Journal version only.
+
+1. Section 2.1, p. 2308, paragraph after the proof of Lemma 2.14, Eq. (2.25): the
+   determinants are not all strictly positive. For $\mathbf{v}=\mathbf{b}^-_k(1/(2\xi))$
+   the determinant is zero, because this vector is a multiple of $\mathbf{b}^+_k(1/2)$.
+   So Lemma 2.14 does not apply, and the trapezoidal rule is not
+   the unique optimal perturbed LMM (1.8): $\alpha_{k-1}=1$, $\beta_{k-1}=1/2$,
+   $\beta_k=1/2+t$, $\tilde\beta_k=t$ with $t>0$ is also optimal, with the same underlying
+   method. The conclusion that downwinding does not improve the SSP coefficient of
+   implicit second-order methods is unaffected. Journal version only.
+
+1. Section 2.1, p. 2308 (arXiv p. 11), Remark 2.15 (arXiv: Remark 2.3): "In all cases we
+   have investigated, the SSP coefficient $\mathcal{C}(\xi)$ (see Definition 2.5) is a
+   strictly decreasing function of $\xi$." This is not true in general: Section 2.1 of the
+   journal version shows that $\mathcal{C}_{k,1}(\xi)=1$ for explicit methods (p. 2302)
+   and $\mathcal{C}_{k,2}(\xi)=2$ for implicit methods (p. 2304) for all $\xi$. In such
+   cases, for $\xi<1$ the optimal perturbed LMM allows no larger step size than the
+   optimal downwind LMM.
+
+1. Section 3, p. 2313 (arXiv p. 16), Theorem 3.3 (arXiv: Theorem 3.1): the theorem is
+   false as stated. For explicit methods with $k=3$, $p=2$, $\xi=1$, one has
+   $\mathcal{C}_{3,2}(1)=1/4$, and the only optimal additive LMM is $\alpha=(1/4,0,3/4)$,
+   $\beta=\hat\beta=(0,0,3/2,0)$. It has $\delta=(1/4,0,3/8)$ and $\beta_2=3/2$: three
+   nonzero coefficients, more than $p$. The proof (p. 2314; arXiv p. 17) fails at "we can
+   choose $\gamma^*_j$ so that $\beta^*_j=\hat\beta^*_j$": this requires
+   $\gamma^*_j=\delta^*_j-\xi(\mathcal{C}_{k,p}(\xi)+\epsilon)\beta^*_j\ge 0$, which need
+   not hold.
+
+1. Section 3, p. 2314 (arXiv p. 17), Lemma 3.4 (arXiv: Lemma 3.1): the lemma is false
+   for $\xi=0$. For example, the implicit method with $k=3$, $\alpha=(0,0,1)$,
+   $\beta=(0,0,1/2,1/2)$, $\hat\beta=(0,1/4,0,3/4)$ has order 2 and $\mathcal{C}(0)=2$,
+   the optimal value, but $\beta\ne\hat\beta$. This method is also not equivalent to an
+   LMM, contrary to Theorem 3.5 (arXiv: Theorem 3.2). The proof relies on Theorem 3.3
+   (see the previous item), and Theorem 3.3 would bound only the number of nonzero
+   $\beta_j$, not the number of nonzero $\beta_j-\hat\beta_j$. The conclusion of
+   Theorem 3.5 that $\mathcal{C}_{k,p}+\widehat{\mathcal{C}}_{k,p}$ equals the SSP
+   coefficient of the optimal $k$-step SSP LMM of order $p$ still holds.
+
+1. Section 3, p. 2314 (arXiv p. 17), proof of Lemma 3.4 (arXiv: Lemma 3.1):
+   "[5, Chapter 21]" should read "[5, Chapter 22]".
+
+1. Appendix A, p. 2318 (arXiv p. 21), proof of Lemma 2.18 (arXiv: Lemma 2.4): since
+   $\|u+\epsilon f(u)\|-\|u\|\le 0$ and $0<1-\rho<1$, the last inequality in the display
+   goes the wrong way. The display should end with
+   $(1-\rho)(\|u+\epsilon f(u)\|-\|u\|)\le 0$, and the next sentence should conclude
+   $\|u+\tau f(u)\|\le\|u\|$. (The printed conclusion
+   $\|u+\tau f(u)\|\le\|u+\epsilon f(u)\|$ is false, e.g. for $f(u)=-u$, $\epsilon=1$,
+   $\tau=1/2$.) The lemma still holds.
+
+1. Section 1, arXiv p. 2, Eq. (1.7): this should read
+   $\|\mathbf{u}-\Delta t\widetilde{\mathbf{F}}(\mathbf{u})\|\le\|\mathbf{u}\|$.
+   arXiv v2 only.
+
+1. Section 2, arXiv p. 5, proof of Theorem 2.1 (journal: Theorem 2.4), first display: the
+   signs should read
+   $+\Delta t\beta_j\mathbf{F}(\mathbf{u}_{n-k+j})-\Delta t\tilde\beta_j\widetilde{\mathbf{F}}(\mathbf{u}_{n-k+j})$.
+   arXiv v2 only.
+
+1. Section 2.2, arXiv p. 12, Example 2.2 (journal: Example 2.17): "$u_n\in 0,1]$" should
+   read "$u_n\in[0,1]$". arXiv v2 only.
+
+1. Section 3, arXiv p. 16, Definition 3.2: "additive LMM (3.5)" should read "additive LMM
+   (3.2)". arXiv v2 only.
