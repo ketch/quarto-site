@@ -6,3 +6,97 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2016_splitting_methods in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (BIT Numer. Math. 57(1):55–74) and for
+[arXiv v1](https://arxiv.org/abs/1604.01179v1). Sections 1–5, Eqs. (1.1)–(4.2b) and
+Examples 1–3 are numbered the same in both. The journal version adds Section 6, so its
+Section 7 and Eq. (7.1) are Section 6 and Eq. (6.1) in arXiv, and its Tables 1–4 are
+arXiv Tables 2.1, 2.2, 6.1 and 6.2. Reference numbers are those of the journal version
+(arXiv uses author–year citations). Each error is in both versions unless noted.
+
+1. Section 1, p. 56 (arXiv p. 2), sentence "In [9] and [18], for instance, perturbations
+   of integrable systems have been considered, say $F(u) = A(u) + \varepsilon B(u)$ where
+   $\varepsilon$ is s small perturbation parameter.": "s small" should read "a small".
+
+1. Sections 1, 2 and 2.3, arXiv pp. 2, 4 and 9, and reference list, arXiv p. 17: the
+   citation "S. et al. (2008)" should read "Blanes et al. (2008)", and the reference
+   entry "Blanes S., F. Casas, and A. Murua" should read "S. Blanes, F. Casas, and
+   A. Murua". arXiv v1 only.
+
+1. Section 2.1, p. 59, Eq. (2.3), and Section 2.4, p. 65, Eq. (2.15): the left side of
+   (2.3) should read $\frac{d^q}{dh^q}\mathcal{L}(0)$, and in both equations the product
+   over $j$ should run from $j=s$ on the left down to $j=1$ on the right (written
+   $\prod_{j=s\ldots 1}$ in arXiv v1), since the factors do not commute and the step
+   (1.3) applies $\mathcal{S}_1$ first. Journal version only.
+
+1. Section 2.2, p. 63 (arXiv p. 8), sentence "For symmetric splitting schemes we have
+   either $a_1 = 0$ or $b_s = 0$, and the remaining coefficient tupels $(a_j)$ and
+   $(b_j)$ are both palindromic.": "tupels" should read "tuples".
+
+1. Section 2.2, arXiv p. 8: "reading it from right to See Table 2.1" should read
+   "reading it from right to left, see Table 2.1". arXiv v1 only.
+
+1. Section 2.2, p. 64 (arXiv p. 8), sentence "For instance, the 6 words of odd length 5
+   consist of three twins; the 9 words of even length 6 consist of three twins, the
+   selfie AAABBB, and two solitary words.": the 9 words of length 6 consist of three
+   twins, two selfies (AAABBB and AABABB), and one solitary word (AABBAB). Exchanging
+   $A$ and $B$ in AABABB and reading from right to left gives AABABB again. The number
+   of distinct order conditions of length 6 (six) is unchanged.
+
+1. Section 2.2, p. 64 (arXiv p. 9), sentence "For instance, the sevenfold 6-th order
+   symmetric Strang composition [3, 'Y 8-6'] recombines into an 8-stage scheme, whereas
+   the generic number of order conditions for a symmetric scheme of order $p = 6$ is 10,
+   which would require $s = 10$ stages involving 11 free coefficients.": a symmetric
+   scheme with $s = 10$ stages has 10 free coefficients (5 among the $a_j$ and 5 among
+   the $b_j$), matching the 10 conditions, so "11 free coefficients" should read "10 free
+   coefficients".
+
+1. Section 2.4, p. 65 (arXiv p. 10), Table 2 (arXiv: Table 2.2), row $q = 6$:
+   $\ell_6 = 115$ should read $\ell_6 = 116$. The count of 196 order conditions for
+   $p = 6$ in Section 5.2 is correct; it equals $3+3+8+18+48+116$.
+
+1. Section 3, Example 3, arXiv p. 11, sentence "This amounts to 5 additional evaluations
+   for the worker, and the controller has LEM=0.1.": "the controller" should read "the
+   worker". arXiv v1 only.
+
+1. Section 4, p. 68 (arXiv p. 12), Eq. (4.1): the left side should read
+   $\frac{d^{p+1}}{dh^{p+1}}\mathcal{L}(0)$, without the factor
+   $\frac{h^{p+1}}{(p+1)!}$, since the right side does not depend on $h$ and the
+   coefficients $\kappa_k$ are defined in Example 2 as the coefficients of
+   $\frac{d^5}{dh^5}\mathcal{L}(0)$.
+
+1. Section 7, p. 72 (arXiv: Section 6, p. 15), exact solution below Eq. (7.1) (arXiv:
+   (6.1)): the amplitude $\frac{\sqrt{2\alpha}}{1+e}$ in $\psi_1$ and $\psi_2$ should be
+   $\sqrt{\frac{2\alpha}{1+e}}$ (arXiv: $\beta$ in place of $\alpha$). With the printed
+   amplitude the functions do not satisfy (7.1).
+
+1. Section 7, p. 73 (arXiv: Section 6, p. 16), Table 3 (arXiv: Table 6.1), scheme (i),
+   row $h = 0.05$: the observed local order 3.74 does not match the printed local errors
+   $0.524\cdot 10^{-3}$ and $0.374\cdot 10^{-4}$, which give
+   $\log_2(0.524\cdot 10^{-3}/0.374\cdot 10^{-4}) \approx 3.81$. One of these three
+   entries is misprinted.
+
+1. Section 7, p. 73 (arXiv: Section 6, p. 16), Table 4 (arXiv: Table 6.2), scheme (i),
+   row $h = 0.1$: the global error $0.166\cdot 10^{-2}$ does not match the observed
+   order 6.45 in the next row, since $\log_2(0.166\cdot 10^{-2}/0.189\cdot 10^{-5})
+   \approx 9.78$. A global error of about $0.165\cdot 10^{-3}$ would give 6.45. Either
+   this error or the order 6.45 is misprinted.
+
+1. References, p. 74 (arXiv p. 17), ref. [7]: the pages "87–143" should read "89–145".
+
+1. References, p. 74 (arXiv p. 17), ref. [11]: the authors of this chapter are
+   L. Bokut and E. S. Chibrikov, not "Bokut, L., Sbitneva, L., Shestakov, I.".
+
+1. References, p. 74 (arXiv p. 17), ref. [14]: "Géneration" should read "Génération".
+
+1. References, p. 74 (arXiv p. 17), ref. [17]: the title should read "Embedded
+   exponential operator splitting methods for the time integration of nonlinear
+   evolution equations".
+
+1. References, p. 74, ref. [20]: "McLachlan, R.I., Reinout, G., Quispel, W." should read
+   "McLachlan, R.I., Quispel, G.R.W.". Journal version only.
+
+1. References, p. 74 (arXiv p. 17), ref. [22]: "Izuka, T." should read "Iizuka, T.".
+   arXiv v1 also has "Hisakado M." in place of "M. Hisakado".
