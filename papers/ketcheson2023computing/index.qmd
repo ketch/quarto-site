@@ -6,3 +6,71 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit ketcheson2023computing in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (ACM Trans. Math. Softw. 49(2), Article 13,
+pp. 13:1–13:23) and for [arXiv v2](https://arxiv.org/abs/2111.11680v2). Section,
+equation, figure, table, and algorithm numbers are the same in both. Each error is in both
+versions unless noted.
+
+1. Section 1.2, p. 13:4 (arXiv p. 4), display for B-series that represent a flow: this
+   should read $h\dot{y}(t) = B(u, hf, y)$, as used in Section 2.4 ($f_h = h^{-1}B(v,hf,y)$).
+
+1. Section 2.4.2, p. 13:9 (arXiv p. 10), Eq. (29): the explicit Euler method should read
+   $y_{n+1} = y_n + hf(y_n)$.
+
+1. Section 2.4.2, p. 13:12 (arXiv p. 11), Fig. 1(a)–(c): the subcaptions should read
+   $T = 15$, not $T = 10$; the plotted solutions were computed up to $t = 15$.
+
+1. Section 2.6.1, p. 13:13 (arXiv p. 13), sentence before Eq. (37): "where $g$ is a function
+   of one variable, with the first terms in its power series (obtained from the code above)
+   being". The call `modified_equation(f, u, h, A, b, c, 8)` gives terms only up to $h^7$,
+   that is, up to $z^6$ in (37). The $z^8$ term, which is correct, requires truncation
+   order 9.
+
+1. Section 2.6.1, p. 13:14 (arXiv pp. 13–14), the sentences "From Equation (34) we have"
+   and "This can be verified directly by checking that Equation (34) is the solution
+   obtained with the adjoint of the midpoint method": both references should be to
+   Equation (35), the numerical solution.
+
+1. Section 2.6.1, p. 13:14 (arXiv p. 14), Eq. (38): this should read
+   $g(z) = \frac{1}{z}\arccos\left(\frac{1-z^2/4}{1+z^2/4}\right) = \frac{2}{z}\arctan(z/2)$.
+   Both equalities as printed are false: the arccos expression itself equals
+   $2\arctan(z/2)$, and its derivative is $4/(4+z^2)$. The derivation before (38) is also
+   wrong. On the circle $\|y\| = \beta$ the flow of $f(y)g(h/\|y\|^2)$ rotates $y$ by the
+   angle $z\,g(z)$ in time $h$ (with $z = h/\beta^2$), and this must equal $\theta(z)$ from
+   (35). The series (37) is correct and agrees with this formula.
+
+1. Section 3.1.2, p. 13:17 (arXiv p. 17), Eqs. (43) and (44): the force should be
+   attractive, $g(q) = -q/|q|^3$, and $f^2(q,p) = (0, -q/|q|^3)^\top$. The computations,
+   including Eq. (47), use the correct sign.
+
+1. Section 3.1.2, p. 13:17 (arXiv p. 17), sentence: "Computing the modified equation up to
+   terms of order $h^7$ using BSeries.jl reveals that there are no terms proportional to odd
+   powers of $h$, in accordance with the well-known symplectic property of the method."
+   The absence of odd powers of $h$ follows from the symmetry of the Störmer–Verlet method,
+   not from its symplecticity (the symplectic Euler method has odd-order terms).
+
+1. Section 4.2, p. 13:20 (arXiv p. 20), Algorithm 1: the binary sequences should have
+   length $|\tau| - 1$ (one entry per edge), and the line "partitions $\gets$ []" should
+   read "skeletons $\gets$ []".
+
+1. Section 4.2, p. 13:21 (arXiv p. 20), sentence: "The computation of modifying integrators
+   benefits from additional checks in the composition law: If the coefficient of the
+   partition skeleton is zero, there is no need to iterate over the associated partition
+   forest, see Equation (26)." "composition law" should read "substitution law".
+
+1. References, p. 13:22, ref. [5]: the identifier should be "arXiv:math/0211049", with URL
+   https://arxiv.org/abs/math/0211049. Journal version only.
+
+1. References, p. 13:22 (arXiv p. 22), ref. [7]: "J. Li. Morris" should read
+   "J. Ll. Morris".
+
+1. References, p. 13:22, ref. [12], and p. 13:23, ref. [30]: "G. Reinout, W. Quispel" should
+   read "G. R. W. Quispel" (one author). Journal version only.
+
+1. References, p. 13:22, ref. [16]: "JuliCon" should read "JuliaCon". Journal version
+   only.
+
+1. References, p. 13:22, ref. [18]: the pages should read 92–96. Journal version only.
