@@ -6,3 +6,111 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2020_relaxation in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Numer. Math. 146:875–906) and for
+[arXiv v2](https://arxiv.org/abs/2003.03012v2). Section, equation, theorem, and figure
+numbers are the same in both; reference numbers differ. arXiv v2 also contains Appendices
+A and B, which are not in the journal version. Each error is in both versions unless
+noted.
+
+1. Section 2.2, p. 883 (arXiv p. 7), proof of Lemma 2.9, Eqs. (28) and (29): both
+   expansions omit the term $\eta^{\mathrm{old}} - \eta(u^{\mathrm{old}}) = -r(0) \ge 0$,
+   which for $m > 1$ is of size $O(\Delta t^2)$ (cf. (27)), not $O(\Delta t^3)$. The first
+   line of (28) should read
+   $r'(0) = \eta^{\mathrm{old}} - \eta(u^{\mathrm{old}}) - \frac{1}{2}\eta''(u^{\mathrm{old}})(u^{\mathrm{new}}-u^{\mathrm{old}}, u^{\mathrm{new}}-u^{\mathrm{old}}) + O(\Delta t^3)$,
+   so $r'(0) < 0$ can fail for $m > 1$, and the same term should be added to the
+   expansion of $r'(1)$ in (29). Both equations are correct for $m = 1$. Lemma 2.9 still
+   holds: $r'(1) > 0$ remains true because the omitted term is nonnegative, and if
+   $r(0) < 0$, convexity of $r$ allows at most one positive root.
+
+1. Sections 3.2 and 3.3, p. 886 (arXiv p. 9), sentences after (39) and (40): the claims
+   that these estimates guarantee the dissipation condition (33) hold only for suitable
+   choices of $\nu$. The estimate (39) gives
+   $\eta^{\mathrm{new}} \le \sum_i \alpha^n_i \eta(u^{n-k+i})$, which implies (33) for
+   $\nu_i = \alpha^n_i$ but not for the standard choice $m = 1$, $\nu_0 = 1$. For example,
+   for SSP(3, 2), if $(\eta' f)(u^{n-1}) = 0$ and $\eta(u^{n-3}) > \eta(u^{n-1})$, then
+   (39) gives $\eta^{\mathrm{new}} > \eta(u^{n-1}) = \eta^{\mathrm{old}}$. Likewise, (40)
+   gives $\eta^{\mathrm{new}} \le \eta^{n-m}$, which implies (33) when $\nu_0 = 1$.
+
+1. Section 4, p. 887 (arXiv p. 10), proof of Theorem 4.1, Eqs. (41) and (42): since the
+   $\Omega_j$ are measured from $t^{n-k}$, (41) should read
+   $E = \sum_{\ell=0}^\infty \frac{\Delta t^\ell}{\ell!} u^{(\ell)}(t^{n-k}) C_\ell(\alpha,\beta,\gamma)$
+   (expansion about $t^{n-k}$ instead of $t^{\mathrm{new}}$, and the factor $1/\ell!$ added).
+   For implicit methods ($\beta_k \ne 0$), $C_\ell$ in (42) also needs the term
+   $\ell\,\Omega_k^{\ell-1}\beta_k$. The statements of Theorem 4.1 are unaffected.
+
+1. Section 4, p. 887 (arXiv p. 10), Eq. (43): $\sum_{i=1}^j \gamma_j$ and
+   $\sum_{i=1}^j (\gamma_j - 1)$ should read $\sum_{i=1}^j \gamma_i$ and
+   $\sum_{i=1}^j (\gamma_i - 1)$.
+
+1. Section 4, p. 888 (arXiv p. 11), Eq. (48): the relation
+   $\frac{d}{d\tau}\Gamma(\tau) = \gamma(\tau)$ is inconsistent with Remarks 4.3 and 4.4
+   (p. 889; arXiv p. 11). Since $\gamma = 1 + O(\Delta\tau^{p-1})$, it gives
+   $\Gamma(\tau) \approx \Gamma(0) + \tau$, whereas Remark 4.3 states
+   $\Gamma(\tau^{\mathrm{final}}) = 1 + O(\Delta\tau^{p-2})$.
+
+1. Section 5.2, p. 891 (arXiv p. 13), Theorem 5.2 and the paragraph after its proof: the
+   condition $\nu_{i-m} > 0 \implies \alpha_{i-k} > 0$ should read
+   $\nu_{m-i} > 0 \implies \alpha_{k-i} > 0$ ($i = 1, \dots, m$), so that both
+   coefficients multiply the same step value $u^{n-i}$.
+
+1. Section 6, p. 893 (arXiv p. 14), description of BDF($k$): the formula
+   $p_u'(t^n) = f(\mathcal{P}_u(t^n))$ should read
+   $\mathcal{P}_u'(t^n) = f(\mathcal{P}_u(t^n))$.
+
+1. Section 6.2, p. 894 (arXiv p. 15), Eq. (61): the second component of $p(0)$ should read
+   $\sqrt{(1+e)/(1-e)}$. With the printed value $\sqrt{(1-e)/(1+e)}$ and
+   $q(0) = (1-e, 0)^T$, the orbit has eccentricity $5/6$ instead of the stated
+   $e = 0.5$. The authors' code (ref. [49]; arXiv: [51]) uses $\sqrt{(1+e)/(1-e)}$.
+
+1. Section 6.3, p. 896 (arXiv p. 17), caption of Fig. 5: "final time $t = 20$" should
+   read "final time $t = 5$", the value used in the authors' code.
+
+1. Section 6.6, p. 899 (arXiv p. 20), sentence: "These semidiscretizations are integrated
+   in time with SSP(3, 2) and SSP(4, 3), where the starting values have been obtained
+   with the relaxation version of the classical third order, three-stage SSP Runge–Kutta
+   method." In the authors' code, the starting values for Burgers' equation are computed
+   with the baseline (non-relaxed) version of this method.
+
+1. Section 6.6, p. 900 (arXiv p. 21), sentence: "The baseline schemes are either
+   anti-dissipative [for SSPRK(3, 2)] or too dissipative [for SSPRK(4, 3)] compared to
+   the reference solution, similarly to results for Runge–Kutta methods shown in [31]."
+   "SSPRK(3, 2)" and "SSPRK(4, 3)" should read "SSP(3, 2)" and "SSP(4, 3)", the
+   multistep methods used in this section.
+
+1. References, p. 906 (arXiv p. 30), ref. [69] (arXiv: [70]): "Vand erPlas, J." should
+   read "VanderPlas, J.". In the journal version, "Jarrod Millman, K." should read
+   "Millman, K.J."; in arXiv v2, "bibinitperiodI. Polat" should read "İ. Polat".
+
+1. Appendix A, arXiv p. 24, paragraph before Theorem A.1, sentence: "The part that is
+   along the manifold of constant $H$ includes all terms with even powers of $\Delta t$,
+   while the part orthogonal to the manifold of constant $H$ includes all terms with odd
+   powers of $\Delta t$." "Even" and "odd" are interchanged: as stated in the proof of
+   Theorem A.1, the terms with even powers are parallel to $u^{n-1}$, i.e. orthogonal to
+   the manifold. The next sentence should accordingly refer to even powers, and is
+   subject to the same restriction as Theorem A.1 (next item). arXiv v2 only.
+
+1. Appendix A, arXiv p. 24, Theorem A.1 and its proof: the statement "If the method
+   conserves the Hamiltonian, the expansion of the local error contains only odd powers
+   of $\Delta t$" is false; only the term with $\Delta t^{p+1}$ for odd $p$ is guaranteed
+   to vanish. For example, for any three-stage, third-order Runge–Kutta method with
+   orthogonal projection applied to (76) with $g \equiv 1$, the component of the local
+   error along $u^{n-1}$ is $(-\Delta t^6/30 + \Delta t^8/105 + \dots)\,u^{n-1}$. In the
+   proof, the third line of (78) omits the terms of the product rule that contain
+   derivatives of the local error of orders $p+1, \dots, k-1$; these vanish only for
+   $k = p+1$. Also, the factor $2k$ in the last line should be $2\,k!$. The statement that
+   the order of accuracy is $p+1$ for odd $p$ still holds, since the argument is valid for
+   $k = p+1$. arXiv v2 only.
+
+1. Appendix B, arXiv p. 25, Theorem B.1: the theorem holds for explicit LMMs but not for
+   implicit ones. If $\beta_k \ne 0$, the term with $\beta_k$ in (84) contains
+   $\eta(u^{\mathrm{new}})$, which the baseline step does not conserve, so
+   $w^n \ne w(t^{n-1} + \Delta t)$ in general. For example, relaxation BDF2 with exact
+   starting values is not exact after one step. arXiv v2 only.
+
+1. Appendix B, arXiv p. 25, proof of Theorem B.1, Eq. (85): $w(t^n + \gamma\Delta t)$
+   should read $w\bigl(t^{n-m} + \gamma(t^{n-1} + \Delta t - t^{n-m})\bigr)$, the exact
+   value at the relaxed time (7b); for $m = 1$ this is $w(t^{n-1} + \gamma\Delta t)$.
+   arXiv v2 only.
