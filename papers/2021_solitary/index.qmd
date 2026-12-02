@@ -6,3 +6,49 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2021_solitary in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Fluid Mech. 917:A45) and for
+[arXiv v3](https://arxiv.org/abs/1907.07094v3). Section and figure numbers are the same
+in both; equation numbers differ (the arXiv version numbers equations consecutively), so
+both are given. Each error is in both versions.
+
+1. Section 1.2, p. A45-3 (arXiv p. 3): "Papanicolau" (twice) should read "Papanicolaou".
+
+1. Section 2.1, p. A45-6 (arXiv pp. 5–6), Eq. (2.2h) (arXiv: Eq. (2)): this should read
+   $v' = v/c$. In the sentence after it, "dropping the tildes" should read "dropping the
+   primes".
+
+1. Section 3.2, p. A45-12 (arXiv p. 13): "If we use instead the minimum or maximum
+   amplitude (which occur at $y = 0.25$ and $y = -0.25$, respectively), we obtain nonlinear
+   relationships, as shown also in figure 8." The maximum amplitude occurs at $y = 0.25$
+   and the minimum at $y = -0.25$, as figures 5(b,d) and 6(a) show.
+
+1. Section 3.2, p. A45-12 (arXiv p. 13), same sentence: figure 8 shows no data for the
+   minimum or maximum amplitude; it shows only the $y$-averaged amplitudes, the KdV-type
+   prediction, and the quadratic fit. Also, in the preceding sentence, "the blue circles in
+   figure 8" are the cyan circles of the caption.
+
+1. Section 4.1, p. A45-15 (arXiv p. 16), Eq. (4.1) (arXiv: Eq. (25)): the nonlinear term
+   should contain $(\eta - \eta^*)$ in place of $(\eta - \bar{\eta}^*)$, as in (4.8a) and
+   (5.1). Here $\eta$ equals $\eta^*$ at rest, and $\eta^* - \bar{\eta}^* = b_m$.
+
+1. Section 4.1, p. A45-15 (arXiv p. 17), Eq. (4.2) (arXiv: Eq. (26)): the two terms in the
+   bracket should be swapped, so that the formula reads
+   $\kappa^2 = \frac{3}{(\bar{\eta}^*)^2}\left[\frac{1}{|L|}\int_L \Psi(y,\eta^*)\,dy - \frac{1}{|D|}\int_D \Psi(y,z)\,dy\,dz\right]$.
+   For a rectangular channel, (4.3) gives $\Psi = z^2/2$, and the printed formula gives
+   $\kappa^2 = -1$ instead of the stated $\kappa = 1$.
+
+1. Section 4.2, p. A45-17 (arXiv p. 19), Eq. (4.7) (arXiv: Eq. (30)): the second term
+   should be $-2\sqrt{g\bar{\eta}^*}\,\eta_x$, since with $R^- = 2\sqrt{g\bar{\eta}^*}$ the
+   characteristic speed is $3\sqrt{g(\eta - b_m)} - 2\sqrt{g\bar{\eta}^*}$. Equation (4.8)
+   is correct.
+
+1. Section 5, p. A45-21 (arXiv p. 24), Eq. (5.3) (arXiv: Eq. (37)): this should read
+   $b_0 = 8(\bar{\eta}^*)^2/\sqrt{\Omega^2 + 16(\bar{\eta}^*)^2}$. It follows from setting
+   $\sigma(0) = \frac{b_0^2\Omega^2}{384\,\eta^*(\eta^* - b_0)}$ (from (4.8b) and (2.22))
+   equal to $(\bar{\eta}^*)^2/6$, with $\eta^* = \bar{\eta}^* + b_0/2$. The printed formula
+   solves this condition with $\eta^*$ replaced by $\bar{\eta}^*$ and with $\Omega = 1$.
+   The corrected condition agrees with figure 15(a), where the red and blue curves cross
+   near $b_0 \approx 0.7$.
