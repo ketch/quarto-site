@@ -71,3 +71,74 @@ shallow water solution.  The homogenized equations are also much cheaper to
 solve: for this problem the paper reports a speedup of about 200 times.
 
 {{< video movies/compare_35_pwc_t270.mp4 >}}
+
+## Errata
+
+Locations are given for the journal version (Multiscale Model. Simul. 23(1):397–430) and
+for [arXiv v2](https://arxiv.org/abs/2311.02603v2). Section, equation, figure, and
+proposition numbers are the same in both. Each error is in both versions.
+
+1. Section 1.1, p. 400 (arXiv p. 2): "The initial velocity $u$ is zero, while the initial
+   water depth $h$ is a Gaussian pulse of amplitude $1.5\times 10^{-2}$, which splits into
+   two symmetric pulses." The amplitude should be $2.5\times 10^{-2}$. In the authors'
+   code, Figure 1.2 is made from the same shallow water simulation as Figure 4.1, whose
+   initial data (4.5) have amplitude $1/40$.
+
+1. Section 2, p. 402 (arXiv p. 5), display before (2.4): the $\delta^{-1}$ term should read
+   $-\delta^{-1}(q^0)^2 H'(y)/(\eta-b)^2$, since $b'=-H'$. The conclusion $q^0=0$ is
+   unaffected.
+
+1. Section 2, p. 402 (arXiv p. 5), Eq. (2.4b): the first term in the $\delta^2$ bracket
+   should read $2q^1 q^1_x H^{-1}$.
+
+1. Section 3.2.1, p. 412 (arXiv p. 13), Eq. (3.14): this should read
+   $U(\eta) = \left(-\frac12\gamma_1\eta^2+\frac13\gamma_2\eta^3-\frac14\gamma_3\eta^4\right)/(\hat{\mu}\,V^2)$,
+   so that $U' = -F$ with $F$ from (3.12).
+
+1. Section 3.2.1, p. 412 (arXiv p. 13): "As initial condition we take a point very close
+   to the origin, with $\eta(0) = 10^{-9}$ and $\eta'(0) = \sqrt{\gamma_1/\tilde{\mu}}\,\eta(0)$,
+   where $\tilde{\mu} = \mu(V/c)^2$." The slope of the unstable direction of (3.12) at the
+   origin is $\sqrt{\gamma_1/(\hat{\mu}V^2)}$, with $\hat{\mu}=\delta^2\mu$; the printed
+   value is $c\delta$ times this. Since $\eta(0)=10^{-9}$, the effect on the computed
+   separatrix is negligible.
+
+1. Section 3.2.2, p. 412 (arXiv p. 13), unnumbered equation before (3.15) and Eq. (3.15):
+   $\hat{\mu}\eta'''$ should read $V^2\hat{\mu}\eta'''$, and $\hat{\mu}\eta''$ should read
+   $V^2\hat{\mu}\eta''$, as in (3.11). In addition, these equations omit the contribution of
+   the nonlinear $O(\delta^5)$ terms $F$ of (2.21), which does not vanish when $q=V\eta$.
+
+1. Section 3.2, p. 413 (arXiv p. 14), caption of Figure 3.2: "a typical potential $U(\xi)$
+   of (3.2)" should read "a typical potential $U(\eta)$ of (3.14)".
+
+1. Section 4.1, p. 415 (arXiv p. 15), Eq. (4.4): $\mu_5$ should read
+   $\nu_1+\nu_2-\mu^2$.
+
+1. Sections 4.4–4.5, pp. 416–417 (arXiv pp. 17–18), Figures 4.1–4.3, curves labeled
+   $O(\delta^5)$: in the authors' code that produced these curves, the nonlinear
+   $O(\delta^5)$ terms $F(\hat\eta,\hat q)$ of (2.21) are computed but not used, so the
+   curves include only the linear $O(\delta^5)$ terms (and, in Figure 4.2, the linear
+   $O(\delta^7)$ terms). Also, the code uses $\alpha_8(\hat q_x\hat q_{xx} + c^2\hat\eta\,\hat\eta_{xxx})$
+   in place of the term $\alpha_8(2\hat q_x\hat q_{xx} + c^2\hat\eta\,\hat\eta_{xxx})$ of
+   (2.21); the formula in (2.21) is correct.
+
+1. Section 4.4, p. 416 (arXiv p. 16), fast-scale reconstruction shown in Figure 4.2
+   (p. 417; arXiv p. 17): in the authors' code that adds the fast-scale terms from (2.11b)
+   and (2.15b), the term proportional to $\hat q\hat q_x$ has the opposite sign from the
+   one these formulas give.
+
+1. Section 4.5, p. 418 (arXiv p. 18), Eq. (4.7): the factor $\Delta x$ should be removed,
+   so that the formula reads
+   $W_1(\eta_\textup{PS},\eta_\textup{FV}) = \sum_j |(H_\textup{PS})_j - (H_\textup{FV})_j| / \sum_j (\eta_\textup{FV})_j$.
+   With $H_i = \Delta x\sum_{j\le i}\eta_j$, this is the discretization of the Wasserstein
+   distance defined in Appendix C.
+
+1. Appendix A.4, p. 425 (arXiv p. 25), Proposition 8: in the first and second identities,
+   the closing parenthesis just before the final $\rangle$ (on the right-hand side of the
+   first identity and the left-hand side of the second) should be deleted.
+
+1. Appendix B, p. 427 (arXiv p. 27), formula for $\beta_2$: this should read
+   $\beta_2 = c^2\left(\theta_2^4-3\theta_2^2\theta_3+\theta_3^2+2\theta_2\theta_4-\theta_5\right)$.
+
+1. Appendix B, Remark 4, p. 428 (arXiv p. 28): the formula for $\alpha_1$ should read
+   $\alpha_1 = 2\alpha_3\langle H^{-1}\rangle-2\langle H^{-3}\rangle/\langle H^{-1}\rangle$.
+   The conclusion $\alpha_1<0$ still holds.
