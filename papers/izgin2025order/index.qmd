@@ -6,3 +6,110 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit izgin2025order in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Appl. Math. Comput. Sci.
+20(1):29–66) and for [arXiv v3](https://arxiv.org/abs/2305.14297v3). Section, equation,
+theorem, and lemma numbers are the same in both. Each error is in both versions unless
+noted.
+
+1. p. 29, Keywords: "methds" should read "methods". Journal version only.
+
+1. Section 2.1, p. 32 (arXiv p. 3), Eq. (6): in both sets defining $NT_3$, the indices
+   should read $\nu,\mu,\xi=1,\dotsc,N$ (the trees are colored with $\mu,\nu,\xi$).
+
+1. Section 2.1, arXiv p. 3: "densitity" should read "density". arXiv v3 only.
+
+1. Section 2.1, p. 34 (arXiv p. 4), Remark 3: the edge should be denoted
+   $e_{ij}^{[\nu]}$, not $e_{ij}^{[v]}$.
+
+1. Section 3, p. 35, sentence: "The proofs of the intermediate results can be found in
+   Appendix B, so that we directly present and prove the main theorem analogously to
+   Theorem 313B in [5]." "Appendix B" should read "Appendix A". Journal version only.
+
+1. Section 3, p. 35 (arXiv p. 6), Theorem 5, and p. 37 (arXiv p. 7), Corollary 6: the
+   hypotheses should also include $b^{[\nu]}_j(\mathbf{Y}^n,h)=O(1)$ as $h\to0$, as the
+   text before Theorem 5 states. The proof of (11c) multiplies the remainders in (11b) by
+   $b^{[\nu]}_j$, and without this hypothesis (11c) and the "if" part of Corollary 6 can
+   fail. The applications in Sections 4 and 5 are unaffected.
+
+1. Section 3, p. 37 (arXiv p. 7), Corollary 7: this should read
+   $\mathbf{b}^{[\nu]}=(b^{[\nu]}_1,\dotsc,b^{[\nu]}_s)$.
+
+1. Section 5, pp. 42–43 (arXiv p. 12), sentence after (21): "This property implies that
+   $\sum_{m=1}^N y_m'(t)=0$ resulting in $\sum_{m=1}^N y(t)=\sum_{m=1}^N y(0)$ for all
+   times $t\geq 0$." The second identity should read
+   $\sum_{m=1}^N y_m(t)=\sum_{m=1}^N y_m(0)$.
+
+1. Section 5, p. 45 (arXiv p. 13), sentence before Lemma 13: "The key observation to
+   prove this is that $\pi_\nu^{(i)},\sigma_\nu$ are positive even for $h = 0$ by
+   definition." Here $\pi_\nu^{(i)}$ (arXiv: $\pi_\nu$) should read $\rho_{i\nu}$.
+
+1. Section 5, p. 45 (arXiv p. 13), Lemma 13: "for $i,\nu=1,\dotsc,N$" should read "for
+   $i=1,\dotsc,s$ and $\nu=1,\dotsc,N$".
+
+1. Section 5, arXiv p. 14, proof of Lemma 13: $\frac{\mathbf{y}^{n+1}}{\sigma_\nu}=O(1)$
+   should read $\frac{y^{n+1}_\nu}{\sigma_\nu}=O(1)$. arXiv v3 only.
+
+1. Section 5.1, p. 49 (arXiv p. 16), Theorem 19: the first hypothesis should read "Let
+   $\mathbf{A},\mathbf{b},\mathbf{c}$ describe an explicit 3-stage RK scheme of order 3",
+   as in Theorems 18 and 21; the proof uses Lemma 25, which assumes order 3. Without this
+   hypothesis the "if" part is false (e.g. for a base method of order 2).
+
+1. Section 5.2, pp. 51–53 (arXiv pp. 17–19), Lemma 20, Eqs. (31), (32), the intermediate
+   result after (34), (35b) in Theorem 21, and (37): the factor $\frac12$ in front of
+   $h^2$ should be removed everywhere, since $\sigma([\bullet^{[\eta]}]^{[\mu]})=1$ in
+   (11a). For example, the stage expansion in Lemma 20 should read
+   $y^{(i)}_\nu = y^n_\nu + hc_iF_\nu(\mathbf{y}^n) + h^2\sum_{k=1}^s a_{ik}c_k(\mathbf{DF}(\mathbf{y}^n)\mathbf{F}(\mathbf{y}^n))_\nu + O(h^3)$,
+   and (35b) should read
+   $\sum_{i=2}^4 b_ic_i\bigl(y^n_\nu + hc_iF_\nu(\mathbf{y}^n) + h^2\sum_{k=1}^4 a_{ik}c_k(\mathbf{DF}(\mathbf{y}^n)\mathbf{F}(\mathbf{y}^n))_\nu\bigr)/\rho_{i\nu} = \frac12 + O(h^3)$.
+   As printed, Theorem 21 is false in both directions: there are MPRK schemes that
+   satisfy the printed (35a)–(35c) but are only of order 3, and the fourth-order
+   MPRK scheme proposed in Section 5.2 does not satisfy the printed (35b). With the factor
+   removed, the theorem and its proof hold.
+
+1. Section 5.2, p. 54 (arXiv p. 19), sentence: "Within this method, there is a
+   second-order scheme embedded, which we denote by $\hat{\sigma}$ and use to compute
+   $\rho_i$ for $i = 2, 3, 4$ using $c_ih$ as a time step, resulting in
+   $y^{(i)}_\nu/\rho_{i\nu} = 1 + O(h^3)$, see (37)." This holds only for $i=4$; for
+   $i=2,3$ the stages have $h^2$ coefficients $0$ and $\frac14$ (times
+   $(\mathbf{DF}\,\mathbf{F})_\nu$), while $\hat{\sigma}(c_ih)$ has $\frac18$, so
+   $y^{(i)}_\nu/\rho_{i\nu}=1+O(h^2)$ and Corollary 7 does not apply. The method is still
+   of order 4, by Theorem 21 with (35b) corrected as in the previous item.
+
+1. Appendix A, p. 57 (arXiv p. 22), Theorem 22: the remainder should read
+   $R_p\bigl(\mathbf{y}+\sum_{i=1}^m\boldsymbol{\delta}^{(i)},\,\mathbf{y}\bigr)$, so that
+   $\mathbf{x}-\mathbf{a}=\sum_{i=1}^m\boldsymbol{\delta}^{(i)}$.
+
+1. Appendix B, pp. 61–62 (arXiv pp. 25–26), Lemma 25: the lemma is false for Nyström's
+   third-order method ($a_{21}=a_{32}=\frac23$, $a_{31}=0$, $\mathbf{b}=(\frac14,\frac38,\frac38)$).
+   For it, $\gamma^{(2)}=1+\sqrt{h}$, $\gamma^{(3)}=1-\sqrt{h}$, $\gamma^{n+1}=1$ (with
+   $N=1$) satisfy (43) but not (44). The error is in the last step of the proof: the
+   accumulation-point argument gives only $\gamma^{(i)}_\nu\to1$, not
+   $\gamma^{(i)}_\nu=1+O(h)$. Consequently, the "only if" part of Theorem 11(a) (p. 42,
+   arXiv p. 11) is false for this base method: method (20) with
+   $\phi_2=1+\sqrt{h}$, $\phi_3=1-\sqrt{h}$, $\phi_{n+1}=1$ is of order 3. The proof of the
+   "only if" part of Theorem 19 relies on Lemma 25 and is incomplete for this base method.
+
+1. Appendix B, pp. 62–64 (arXiv pp. 26–28), Lemma 26: the lemma is false for fourth-order
+   methods with $b_2=0$, for which the linear system (48) is singular (the claimed Gröbner
+   basis $\{x^{(2)}_\nu,x^{(3)}_\nu,x^{(4)}_\nu\}$ is wrong for them). For example, for
+   $\mathbf{c}=(0,\frac13,\frac12,1)$, $\mathbf{b}=(\frac16,0,\frac23,\frac16)$
+   ($a_{21}=\frac13$, $a_{31}=\frac18$, $a_{32}=\frac38$, $a_{41}=\frac12$,
+   $a_{42}=-\frac32$, $a_{43}=2$), $\gamma^{(2)}=1+h$,
+   $\gamma^{(3)}=\gamma^{(4)}=\gamma^{n+1}=1$ satisfy (45) but not (46). Consequently,
+   the "only if" part of Theorem 11(b) (p. 42, arXiv p. 11) is false for this base
+   method: method (20) with $\phi_2=1+h$ and all other $\phi$ equal to 1 is of order 4.
+   The proof of the "only if" part of Theorem 21 relies on Lemma 26 and is incomplete for
+   such base methods. Classical RK4, used for the scheme in Section 5.2, is not affected.
+
+1. Appendix B, p. 63, Lemma 26, Eq. (46): "$i=2,3',4$" should read "$i=2,3,4$". Journal
+   version only.
+
+1. Appendix B, arXiv p. 27, proof of Lemma 26, display before (47): the term
+   $b_4a_{43}c_3\gamma^{(4)}_\nu\gamma^{(3)}_\xi\gamma^{(2)}_\eta$ should read
+   $b_4a_{43}a_{32}c_2\gamma^{(4)}_\nu\gamma^{(3)}_\xi\gamma^{(2)}_\eta$. arXiv v3 only.
+
+1. References, p. 64, [4]: "Ocean Dyn. 35 (2005)" should read "Ocean Dyn. 55 (2005)".
+   Journal version only.
