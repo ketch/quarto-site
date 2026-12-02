@@ -6,3 +6,106 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit kuzmin2020bound in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 91:21 (2022)) and for
+[arXiv v2](https://arxiv.org/abs/2009.01133v2). Sections 1–4 and Eqs. (1)–(34) are
+numbered the same in both. Section 5 of the journal version is Appendix B of arXiv v2,
+Sections 6 and 7 of the journal version are Sections 5 and 6 of arXiv v2, and later
+equation numbers differ. Each error is in both versions unless noted.
+
+1. Section 1, p. 3: "princples" should read "principles", and "FCT approaches of
+   predictor-corrector time" should read "FCT approaches of predictor-corrector type".
+   Journal version only.
+
+1. Section 2.1, p. 6 (arXiv p. 5), Corollary 1: the set should read
+   $G=\{w\in\mathbb{R}^{N_h}: w_i\in[u^{\min},u^{\max}],\ i=1,\ldots,N_h\}$.
+
+1. Section 2.1, p. 6 (arXiv p. 6), Definition 3 and the sentence after it: the intervals
+   should read $\mathcal{G}_i(t)=[u_i^{\min}(t),u_i^{\max}(t)]$ and
+   $\mathcal{G}_i=[u_i^{\min},u_i^{\max}]$.
+
+1. Section 2.2, p. 6 (arXiv p. 6), first sentence: "anfidiffusive" should read
+   "antidiffusive".
+
+1. Section 2.2, p. 7, Eq. (22): the stray text "[0.25cm]" at the start of the second line
+   should be deleted. Journal version only.
+
+1. Section 2.2, p. 7 (arXiv p. 7), Eq. (23): the last inequality should read
+   $Q_{ji}^-\le F_{ji}^*\le Q_{ji}^+$.
+
+1. Section 3, p. 8 (arXiv p. 8), Eq. (27): the left side should be $u_i^{n+1}$.
+
+1. Sections 3.1.1–3.1.2, p. 10 (arXiv pp. 9–10), Eqs. (35)–(36) (arXiv: (36)–(37)): the
+   second condition in each pair is missing a factor $\mu$; they should read
+   $\mu AX(\mu)e\le e$ and $\mu b^TX(\mu)e\le 1$. As printed, the conditions are not
+   sufficient for the stated bound-preserving property for $\Delta t\le\mu\Delta t_{FE}$:
+   forward Euler ($A=0$, $b=1$) satisfies them for every $\mu>0$, and the second stage
+   $u^n+\Delta t F(u^n)$ of Heun's method satisfies the printed (35) for every $\mu>0$.
+   The SSP coefficient of SSP54 used in the paper is unaffected.
+
+1. Section 3.1.3, p. 10 (arXiv p. 10), Algorithm 1: the outer loop should read
+   "for $s = 2 \to S$ do". As printed, the algorithm produces one stage too many, so the
+   numbers of stages do not match the weights in Table 1. With the loop starting at
+   $s=2$, it gives the methods defined by Table 1 and Appendix A.2.
+
+1. Section 4, p. 14 (arXiv p. 13), Eq. (50): $b_{MM-1}$ in the last row should read
+   $b_{M-1}$.
+
+1. Section 4, p. 14: "ee therefore test" should read "We therefore test". Journal version
+   only.
+
+1. Section 4.1.1, p. 15 (arXiv p. 14): with the stages of Appendix A.1, where
+   $y^{(1)}=u^n+0.391752226571890\,\Delta t F(u^n)$ and $u^{n+1}=y^{(5)}$, the time
+   derivatives (51) are needed at $u^n, y^{(1)},\ldots,y^{(4)}$ (not only at $y^{(k)}$,
+   $k=1,\ldots,4$), and the bar states are needed for
+   $u\in\{u^n,y_i^{(1)},\ldots,y_i^{(4)}\}$, not $\{y_i^{(1)},\ldots,y_i^{(5)}\}$.
+
+1. Section 5.3, p. 17 (arXiv: Appendix B.3, p. 32), Eq. (58b) (arXiv: (B.7b)): this should
+   read $Q_i^+=d_i(u_i^{\max}-\bar u_i^L)+\gamma d_i(u_i^{\max}-u_i^n)$, as in (20).
+
+1. Section 5.3, p. 18 (arXiv: Appendix B.3, p. 32), Eq. (60) (arXiv: (B.9)) and the
+   sentence after it: the factor $1+\gamma$ belongs in the denominator; the time step
+   restriction should read
+   $\Delta t\le\frac{\mu\Delta x}{(1+\gamma)(\lambda_{i+1/2}+\lambda_{i-1/2})}$, in
+   agreement with (28). As printed, the restriction becomes weaker as $\gamma$ grows and
+   does not guarantee the bound-preserving property for $\gamma>0$. Also, the SSP
+   coefficient $\mu$ need not lie in $(0,1]$ (for SSP54 it is about 1.508). The
+   numerical experiments use $\Delta t=0.4\Delta x/(1+\gamma)$ and are unaffected.
+
+1. Section 5.3, p. 18, accuracy analysis for linear advection: "$a\in\mathbb{R}$" should
+   read "$a>0$" (the bar states and $\lambda_{i\pm1/2}=a$ given there assume $a>0$).
+   In the formula for $P_i^+$, in Xu's estimates, and in the case analysis,
+   $\hat u_i(x_{i-1/2})$ should read $\hat u_{i-1}(x_{i-1/2})$, and the second term of
+   $P_i^+$ should read $\max\{0,a(\hat u_{i-1}(x_{i-1/2})-u_{i-1})\}$. Journal version
+   only.
+
+1. Section 6.3, p. 22 (arXiv: Section 5.3, p. 19): the wave speed bound should read
+   $\lambda_{i+1/2}=\max\{|u_i|,|u_{i+1}|,|\hat u_i^+|,|\hat u_{i+1}^-|\}$; the solution
+   of this Burgers problem takes negative values.
+
+1. Section 6.4, p. 25 (arXiv: Section 5.4, pp. 19–20), Eqs. (72a) and (73) (arXiv: (62a)
+   and (63)): the problem is stated on $\Omega=(0,1)$, with the periodic boundary
+   conditions of Section 2, but the computations were done on $(-1,2)$ with periodic
+   boundary conditions and $u(x,0)=1$ for $x>0.35$, and the errors (Table 5) and plots
+   (Fig. 4) use only $[0,1]$. On a periodic $(0,1)$, the jump at $x=0$ would send waves
+   into the domain before $t=1$ and change the solution.
+
+1. Section 6.3, p. 28 (arXiv: Section 5.3, p. 22), caption of Fig. 3: the solutions
+   without and with GMC limiting are shown as solid blue and dashed red lines,
+   respectively (not dashed red and solid blue), as in Fig. 2.
+
+1. Section 6.4, p. 29 (arXiv: Section 5.4, p. 21), Eqs. (74a)–(74b) (arXiv: (64a)–(64b)):
+   the left sides should read $\hat u_i^-$ and $\hat u_i^+$; the first formula gives the
+   value at $x_{i-1/2}$ and the second the value at $x_{i+1/2}$ of the reconstruction in
+   cell $i$.
+
+1. Appendix A.2, p. 32 (arXiv p. 29), Eq. (A.3): $F(y^{(10)}$ should read
+   $F(y^{(10)})$.
+
+1. References, p. 33 (arXiv p. 24), Ref. [12] (arXiv: [10]): "Baeder, K." should read
+   "Baeder, J.D.".
+
+1. References, p. 33, Refs. [16], [17] and [19]: "Zhengfu, X." should read "Xu, Z.".
+   Journal version only.
