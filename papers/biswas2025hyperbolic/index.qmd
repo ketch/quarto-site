@@ -6,3 +6,96 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit biswas2025hyperbolic in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Studies in Applied Mathematics
+155(4):e70129) and for [arXiv v1](https://arxiv.org/abs/2505.21424v1). Section, equation,
+theorem, proposition, table, and figure numbers are the same in both; reference numbers
+differ. Each error is in both versions unless noted.
+
+1. Section 2.1, arXiv p. 2, sentence after Eq. (6): "Note that the factors $-1$ and $-i$
+   in (9) are included to ensure that these flow equations are consistent with those in
+   [10]." Here "(9)" should read "(5)". arXiv v1 only.
+
+1. Section 3, p. 5 (arXiv p. 4), case $\kappa>0$, $\mu>0$, $\mu\tau>1$: "Moreover,
+   proceeding as in Proposition 1 below, one can show that these solutions converge
+   uniformly and linearly in $\tau\mu$ to zero as $\tau\mu \to 1$." This is false. In this
+   case the fronts are given by (22a) with $\sigma$ independent of $\tau$, so for every
+   $\mu\tau>1$ they tend to $\pm\sigma$ as $x\to\pm\infty$ and do not converge uniformly
+   to zero; as $\mu\tau\to 1$ they converge only pointwise, to the constant
+   $\sigma\tanh(\pm K_0)$, and the maximum of $|\tilde{q}_1|$ in (22b) grows without bound. The propositions and
+   the other results are unaffected.
+
+1. Section 3, p. 5 (arXiv p. 5), caption of Figure 1: $\tau = 10^{-3}$ should read
+   $\tau = 10^{-2}$, the value used in the code that generates both phase portraits.
+
+1. Section 3.1, p. 6, Proposition 1: "at a linear rate of $(u^-)'$" should read "at a
+   linear rate to $(u^-)'$". Journal version only.
+
+1. Section 4.1, p. 8 (arXiv p. 7), first sentence: the grid "$x_1, \dots, x_j$" should
+   read $x_1, \dots, x_m$, with $m$ the number of grid points; $j$ is used in the same
+   sentence as a generic index.
+
+1. Section 4.2, p. 9 (arXiv p. 8), text after Eq. (37): "where $\hat{\tilde{A}}$ is
+   assumed to be invertible" should read "where $\hat{A}$ is assumed to be invertible".
+   ($\hat{\tilde{A}}$ is strictly lower triangular; the proof of Theorem 4 uses the
+   invertibility of $\hat{A}$.)
+
+1. Section 4.3, p. 13 (arXiv p. 12), proof of Theorem 4, Eq. (63b): the term
+   $\hat{a}_{i1}\, g\left(Q^{(n)}\right)$ should read $\hat{a}_{i1}\, g\left(Q^{n}\right)$.
+
+1. Section 4.3, p. 14 (arXiv p. 13), paragraph after the proof of Theorem 4: "then (4)
+   (for $n = 0$) guarantees" should read "then Theorem 4 (for $n = 0$) guarantees".
+
+1. Section 4.4, p. 14 (arXiv p. 13), Eq. (76): this should read
+   $Q^{n+1}_{\gamma_n} = Q^n + \gamma_n (Q^{n+1} - Q^n)$, without the factor $\Delta t$.
+
+1. Section 4.4, pp. 14–15 (arXiv p. 13), Eqs. (77)–(78): the conserved quantity is the
+   weighted mass $\|Q_0\|^2 + \tau\|Q_1\|^2$ of Theorem 2, so (77) should read
+   $\|(Q^{n+1}_{\gamma_n})_0\|^2 + \tau\|(Q^{n+1}_{\gamma_n})_1\|^2 = \|(Q^n)_0\|^2 + \tau\|(Q^n)_1\|^2$,
+   and in the numerator of (78) the $\omega = 1$ term must be multiplied by $\tau$, as in
+   the denominator: the outer sum should be
+   $\sum_{\omega=0}^{1} \tau^{\omega} \sum_{i,j=1}^{s} \{\cdot,\cdot\}_\omega$. In the
+   definition after (78), $\{A,B\} \equiv (\langle A,B\rangle + \langle A,B\rangle)$
+   should read $\{A,B\} \equiv \langle A,B\rangle + \langle B,A\rangle = 2\,\mathrm{Re}\langle A,B\rangle$.
+   The code used for the computations uses the correct weighted formula, so the numerical
+   results are unaffected.
+
+1. Section 5, p. 15 (arXiv p. 14), Table 1, row AGSA(3,4,2): the GSA entry should be
+   "Yes", as stated in Sections 5.1.1 and 5.2.
+
+1. Section 5.1.2, p. 17 (arXiv pp. 15–16): "While we do not have any theoretical
+   guarantees for these methods, it appears that the higher order method
+   (ARK4(3)6L[2]SA) gives convergence for $q_0$, while the convergence of $q_1$ begins to
+   stagnate at small values of $\tau$." This does not match the tables: for
+   ARK4(3)6L[2]SA (Table 7), both $q_0$ and $q_1$ converge at rate 1 down to
+   $\tau = 10^{-10}$; the stagnation of $q_1$ occurs for ARK3(2)4L[2]SA (Table 6).
+
+1. Section 5.1.2, p. 17 (arXiv p. 16): "It is notable that Tables 1 and 5 show almost
+   identical results." This should read "Tables 2 and 6" (SSP2-ImEx(3,3,2) and
+   ARK3(2)4L[2]SA).
+
+1. Section 5.2, p. 18 (arXiv p. 17), caption of Figure 6: "The methods AGSA(3,4,2),
+   SSP3-ImEx(3,4,3), and ARS(4,4,3) exhibit the expected AA property for all components"
+   is incorrect for SSP3-ImEx(3,4,3), which shows AA only for $q_0$ (Figure 6, bottom
+   right), as the text of Section 5.2 states.
+
+1. Section 5.4, pp. 19–20 (arXiv p. 18): the computations for Figure 8 solve
+   $iu_t + \frac{1}{2}u_{xx} - |u|^2u = 0$ rather than (1) with $\kappa = -1$, and the
+   NLSH system with $\partial_x q_1$ in (2a) replaced by $\frac{1}{2}\partial_x q_1$; the
+   Whitham edges marked in the figure are computed for this scaling. The two problems are
+   related by rescaling $x$ by a factor $\sqrt{2}$, so the conclusions are unaffected.
+
+1. Section 5.4, p. 20 (arXiv p. 20), Figure 8, NLSH solutions: in the code, the implicit
+   stage equations are solved with the coefficient 1 in front of $\partial_x q_1$, while
+   the stage derivatives are evaluated with the coefficient $\frac{1}{2}$ (see the
+   previous item). Because of this mismatch, the NLSH curves are not computed exactly
+   with SSP3-ImEx(3,4,3) as described.
+
+1. Section 5.4, p. 20 (arXiv p. 18): "We take $\rho_L = 2$, $\rho_R = 1$ and consider
+   three different values of $\tau$." Figure 8 shows two values, $\tau = 0.005$ and
+   $\tau = 0.01$.
+
+1. References, p. 21, Ref. [10] (arXiv: Ref. [7], p. 21): the issue number of SeMA
+   Journal 81 should be 1, not 3.
