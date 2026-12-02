@@ -6,3 +6,44 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit ranocha2026conserving in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Sci. Comput. 48(4):A2314–A2341) and
+for [arXiv v3](https://arxiv.org/abs/2512.16352v3). Section, equation, theorem, and figure
+numbers are the same in both, and so are the numbers of the references listed below. Each
+error is in both versions.
+
+1. Section 3.2, p. A2325 (arXiv p. 13): "Here, we choose the solitary wave with the larger
+   wave speed from the two-wave setup for the BBM and KdV equations as well as the
+   single-soliton solution used in [22, 89] for the NLS equation." For the BBM equation,
+   the computation shown in Figure 4 uses the slower wave of (2.17), $u_{20,1.2}$
+   (celerity $c = 1.2$), on the domain $[-90, 90]$. The statement is correct for KdV.
+
+1. Section 3.3, p. A2326 (arXiv p. 13): "the same setups as in section 3.3" should read
+   "the same setups as in section 2.6".
+
+1. Section 4, p. A2327 (arXiv p. 14): "The time span $[0, 1500]$ ensures that the waves
+   interact." The three-soliton KdV computation and Figure 6 use the time span
+   $[0, 1800]$.
+
+1. Section 5, p. A2331 (arXiv p. 18): "To compute the energy with quartic nonlinearity
+   (e.g., to apply relaxation or projection to conserve the energy), we even require
+   $M > 3N/2$ for the Galerkin method." By the dealiasing rule $M > (p+1)N/2$ of
+   section 2.4 with $p = 4$, this should read $M > 5N/2$, which is what the code uses.
+   The conclusion that the Galerkin method is at least twice as expensive is unaffected.
+
+1. Section 5.2, p. A2332 (arXiv p. 19), Eq. (5.1): this is the solitary wave for the form
+   of the BBM equation with the additional term $+u_x$ (footnote 1). For the BBM equation
+   (1.1), it should read
+   $u(x, t=0) = 1 + \frac{3\sqrt{5}-3}{2} \operatorname{sech}\left(\frac{\sqrt{5}-1}{4} x\right)^2$,
+   which is the initial condition used in the computation.
+
+1. Section 6, p. A2334 (arXiv p. 21), Eq. (6.6), last step: $-\beta \int (v^2+w^2)^2_x \,dx$
+   should read $-\frac{\beta}{2} \int \left((v^2+w^2)^2\right)_x dx$. The integral vanishes
+   either way, so Theorem 6.1 is unaffected.
+
+1. References, p. A2338 (arXiv p. 26), ref. [53]: the volume appeared in 1997, not 2007
+   (Lecture Notes in Physics 495, Springer, Berlin).
+
+1. References, p. A2339 (arXiv p. 27), ref. [75]: the volume should be 43, not 42.
