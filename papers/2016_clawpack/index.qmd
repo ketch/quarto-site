@@ -6,3 +6,51 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2016_clawpack in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (PeerJ Computer Science 2:e68). Sections are
+unnumbered and are cited by heading; page numbers are those printed on the pages (n/27).
+
+1. History of Clawpack, p. 2: "Version 4.3 of Clawpack contained a number of other
+   improvements to the code and formed the basis for the examples presented in a textbook
+   (LeVeque, 2002) published in 2003." The textbook was published in 2002.
+
+1. Hyperbolic problems, p. 3, Eqs. (4) and (5): the right-hand sides should read
+   $-g h b_x$ and $-g h b_y$ (the factor $h$ is missing). Without it, the "lake at rest"
+   state $h + b = \text{const}$, $u = v = 0$ would not be a steady solution.
+
+1. Contributing, p. 8: "Zonodo" should read "Zenodo".
+
+1. Releases, p. 9: "Staring with Version 5.3.1" should read "Starting with Version 5.3.1".
+
+1. Global Changes, p. 10, second bullet: the sentence "These can also be used as a
+   stand-alone product for those who only want the Riemann solvers." belongs at the end of
+   the preceding bullet (p. 9), where "These" refers to the Riemann solvers in the new
+   riemann repository.
+
+1. AMRClaw, p. 13, and Figure 3 caption, p. 14: the panels are described the wrong way
+   around. Panel (A) (left) shows the efficiency and panel (B) (right) shows the wall clock
+   times. The caption should read "(A) is plot of efficiency based on total computational
+   time. (B) is strong scaling results for the AMRClaw example shown in Fig. 2.", and the
+   sentence on p. 13 should begin "The plot on the right shows that most of the wall clock
+   time is in the integration routine (stepgrid)".
+
+1. AMRClaw, p. 13: "The efficiency is above 80% until 24 cores." This contradicts Figure
+   3(A), where the efficiency falls to 80% at about 10 cores and is about 63% at 24 cores.
+
+1. Figure 4 caption, p. 15: "Gray's Harbor showing Westport, WA on southern peninsula."
+   should read "(A) Grays Harbor showing Westport, WA on southern peninsula." (the panel
+   label is missing, and the place name has no apostrophe).
+
+1. Competing Interests, p. 23: "Aaron J. Ahmadia" should read "Aron J. Ahmadia".
+
+1. References, p. 24, entry Clawpack Development Team 2015: "v5.3.0" should read
+   "v5.3.1"; the Zenodo record 10.5281/zenodo.50982 is Version 5.3.1.
+
+1. References, p. 25, entry George DL. 2004: this is a Master's thesis, not a PhD thesis.
+
+1. References, p. 26, entry Ketcheson DI, Mandli K, Ahmadia AJ, et al. 2012: "De Luna MQ"
+   should read "Quezada de Luna M".
+
+1. References, p. 26, entry Kim J. 2014: "genereated" should read "generated".
