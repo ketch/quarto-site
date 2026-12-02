@@ -58,3 +58,151 @@ With $p_\ell = 1.8$:
 With $p_\ell = 2.8$:
 
 {{< video movies/shocktube_periodic_density_2.8.mp4 >}}
+
+## Errata
+
+Locations are given for the journal version (Multiscale Model. Simul. 24(1):187–213) and
+for [arXiv v3](https://arxiv.org/abs/2412.11086v3). Section, equation, and figure numbers
+are the same in both; Table 4.1 of the journal version is Table 1 in arXiv. Each error is
+in both versions unless noted. Below, $[\![\cdot]\!]$ is the bracket operator of
+Section 2.1.
+
+1. Section 1.1, p. 189 (arXiv p. 3), sentence "By way of contrast, in Figure 2 we show the
+   behavior of the same disturbance when the background density is taken to be constant
+   and equal to the average of the oscillating density from the previous example:
+   $\hat\rho(x) = 1/2$.": the average of the density (1a) is 1, not 1/2, and the
+   computation for Figure 2 used neither value. It used the constant entropy $s = 1/2$,
+   which with $p = 1$ gives the density $e^{-1/(2\gamma)} \approx 0.70$. The faster
+   propagation noted at the end of the paragraph reflects this lower density.
+
+1. Section 1.2, p. 191 (arXiv p. 5), sentence after (4): "between position $x_0$ and $x$"
+   should read "between positions $\chi_0$ and $\chi$".
+
+1. Section 1.2, p. 193 (arXiv p. 7), Eq. (14): this should read
+   $c_*^2 \equiv \gamma p_*/v_*$.
+
+1. Section 2.1, p. 194 (arXiv p. 8), Remark 2: $\langle K^{-1}\rangle$ is not the total
+   mass per period (which is $\delta$ in the mass coordinate); the formula should read
+   $\langle K^{-1}\rangle = \rho_*\chi(\delta)/\delta$, the volume of one period divided by
+   the volume that the same mass would occupy at density $\rho_*$.
+
+1. Section 2.2, p. 195 (arXiv p. 10), Eq. (23b): with the bracket operator as defined,
+   the printed $\zeta = \langle K^{-1}([\![K^{-1}]\!])^2\rangle$ equals
+   $\mu\langle K^{-1}\rangle^3$, so that $\nu = \mu-\mu^2$ in (26). The linear
+   $\mathcal{O}(\delta^4)$ terms in (22a) and (24a), the coefficient $\nu$ in (26), and the
+   $k^4$ coefficient in the expansion after (27) then disagree with the long-wave expansion
+   of the exact (Bloch) dispersion relation of the linearized $p$-system (12). For them to
+   agree, $\zeta$ in these linear terms should be
+   $\zeta = \langle K^{-1}([\![[\![K^{-1}]\!]]\!])^2\rangle + 3\langle K^{-1}\rangle\langle([\![[\![K^{-1}]\!]]\!])^2\rangle$.
+   The computations for Figures 4 and 5 used
+   $\zeta = \langle K^{-1}([\![[\![K^{-1}]\!]]\!])^2\rangle$, which also gives the wrong
+   $k^4$ coefficient: for the medium of Section 1.1 it gives $\nu = 3.20\times10^{-4}$
+   instead of $1.03\times10^{-3}$. The $\mathcal{O}(\delta^2)$ model is unaffected.
+
+1. Section 2.2, p. 195 (arXiv p. 10), Eq. (23c): this should read
+   $\alpha_1 = -9G'/G^3$.
+
+1. Section 2.2, p. 195 (arXiv p. 10), Eq. (23d): for (22) to be consistent with (24),
+   which is the form used in the computations, this should read $\alpha_2 = 15G'/G^3$
+   (equivalently, the term $-\alpha_2\bar p_{tt}\bar p_{ttt}$ in (22a) should have a plus
+   sign).
+
+1. Section 2.2, p. 195 (arXiv p. 10), sentence "In the examples below we consider
+   piecewise-constant or sinusoidal functions K(y), both of which are shift-periodic.":
+   "shift-periodic" should read "translation-even".
+
+1. Section 2.3, p. 196 (arXiv p. 10), sentence "In contrast, system (22) requires four
+   initial conditions, namely the initial values of $\bar u$, $\bar p$, $\bar p_t$, and
+   $\bar p_{tt}$.": because of the term $\alpha_7\bar p_{ttttt}$, (22a) is fifth order in
+   time, so (22) requires six initial conditions, the initial values of $\bar u$ and of
+   $\bar p$ and its first four time derivatives. Four suffice only when the
+   $\mathcal{O}(\delta^4)$ terms are dropped.
+
+1. Section 2.3, p. 196 (arXiv p. 11), Eq. (24a): the right-hand side should be
+   $-\delta^4\mathcal{N}(\bar p,\bar u) + \mathcal{O}(\delta^5)$.
+
+1. Section 2.3, p. 196 (arXiv p. 11), Eq. (24a): the term
+   $\delta^4\frac{\zeta G''}{2\langle K^{-1}\rangle^4}(\bar p_{xx})^2\bar u_x$ is missing
+   from the left-hand side. It cannot be absorbed into $\mathcal{N}$, every term of which
+   is proportional to $\nu$. The code used for the computations includes it.
+
+1. Section 2.3, p. 196 (arXiv p. 11), definition of $\mathcal{N}$: the symbol
+   $\beta$ is not defined. It is
+   $\beta = G\bar u_{xxx} + G'\bar p_{xx}\bar u_x + 2G'\bar p_x\bar u_{xx} + G''\bar u_x(\bar p_x)^2$.
+
+1. Section 2.3, p. 196 (arXiv p. 11), definition of $\mathcal{N}$, third line: the factor
+   $\left(\frac{G''}{G}-2(G')^2\right)$ should read $\left(G''-2\frac{(G')^2}{G}\right)$.
+   The code used for Figures 4 and 5 contains the printed (incorrect) factor.
+
+1. Section 2.4, p. 197 (arXiv p. 12), ansatz after (26): $\bar p = e^{i(kx-\omega t)}$
+   should read $\bar p = \hat p e^{i(kx-\omega t)}$.
+
+1. Section 2.5, p. 198 (arXiv p. 12), sentence "The homogenized equations (24), including
+   terms up to $\mathcal{O}(\delta^4)$ are solved using a Fourier pseudospectral
+   collocation method in space and the three-stage, third-order strong stability
+   preserving Runge–Kutta method of Shu and Osher [24].": the code integrates in time with
+   the fifth-order Runge–Kutta method of Bogacki and Shampine, not the Shu–Osher method.
+
+1. Section 2.6, p. 200 (arXiv p. 13), sentence after (29): $u_x \approx$
+   IFFT($ik$FFT($u$)) should read $u_\chi \approx$ IFFT($ik$FFT($u$)).
+
+1. Section 2.6, p. 200, Eq. (30a): this should read $\rho(\chi,0) = 1 + 0.8\cos(2\pi\chi)$,
+   as in arXiv and in the computations. Journal version only.
+
+1. Section 2.6, p. 200 (arXiv p. 16), Eq. (30c): this should read
+   $p(\chi,0) = 1 + \frac{3}{20}\exp(-\chi^2/16)$.
+
+1. Section 3, p. 201 (arXiv p. 17), display after (32): the term $-V^2u$ appears twice; it
+   should appear once, so that the bracket reads
+   $-V^2u + \frac{\mathcal{G}(p(u))}{V\langle K^{-1}\rangle} + \delta^2\mu V^2u'' - \delta^2\mu\frac{G'(p_*)}{2\langle K^{-1}\rangle}V(u')^2$.
+   Eq. (33) is correct.
+
+1. Section 3, p. 202 (arXiv p. 18), Jacobian $J[u]$ and the sentence "Here we used the
+   relation $u'\delta u' = -u''\delta u$ given that we assume that $u$ and its derivatives
+   vanish at infinity.": this relation holds only after integration over $\xi$, not
+   pointwise. The Jacobian is
+   $J[u]\delta u = (\alpha_0 - \alpha_2VG(p_*+Vu) - \partial_\xi^2)\delta u + \alpha_1u'\,\partial_\xi\delta u$,
+   and the printed operator is an approximation to it. Since the iteration uses the exact
+   residual $F[u]$, the computed traveling waves are unaffected.
+
+1. Section 4, p. 204 (arXiv p. 20), caption of Table 4.1 (arXiv: Table 1):
+   $\Delta S_\textup{total}$ should read $\Delta s_\textup{total}$, as in (37).
+
+1. Section 4.1, p. 205 (arXiv p. 21), Eq. (39a): this should read
+   $\rho(\chi,0) = 1 + 0.8\cos(2\pi\chi)$, the density used in the computations.
+
+1. Section 4.1, p. 206 (arXiv p. 22), Figure 10, and p. 205 (arXiv p. 21), sentence "We
+   see clearly that in the first two figures the front is moving slower than $c_{\max}$,
+   while in the last two figures it is clearly moving faster than $c_{\max}$.": the dashed
+   line is drawn at $x = 1.42\,t$. The code computes
+   $\sqrt{\gamma p_r}\int_0^1\rho^{-1/2}\,d\chi$, the average over $\chi$ of the Eulerian
+   sound speed, rather than the harmonic average (38). For
+   $\rho = 1 + 0.8\cos(2\pi\chi)$ and $p_r = 1$, (38) gives
+   $c_{\max} = \sqrt{\gamma p_r}/\int_0^1\sqrt{\rho}\,d\chi \approx 1.244$, so at $t = 15$
+   the line should be at $x \approx 18.7$, not 21.3. With the line there, the fronts for
+   $p_\ell = 1.25$ and $1.5$ are not behind it, so the figure does not show the separation
+   described in the sentence, from which the expectation of shocks in the last two cases
+   but not the first two is drawn.
+
+1. Section 5, p. 208 (arXiv p. 24), and caption of Figure 12, p. 207 (arXiv p. 25): the
+   text gives $1.24\times10^{-7}$ for the relative change in entropy for the smoother
+   density field, while the caption gives $-2.37\times10^{-7}$ for the same simulation.
+   At most one of these values is correct.
+
+1. Section 5, p. 208 (arXiv p. 24), sentence "These values are of the same order of
+   magnitude (though somewhat larger) as what was obtained for a strictly periodic density
+   field with the same grid spacing (see Table 4.1).": the values are called relative
+   changes in entropy, but (37) defines, and Table 4.1 lists, the absolute change. The
+   Clawpack value in Table 4.1 at $\Delta\chi = 1/200$ is $9.18\times10^{-6}$, about 74
+   times larger than $1.24\times10^{-7}$. The conclusion that little or no shock formation
+   occurs is unaffected.
+
+1. Appendix A.1, p. 209 (arXiv p. 27), definition of $\beta_2$ after (41): this should read
+   $\beta_2 = \delta^2\mu\langle K^{-1}\rangle/G(p_*)$.
+
+1. Appendix A.2, p. 210 (arXiv p. 28), Eq. (43): this should read
+   $p_t + \frac{G}{\langle K^{-1}\rangle}u_x = -\frac{\delta^2\mu}{\langle K^{-1}\rangle}\left(Gu_{xxx} + 2G'p_xu_{xx} + G''(p_x)^2u_x\right) + \mathcal{O}(\delta^3)$
+   (the printed version has an extra factor $\langle K^{-1}\rangle$ on the $u_{xxx}$ term
+   and the wrong sign on the $G'p_xu_{xx}$ term), and accordingly
+   $\tilde\beta = \delta^2\mu G(p_*)/\langle K^{-1}\rangle$. The conclusion (instability
+   for large $|k|$) still holds.
