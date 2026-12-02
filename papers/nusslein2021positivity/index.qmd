@@ -6,3 +6,84 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit nusslein2021positivity in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (Commun. Appl. Math. Comput. Sci.
+16(2):155–179) and for [arXiv v2](https://arxiv.org/abs/2005.06268v2). Section,
+theorem, and table numbers are the same in both. Equations are numbered consecutively in
+the journal version and by section in arXiv (e.g. (17) = arXiv (2.13)); the two examples
+of Section 2 are Sections 2.1 and 2.2 in arXiv; journal Figures 9 and 10 are arXiv
+Figures 8 and 9. Each error is in both versions unless noted.
+
+1. Title page, p. 155, ORCID footnote: Ranocha's ORCID should read 0000-0002-3456-2277.
+   Journal version only.
+
+1. Section 1, p. 156 (arXiv p. 2), Eq. (4) (arXiv: Eq. (1.4)): the last argument should
+   be $u_m$, not $u_n$; the system has dimension $m$.
+
+1. Section 1, p. 157 (arXiv p. 3), sentence: "Section 4.1 describes how the new approach
+   can be used with different RKMs, how it can be combined with adaptive error control,
+   and how the region of absolute stability can be approximated." "Section 4.1" should
+   read "Section 4"; error control and stability regions are treated in Sections 4.2
+   and 4.3.
+
+1. Section 2, Example I, p. 159 (arXiv: Section 2.1, p. 4), Eq. (17) (arXiv: Eq. (2.13))
+   and the sentence after it: the factor $\Delta t = 1/3$ is missing from the last term,
+   which should be $\alpha\,(5/3, -5/3)^T$. Consequently the interval of $\alpha$ giving a
+   positive solution is $[1/15, 2/3]$, not $[1/45, 2/9]$.
+
+1. Section 2, Example II, p. 160 (arXiv: Section 2.2, p. 5), Eq. (18d) (arXiv: Eq.
+   (2.14d)): this should read $u_4' = 0.05u_2 + 0.02u_3 - 0.003u_4$, as in (31d). With
+   the printed sign, $\sum_i u_i$ is not conserved. The computations use the correct sign.
+
+1. Section 2, Example II, p. 160 (arXiv: Section 2.2, p. 5), sentence: "Using the
+   Cash–Karp RK5 method [4] and $\Delta t = 0.005$ to solve (18), the approximated solution
+   contains negative values." The same method is named in the caption of Figure 1
+   (p. 161). The computation in the authors' code uses the Dormand–Prince RK5 method,
+   not Cash–Karp RK5.
+
+1. Section 3.1, p. 161 (arXiv p. 6), sentence: "Because the quadrature conditions are
+   linearly independent, we have $\mathrm{rank}(Q_p) \ge p$, so we must take
+   $\tilde p < s$." The quadrature conditions of order up to $\tilde p$ are linearly
+   independent only if the abscissae $c_j$ take at least $\tilde p$ distinct values, and
+   $\mathrm{rank}(Q_p) \ge p$ fails for every method with $p > s$ (e.g. Radau IIA3 in
+   Table 2). The entries of Tables 1 and 2 are correct.
+
+1. Section 3.1, p. 6, same sentence: "we must take $\tilde p \le s$" should read
+   "we must take $\tilde p < s$". arXiv v2 only.
+
+1. Section 3.3, p. 163 (arXiv p. 8), Eq. (22) (arXiv: Eq. (3.3)): this should read
+   $u_i^n + \Delta t \sum_{j=1}^{s} F_{i,j} \tilde b_j \ge 0$; the sum starts at
+   $j = 1$, and the weights are the modified weights $\tilde b_j$.
+
+1. Section 4.2, p. 166 (arXiv p. 10), sentence: "The truncation error can be estimated
+   using the standard error estimators $err_T = \|u^n_b - u^n_{\hat b}\|$." This should
+   read $err_T = \|u^{n+1}_b - u^{n+1}_{\hat b}\|$, the estimate of the error in
+   $u^{n+1}$ in (24) (arXiv: (4.2)).
+
+1. Section 5.2, p. 171 (arXiv p. 14), sentence: "As initial condition
+   $u^0 = (0, \ldots, 0, 1, 0, \ldots, 0)^T$ is used." In the authors' code, the initial
+   condition has two adjacent entries equal to 1, at indices $N/2-1$ and $N/2$.
+
+1. Section 5.2, p. 171 (arXiv p. 14), Eq. (30) (arXiv: Eq. (5.4)): the coefficient
+   $\frac{d}{\Delta x^2}$ should be $\frac{D}{\Delta x^2}$.
+
+1. Section 5.3, p. 173 (arXiv p. 15), sentence: "The final time is $t_{end} = 50$." The
+   computation in the authors' code runs to $t_{end} = 60$, as also shown in Figure 10
+   (arXiv: Figure 9).
+
+1. Section 5.3, p. 173 (arXiv p. 15), sentence: "The solutions for $t = 9$, $t = 18$,
+   $t = 27$ and $t = 50$ are plotted in Figure 9." The first time should be $t = 0$, as
+   in Figure 9 (arXiv: Figure 8).
+
+1. Section 5.3, p. 173 (arXiv p. 16): in the sentences "In the third subplot the
+   approximated truncation error $err_T$ and the perturbation perturb are plotted. We can
+   see that perturb is of a similar magnitude as the truncation error." the word
+   "perturb" should be $\delta$, as in (24) and in Figure 10.
+
+1. Section 5.4, p. 175, line after Eq. (35): $M = 8.120 \cdot 10^{6}$ should read
+   $M = 8.120 \cdot 10^{16}$. The computations use the correct value. Journal version
+   only.
+
+1. References, p. 179 (arXiv p. 21), [32]: "J. Vand erPlas" should read "J. VanderPlas".
