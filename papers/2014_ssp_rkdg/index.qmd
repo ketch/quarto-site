@@ -6,3 +6,108 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit 2014_ssp_rkdg in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (J. Sci. Comput. 60:313–344).
+
+1. Section 2, p. 316, definition of $F_j(\phi_i)$: the boundary fluxes should be the numerical
+   fluxes, as in Eq. (3): $F_j(\phi_i) = \int_{\Omega_j} f \frac{d\phi_i}{dx}\,dx +
+   \widehat{f}_{j-1}(t)\,\phi_i(x_{j-1}^+) - \widehat{f}_j(t)\,\phi_i(x_j^-)$.
+
+1. Section 2, p. 316, definition of $\mathbf{u}$ after Eq. (4): the last entry should be
+   $\mathbf{u}_N^\intercal$, not $\mathbf{u}_2^\intercal$.
+
+1. Section 3.1, p. 320, caption of Fig. 2: "along with the the eigenvalues" should read
+   "along with the eigenvalues".
+
+1. Section 3.1, p. 320, sentence: "Figure 2 shows, as an example, the stability domains for
+   the SSPRK(2,2) and SSPRK(3,3) methods (left and right plots, respectively), along with the
+   eigenvalues λ of the second- and third-degree DG spatial operators of the linear advection
+   equation scaled by the maximum stable time steps (again, left and right plots,
+   respectively)." "Second- and third-degree" should read "second- and third-order"
+   (polynomial degree $p = 1$ and $2$), as in the caption.
+
+1. Section 4.1, p. 322, and Section 7, Tables 8–12, pp. 331–334: the printed coefficients of
+   SSPRK(4,2) through SSPRK(8,2) do not have the stated SSP coefficients $\mathcal{C}$. The
+   canonical Shu–Osher form of Step 3 (pp. 322–323) requires $\alpha_{i0} \ge
+   \mathcal{C}\beta_{i0}$, but some rows violate this; for example, in Table 8,
+   $\alpha_{30} = 0.002797$ while $\mathcal{C}\beta_{30} = 0.03354$. The methods defined by
+   the printed coefficients have SSP coefficients of about 2.284, 2.222, 1.557, 1.674 and
+   1.617 for $s = 4, \ldots, 8$, instead of the printed 2.4595, 3.0784, 3.6850, 4.2958 and
+   4.9064. For $s = 6, 7, 8$ this gives $\nu = \mathcal{C}/2 \approx 0.779, 0.837, 0.809$,
+   which is below $\mu = 1.2740, 1.4935, 1.7114$. So for these printed methods the sentence
+   "We note that this was indeed the case for every method considered here." (that
+   $\nu(\mathcal{C}) \ge \mu_{opt}$) is false, and they are not guaranteed to be TVDM at the
+   time steps given in Tables 2 and 3. The stability polynomials, and hence the values of
+   $\mu$, are correct.
+
+1. Section 4.2, p. 323, Table 2, row $s = 5$, SSPRK(s,2): $\mu = 1.0520$ should read
+   $1.0519$, as in Tables 3 and 4.
+
+1. Section 4.2, p. 323, Table 2, column $\varepsilon$: for SSPRK(7,2), $32.13$ should read
+   $35.13$; for SSPRK(4,3), $3.27$ should read $3.20$.
+
+1. Section 4.2, p. 323, Table 2, column $\varepsilon$ for SSPRK(s,4): the values $9.71$,
+   $14.56$ and $18.24$ for $s = 6, 7, 8$ do not agree with the values of $\mu$ in Tables 1
+   and 2 (which Table 3 also uses); these give $4.11$, $9.74$ and $13.62$.
+
+1. Section 4.2, pp. 324–325, sentence: "For example, the existing second-order SSPRK methods
+   peak in relative efficiency at s = 5 at a value of 17.65 %, while the new second-order
+   methods continue to increase with a relative efficiency of 28.37 % for s = 8." "At
+   $s = 5$" should read "at $s = 3$" (Table 3).
+
+1. Section 4.2, p. 325: "DG-optimzed" should read "DG-optimized".
+
+1. Section 4.2, p. 326, sentence: "Of these stability polynomials, two were selected to be
+   used in the development of corresponding RK methods, which resulted in their RKC73 and
+   RKC84 methods (μ = 0.4132 and μ = 0.6406, respectively, when used with DG spatial
+   discretizations of matching order, cf. Table 2)." The two values of $\mu$ appear to be
+   interchanged. As printed, RKC84 would have a larger $\mu$ than the new SSPRK(8,4)
+   ($\mu = 0.4213$, Table 2), whose stability polynomial is optimal among eight-stage,
+   fourth-order polynomials; this also contradicts the last sentence of the paragraph. With
+   RKC73 $\mu = 0.6406$ and RKC84 $\mu = 0.4132$, both comparisons hold.
+
+1. Section 5.1, p. 328, Table 5 (column heading and caption): for the new SSPRK(3,2),
+   $\nu = 0.9470$ (Table 2), so $\Delta t/\Delta x = 1.2000$ exceeds $\nu$ as well as $\mu$;
+   the heading should read $\nu < \Delta t/\Delta x = 1.2000$, and the caption's
+   "$\mu < \Delta t/\Delta x < \nu$" should read "$\Delta t/\Delta x > \nu$". This run
+   therefore does not respect the TV restriction, contrary to the text on p. 326 and p. 328.
+   The conclusion that second-order convergence is lost when the linear restriction is
+   violated is unaffected.
+
+1. Section 6, p. 330: "acheived" should read "achieved".
+
+1. Section 7, Tables 15, 16, 17 and 21, pp. 336–338 and 342, and Table 2, p. 323: the
+   stated SSP coefficients of SSPRK(6,3), SSPRK(7,3), SSPRK(8,3) and SSPRK(8,4) (3.0711,
+   3.7408, 4.3952 and 3.5421) exceed the threshold factors of the corresponding stability
+   polynomials (2.6929, 2.8740, 3.0348 and 3.4158), which bound $\mathcal{C}$ for any method
+   with that stability polynomial. The printed coefficients violate $\alpha_{i0} \ge
+   \mathcal{C}\beta_{i0}$ in some rows, and the methods they define have SSP coefficients of
+   about 2.693, 2.874, 2.929 and 2.855. So the values of $\nu$ in Table 2 for these methods
+   (1.5355, 1.8704, 2.1976 and 1.7711) should be about 1.346, 1.437, 1.465 and 1.428. These
+   still exceed $\mu$, so the time-step restrictions and efficiency comparisons are
+   unaffected.
+
+1. Section 7, Table 18, p. 339, and Table 2, p. 323: the printed coefficients of SSPRK(5,4)
+   define a method of order three, not four. In Butcher form $(A, b)$ with $c = Ae$, for
+   example $b^\intercal c^3 = 0.2277$ instead of $1/4$; only the order-four condition
+   $b^\intercal A^2 c = 1/24$ that is fixed by the stability polynomial holds, so
+   $\mu = 0.2201$ is correct. Moreover, the stated $\mathcal{C} = 1.6515$ exceeds the
+   largest SSP coefficient of any five-stage, fourth-order method with nonnegative
+   coefficients (about 1.508; Table 1 gives $\nu = 0.7541$ for that method), so the Table 2
+   entry $\nu = 0.8528$ (which also differs from $\mathcal{C}/2 = 0.8258$) cannot be attained
+   by a five-stage, fourth-order SSP method.
+
+1. References, p. 343, Ref. [3]: the year should be 1991.
+
+1. References, p. 343, Ref. [6]: this should read "Constantinescu, E.M., Sandu, A.: Multirate
+   timestepping methods for hyperbolic conservation laws. J. Sci. Comput. 33, 239–278 (2007)".
+
+1. References, p. 343, Ref. [10]: the authors are Gottlieb, S., Gottlieb, L.-A.J.
+
+1. References, p. 343, Ref. [12]: the URL should be http://stanford.edu/~boyd/graph_dcp.html.
+
+1. References, p. 343, Ref. [18]: the year should be 2012.
+
+1. References, p. 344, Ref. [35]: the year should be 2006.
