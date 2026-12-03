@@ -6,3 +6,90 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit quezada_dispersion in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the journal version (SIAM J. Appl. Math. 74(6):1852–1869) and for
+[arXiv v2](https://arxiv.org/abs/1309.6666v2). Section, equation, and figure numbers are
+the same in both. Each error is in both versions.
+
+1. Section 1.1, p. 1854 (arXiv p. 3), Eq. (3) and the line after it: the computations use
+   $\sigma^2 = 2$ (that is, $\sigma=\sqrt{2}$), not $\sigma = 2$.
+
+1. Section 2.1, p. 1858 (arXiv p. 8), Eq. (14): the last factor $\bar{v}_{0,x}$ should be
+   $\bar{v}_{0,y}$.
+
+1. Section 2.1, p. 1858 (arXiv p. 9), Eq. (16b): this should read
+   $B_{\hat{y}} - K^{-1}K_h + 1 = 0$. Eq. (18b) and the later results are correct.
+
+1. Section 2.2, p. 1859 (arXiv p. 9): "For any piecewise-constant functions $f, g$ it can
+   be shown that $\langle f[\![g]\!]\rangle = 0$ [10]." This holds for functions that take
+   one value in each layer of a two-layer medium such as (2), but not for general
+   piecewise-constant functions (for three layers of equal width, $g=(1,0,0)$ and
+   $f=(0,1,0)$ give $\langle f[\![g]\!]\rangle = 1/54$). The conclusions for the media
+   considered in the paper are unaffected.
+
+1. Section 2.2, p. 1859 (arXiv p. 10), sentence before (25), and Appendix B, p. 1868
+   (arXiv p. 21), after the coefficient formulas: the reference "(18a)" should be "(18)",
+   since $B$ and $C$ are defined in (18b) and (18c).
+
+1. Section 2.5, p. 1861 (arXiv p. 12): "Unlike the lowest-order homogenized equation
+   (10), this system is dispersive and the dispersion depends on the direction of
+   propagation; see section 3." The reference should be to (11).
+
+1. Section 3, p. 1861 (arXiv p. 13), Eq. (34): in the $O(\delta^4)$ term the signs of
+   $\alpha_3$ and $\alpha_4$ should be reversed; the four factors should read
+   $(-\alpha_4+\alpha_2\beta_2-\beta_4)$, $(-\alpha_3+\alpha_1\beta_1-\beta_3)$,
+   $(-\alpha_4+\alpha_2\gamma_2-\gamma_5)$, and $(-\alpha_3+\alpha_1\gamma_1-\gamma_3)$. The
+   time-domain computations solve (32) directly and are unaffected; Fig. 7(b) is affected
+   (item 13).
+
+1. Section 3.2, p. 1863 (arXiv p. 14), line after Eq. (38): "$Z_A=\sqrt{K_B\rho_B}$"
+   should read "$Z_B=\sqrt{K_B\rho_B}$".
+
+1. Section 4.1, p. 1865 (arXiv p. 17), Fig. 6(a): the closed-form expressions for
+   $\alpha_6$ and $\beta_6$ in the code used for the sixth-order homogenized solution
+   (`numerical_experiments/1D-propagation/HOM_solution/disc/parameters.m`) are wrong;
+   they do not agree with the definitions in Appendix B. For the layered medium of
+   Section 4.1 the code gives $\alpha_6+\beta_6 \approx 5.41\times10^{-5}$, while the
+   correct value is $3.36\times10^{-5}$. The curve labeled "6th correction" is therefore
+   slightly inaccurate; the conclusions are unaffected.
+
+1. Section 4.2, p. 1864 (arXiv p. 16): "This involves the propagation of an initially
+   Gaussian pressure perturbation (3) in a piecewise-constant medium (2) with (43)." In the
+   finite volume computation, the two materials are interchanged relative to (2):
+   material A ($K_A = 17/2$) occupies $|y-\lfloor y\rfloor-\frac{1}{2}|>\frac{1}{4}$, so the
+   center of the initial pulse lies in material A. The homogenized equations are not
+   affected by this half-period shift.
+
+1. Section 4.2, p. 1865 (arXiv p. 18), Fig. 7(a), legend: "Homgenized" should read
+   "Homogenized".
+
+1. Figs. 2 and 7(a), p. 1854 (arXiv p. 4) and p. 1865 (arXiv p. 18), homogenized
+   solutions: the code (`numerical_experiments/2D-propagation/homogenized_solutions/parameters_layered.m`)
+   uses a wrong closed-form expression for $\alpha_5$ (it is not invariant under
+   interchanging the two layers, as it must be). The effect on the plotted slices is very
+   small. The same expression is used for Fig. 7(b).
+
+1. Section 4.2, p. 1865 (arXiv p. 18), Fig. 7(b): the curves were not computed for medium
+   (43). The code (`dispersion_relations/disp_relation_sound_speed.m`) uses $K_A = 1$,
+   $K_B = 16$, $\rho_A=\rho_B=1$, which is (43) multiplied by $32/17$, so all speeds are
+   too large by the factor $\sqrt{32/17}\approx 1.37$ (for (43), $c(0) = \sqrt{K_h/\rho_h}
+   = 1$, but the figure shows $c(0)\approx1.37$). The code also evaluates (34) as printed,
+   with the wrong signs of $\alpha_3$ and $\alpha_4$ (item 7). Isotropy up to
+   $O(\delta^2)$ is unaffected.
+
+1. Section 5, p. 1866 (arXiv p. 19), first displayed equation and the value of
+   $\alpha_1+\gamma_1$: these should read
+   $K_h^{-1}\rho_m\bar{p}_{tt} - \bar{p}_{yy} = -\delta^2(\alpha_1+\gamma_1)\bar{p}_{yyyy} + O(\delta^4)$
+   and $\alpha_1+\gamma_1 = -\frac{(Z_A^2-Z_B^2)^2}{192K_m^2\rho_m^2}\lambda^2$. The two
+   sign errors cancel, so apart from $\bar{p}_{xxxx}$ (which should be $\bar{p}_{yyyy}$) the
+   printed equation with the printed coefficient is correct.
+
+1. Section 5, pp. 1866–1867 (arXiv p. 19), second displayed equation and the value of
+   $\alpha_2+\beta_2$: these should read
+   $K_h^{-1}\rho_h\bar{p}_{tt} - \bar{p}_{xx} = -\delta^2(\alpha_2+\beta_2)\bar{p}_{xxxx} + O(\delta^4)$
+   and $\alpha_2+\beta_2 = -\frac{(c_A^2-c_B^2)^2}{192K_m^2}\rho_m\rho_h\lambda^2$. As in the
+   previous item, the two sign errors cancel; $\bar{p}_{yy}$ should be $\bar{p}_{xx}$.
+
+1. References, p. 1869 (arXiv p. 23), ref. [5]: "Papanicolau" should read "Papanicolaou".
