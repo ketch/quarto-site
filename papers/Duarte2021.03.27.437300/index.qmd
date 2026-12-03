@@ -6,3 +6,95 @@ figures, ...).  The title, authors, abstract and links above come from
 build_publications.py; edit Duarte2021.03.27.437300 in the .bib file or publication_tags.yml
 to change them.
 -->
+
+## Errata
+
+Locations are given for the published version (Scientific Reports 12:6457 (2022)); page
+numbers are those printed on the pages of the article, 1–8.
+
+1. Results, "Virus production and mutation", p. 1, sentence: "This model estimates the
+   true number of infections by October 5, 2021 at just over 820 million (Fig. 1a)." The
+   purple curve of Fig. 1a (p. 2) ends at about $2.3 \times 10^8$ on its axis, a factor of
+   about 3.5 below 820 million, and that axis is labeled only up to $10^8$, so the figure
+   does not show the quoted estimate. The estimate itself comes from the model described
+   in Methods and is unaffected.
+
+1. Results, "Virus production and mutation", p. 2, sentence: "and provided our cumulative
+   estimate of infected persons, the number of SARS-CoV-2 copies produced globally since
+   the pandemic started is in the range $10^{17}$–$10^{21}$ by October 5, 2021 (Fig. 1a)."
+   The green curve of Fig. 1a ends at about $2.4 \times 10^{19}$, on an axis labeled only
+   up to $10^{19}$, so the figure does not show the quoted range. The range in the text
+   follows from the stated 820 million infections and $10^{12}$ viral genomes per infected
+   person and is unaffected.
+
+1. Fig. 1a, p. 2, right-hand axis label: "Cumulative Number of SASR-CoV-2 Virus Produced"
+   should read "SARS-CoV-2".
+
+1. Fig. 1 caption, p. 2: "New RBD variants are generated based on a mutation rate of 2 per
+   million human infections." The rate should read 6 per million human infections, the
+   value used in the text ("about 6 such new variants appear on average for each 1 million
+   human infections", p. 2, which with 2 million infections daily gives the 12 new variants
+   per day quoted in the abstract).
+
+1. Fig. 1 caption, p. 2, last sentence: the rescaling factor should read about 1200, not
+   900. The two axes of Fig. 1b share a zero and are scaled so that 1 variant on the left
+   axis coincides with about 1216 isolates on the right axis, which is the final ratio
+   $3.85 \times 10^6 / 3167$; that is why the brown and blue curves meet at the right-hand
+   end. The statement in the text that the ratio is around 1:900 until July 2021 is a
+   separate, correct claim about the data.
+
+1. Results, p. 2, sentence: "Direct modeling of the virus mutation is also capable of
+   reproducing the observed data (Fig. 1b)."; and p. 4, sentence: "Reproducing the initial
+   rapid rise in number of detected variants in March 2020 (Fig. 1b) requires a significant
+   level of viral diversity in the initial pool, consistent with recent evidence of a
+   larger-than-reported initial outbreak." Both should cite Fig. 1a, which holds the
+   modeled (grey) and detected (red) variant curves; Fig. 1b shows only isolates and
+   detected variants.
+
+1. Fig. 2 caption, p. 3, first sentence: panel (b) is not the rank abundance distribution
+   and panel (c) is not a number of genome sequences. Panel (b) shows a line per RBD
+   variant from its first to its last observation (as the caption's third sentence says),
+   panel (c) the cumulative number of detected unique RBD variants, and panel (e) the rank
+   abundance distribution (as the end of the same caption says).
+
+1. Results, "SARS-CoV-2 evolution and selection", p. 4: "thus implying that the mean
+   subtree depth scales as the square root of size (Fig. 3a)" should cite Fig. 3b, which
+   plots mean depth against subtree size.
+
+1. Results, "SARS-CoV-2 evolution and selection", p. 4: "with two of the RBD variants
+   exceeding the original variant in number of genotypes sequenced after May 2022" should
+   read "after May 2021"; all data end on October 5, 2021.
+
+1. Results, "SARS-CoV-2 evolution and selection", p. 4: "(Fig. 3, Video S11)" should read
+   "(Fig. 3, Video S1)".
+
+1. Results, "SARS-CoV-2 evolution and selection", p. 4, and Discussion, p. 5: "γ (P.1 as
+   well as P.2)" should read "γ (P.1)". P.2 is the ζ lineage, and the Fig. 3 caption and
+   Methods define γ as P.1 only.
+
+1. Discussion, p. 5: "This heralds a new phase in the pandemic, beyond October 15, 2021"
+   should read "beyond October 5, 2021", the data cut-off used throughout the paper.
+
+1. Discussion, p. 6: "represents our main defense against the evolving SAS-CoV-2" should
+   read "SARS-CoV-2".
+
+1. Methods, "COVID-19 virus isolate genomes", p. 6: "Global Initiative on Sharing Avian
+   Influenza Data" should read "Global Initiative on Sharing All Influenza Data".
+
+1. Methods, "COVID-19 virus isolate genomes", p. 6: the citation 35 attached to "(GISAID,
+   www.gisaid.org)" points to the Johns Hopkins University COVID-19 Data Repository, which
+   is the source of the confirmed deaths used in the preceding "COVID-19 cases" subsection,
+   not to GISAID.
+
+1. Methods, "Phylogenetic tree for loose RBD variants", p. 7, last sentence: "For the
+   analysis of the depth scaling of the tree branches we followed the procedure described
+   in refs. (green), β (blue), γ (purple) and μ (orange)." The reference numbers after
+   "refs." are missing, and the trailing "(green), β (blue), γ (purple) and μ (orange)" is
+   a duplicate of the end of the Fig. 3 caption and does not belong here.
+
+1. Reference 21, p. 7: "Nature 2020(584), 175–176 (2020)" should read "Nature 584, 175–176
+   (2020)".
+
+1. Acknowledgements, p. 8: "the Computational BioScience Research Center, CMD and TG. TG.
+   VME and JFG acknowledge funding" — the second "TG." is a duplication and should be
+   deleted.
